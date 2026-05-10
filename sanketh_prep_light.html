@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanketh — Interview Prep Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f7f5f0;
+  --surface:   #ffffff;
+  --surface2:  #f2f0eb;
+  --border:    #e4e0d8;
+  --border2:   #ccc9bf;
+  --text:      #1a1917;
+  --muted:     #6b6760;
+  --dim:       #a09d98;
+  --ink:       #111010;
+  --rust:      #b84a1e;
+  --rust-bg:   #fdf0eb;
+  --rust-bdr:  #f5c3ae;
+  --forest:    #1a5c35;
+  --forest-bg: #edf6f1;
+  --forest-bdr:#a8d5bb;
+  --navy:      #1b3a6b;
+  --navy-bg:   #eef2f9;
+  --navy-bdr:  #aabfe0;
+  --plum:      #5b2d6e;
+  --plum-bg:   #f5eefb;
+  --plum-bdr:  #c9a8df;
+  --gold:      #8a6a00;
+  --gold-bg:   #fdf8e6;
+  --gold-bdr:  #e0cc80;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'DM Sans', sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.85;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ────────────────────────────────── */
+#sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 2rem 0 3rem;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+.sb-logo {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+.sb-logo-name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.sb-logo-sub {
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.sb-section {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+  text-transform: uppercase;
+  padding: 1rem 1.5rem 0.4rem;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 1.5rem;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  border-left: 2.5px solid transparent;
+  transition: all 0.15s;
+}
+.nav-link:hover { color: var(--text); background: var(--surface2); }
+.nav-link.active { color: var(--rust); border-left-color: var(--rust); background: var(--rust-bg); font-weight: 500; }
+.nav-pip { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.pip-rust   { background: var(--rust); }
+.pip-forest { background: var(--forest); }
+.pip-navy   { background: var(--navy); }
+.pip-plum   { background: var(--plum); }
+.pip-gold   { background: var(--gold); }
+
+/* ── MAIN ───────────────────────────────────── */
+#main {
+  margin-left: 260px;
+  flex: 1;
+  padding: 3rem 3.5rem 5rem;
+  max-width: calc(100vw - 260px);
+}
+
+/* ── SEARCH ─────────────────────────────────── */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 3rem;
+}
+#search {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+#search:focus { border-color: var(--rust); box-shadow: 0 0 0 3px rgba(184,74,30,0.1); }
+#search::placeholder { color: var(--dim); }
+#search-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* ── HERO STATS ─────────────────────────────── */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--rust);
+  line-height: 1;
+}
+.stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+.stat-divider { width: 1px; background: var(--border); align-self: stretch; margin: 0 auto; }
+
+/* ── SECTION ────────────────────────────────── */
+.section { margin-bottom: 4.5rem; scroll-margin-top: 1.5rem; }
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 0.5rem;
+}
+.eyebrow-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+}
+.tag-rust   { background: var(--rust-bg);   color: var(--rust);   border: 1px solid var(--rust-bdr); }
+.tag-forest { background: var(--forest-bg); color: var(--forest); border: 1px solid var(--forest-bdr); }
+.tag-navy   { background: var(--navy-bg);   color: var(--navy);   border: 1px solid var(--navy-bdr); }
+.tag-plum   { background: var(--plum-bg);   color: var(--plum);   border: 1px solid var(--plum-bdr); }
+.tag-gold   { background: var(--gold-bg);   color: var(--gold);   border: 1px solid var(--gold-bdr); }
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+.section-intro {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 680px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  margin-top: -1rem;
+}
+
+/* ── ENTRY (main content unit) ──────────────── */
+.entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem 2.25rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+.entry:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+.entry-stripe {
+  position: absolute;
+  left: 0; top: 16px; bottom: 16px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+}
+.stripe-rust   { background: var(--rust); }
+.stripe-forest { background: var(--forest); }
+.stripe-navy   { background: var(--navy); }
+.stripe-plum   { background: var(--plum); }
+.stripe-gold   { background: var(--gold); }
+.entry-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1rem;
+}
+.entry-title {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.entry-badge {
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+.badge-rust   { background: var(--rust-bg);   color: var(--rust);   border: 1px solid var(--rust-bdr); }
+.badge-forest { background: var(--forest-bg); color: var(--forest); border: 1px solid var(--forest-bdr); }
+.badge-navy   { background: var(--navy-bg);   color: var(--navy);   border: 1px solid var(--navy-bdr); }
+.badge-plum   { background: var(--plum-bg);   color: var(--plum);   border: 1px solid var(--plum-bdr); }
+.badge-gold   { background: var(--gold-bg);   color: var(--gold);   border: 1px solid var(--gold-bdr); }
+.entry-body {
+  padding-left: 1rem;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+.entry-body p { margin-bottom: 0.85rem; }
+.entry-body p:last-child { margin-bottom: 0; }
+.entry-body strong { color: var(--text); font-weight: 500; }
+.entry-body code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--rust);
+}
+.entry-section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+/* ── PITCH BOX ──────────────────────────────── */
+.pitch-box {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #fffbf7 0%, #fdf3ec 100%);
+  border: 1px solid var(--rust-bdr);
+  border-left: 3px solid var(--rust);
+  border-radius: 0 10px 10px 0;
+}
+.pitch-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+}
+.pitch-text {
+  font-size: 14.5px;
+  color: var(--text);
+  line-height: 1.8;
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+/* ── TECH / MITRE CHIPS ─────────────────────── */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem; padding-left: 1rem; }
+.chip {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--muted);
+}
+.chip-mitre {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+/* ── KEY-VALUE TABLE ────────────────────────── */
+.kv-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.kv-table td { padding: 7px 0; font-size: 14px; vertical-align: top; }
+.kv-table td:first-child { color: var(--text); font-weight: 500; min-width: 80px; padding-right: 1rem; font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+.kv-table td:last-child { color: var(--muted); }
+.kv-table tr { border-bottom: 1px solid var(--border); }
+.kv-table tr:last-child { border-bottom: none; }
+
+/* ── INTERVIEW Q BOX ────────────────────────── */
+.q-box {
+  background: var(--navy-bg);
+  border: 1px solid var(--navy-bdr);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.q-question {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.q-answer {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+/* ── CHEATSHEET GRID ────────────────────────── */
+.cheat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.cheat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.cheat-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.cheat-row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--bg); font-size: 13px; }
+.cheat-row:last-child { border-bottom: none; }
+.cheat-key { font-family: var(--font-mono); font-size: 12px; color: var(--rust); font-weight: 500; }
+.cheat-val { color: var(--muted); font-size: 13px; text-align: right; max-width: 60%; }
+
+/* ── HIDDEN ─────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── HIGHLIGHT ──────────────────────────────── */
+mark.hl { background: #fde68a; border-radius: 2px; padding: 0 1px; }
+
+/* ── BACK TOP ───────────────────────────────── */
+#back-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+#back-top.show { opacity: 1; pointer-events: auto; }
+#back-top:hover { color: var(--rust); border-color: var(--rust); }
+
+/* ── SCROLLBAR ──────────────────────────────── */
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-track { background: transparent; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-name">Sanketh Subhas</div>
+    <div class="sb-logo-sub">Interview Prep · 2026</div>
+  </div>
+
+  <div class="sb-section">Foundations</div>
+  <a class="nav-link active" href="#tools"><span class="nav-pip pip-navy"></span>Tools & Technologies</a>
+  <a class="nav-link" href="#experience"><span class="nav-pip pip-gold"></span>Work Experience</a>
+  <a class="nav-link" href="#certs"><span class="nav-pip pip-plum"></span>Certifications</a>
+  <a class="nav-link" href="#concepts"><span class="nav-pip pip-rust"></span>Key Concepts</a>
+  <a class="nav-link" href="#cheatsheet"><span class="nav-pip pip-navy"></span>Quick Cheatsheets</a>
+
+  <div class="sb-section">Projects</div>
+  <a class="nav-link" href="#p1"><span class="nav-pip pip-forest"></span>1 · Log Analyzer</a>
+  <a class="nav-link" href="#p2"><span class="nav-pip pip-forest"></span>2 · CIS Benchmark</a>
+  <a class="nav-link" href="#p3"><span class="nav-pip pip-forest"></span>3 · Phishing Analyzer</a>
+  <a class="nav-link" href="#p4"><span class="nav-pip pip-forest"></span>4 · Network Scanner</a>
+  <a class="nav-link" href="#p5"><span class="nav-pip pip-forest"></span>5 · MITRE ATT&CK</a>
+  <a class="nav-link" href="#p6"><span class="nav-pip pip-forest"></span>6 · Honeypot</a>
+  <a class="nav-link" href="#p7"><span class="nav-pip pip-forest"></span>7 · File Integrity Monitor</a>
+  <a class="nav-link" href="#p8"><span class="nav-pip pip-forest"></span>8 · SQL UAR Audit</a>
+  <a class="nav-link" href="#p9"><span class="nav-pip pip-gold"></span>InspectorBOTConnor</a>
+
+  <div class="sb-section">Interview</div>
+  <a class="nav-link" href="#questions"><span class="nav-pip pip-rust"></span>Common Questions</a>
+  <a class="nav-link" href="#soc-vs-grc"><span class="nav-pip pip-navy"></span>SOC vs GRC Roles</a>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <input id="search" type="text" placeholder="search anything — tools, projects, concepts, mitre..." oninput="doSearch(this.value)">
+    <span id="search-count"></span>
+  </div>
+
+  <!-- STATS -->
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">8</div><div class="stat-lbl">Open-source projects</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><div class="stat-num">20+</div><div class="stat-lbl">Tools on resume</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><div class="stat-num">3.92</div><div class="stat-lbl">GPA — Pace M.S.</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><div class="stat-num">2</div><div class="stat-lbl">Certs in progress</div></div>
+  </div>
+
+  <!-- ══════════ TOOLS ══════════ -->
+  <section class="section" id="tools">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-navy">Tools & Technologies</span></div>
+    <h2 class="section-title">Everything on your resume</h2>
+    <p class="section-intro">Every tool listed here appeared on your resume or was used in a project. For each one: what it is, how you specifically used it, and exactly what to say when a recruiter asks.</p>
+
+    <!-- Linux -->
+    <div class="entry searchable" data-keywords="linux rhel ubuntu centos bash hardening sme privilege">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">Linux (RHEL / Ubuntu / CentOS)</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> Linux is the operating system that runs the vast majority of enterprise servers, cloud infrastructure, and security tooling. RHEL (Red Hat Enterprise Linux) is the enterprise-grade, commercially supported version — it's what banks, hospitals, and government agencies run. Ubuntu is the open-source community-driven flavor, extremely common in developer environments and cloud deployments.</p>
+        <p><strong>How you used it:</strong> At IBM you were the Global Linux Security SME — the subject matter expert that entire global teams escalated Linux security problems to. This means you managed things like user privilege configurations, sudoers file auditing, SSH hardening, service attack-surface reduction, kernel patch cycles, and SELinux policy management. As Tier-3 IR Lead, you triaged and resolved the security incidents that couldn't be handled at lower levels — requiring deep familiarity with log files, process trees, running services, and filesystem forensics.</p>
+        <p><strong>Critical file paths every analyst should know:</strong> <code>/etc/passwd</code>, <code>/etc/shadow</code>, <code>/etc/sudoers</code>, <code>/var/log/auth.log</code>, <code>/var/log/syslog</code>, <code>/var/log/secure</code>, <code>/etc/ssh/sshd_config</code>, <code>/etc/cron.d/</code>.</p>
+        <p><strong>Core commands for security work:</strong> <code>ps aux</code>, <code>netstat -tulnp</code>, <code>ss -tulnp</code>, <code>last</code>, <code>lastb</code>, <code>who</code>, <code>id</code>, <code>find / -perm -4000</code> (SUID files), <code>auditctl</code>, <code>journalctl</code>.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"At IBM I was the global SME for Linux security — teams across North America, Europe, and APAC escalated Linux security issues directly to me. As the Tier-3 IR lead I handled the incidents that couldn't be resolved at lower tiers. I'm comfortable at the command line in both hardening and forensics contexts."</div>
+      </div>
+      <div class="chip-row"><span class="chip">RHEL</span><span class="chip">Ubuntu</span><span class="chip">SELinux</span><span class="chip">sudoers</span><span class="chip">systemd</span><span class="chip">auditd</span><span class="chip">cron</span><span class="chip">SSH hardening</span></div>
+    </div>
+
+    <!-- Python -->
+    <div class="entry searchable" data-keywords="python scripting automation parsing logs regex hashlib argparse subprocess">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">Python</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> Python is your primary programming language across all 8 projects. In cybersecurity, Python is the standard language for security automation, tooling, log analysis, and scripting — it's readable, fast to write, and has a massive library ecosystem for security work.</p>
+        <p><strong>How you used it:</strong> Every project is Python-driven. Specific applications include: log file parsing with regex, SHA-256 file hashing with the <code>hashlib</code> library, HTTP server setup with Flask for the honeypot and GSI overlay, Nmap output parsing, email/MIME header analysis, SQL query execution via <code>sqlite3</code>, and command-line tool building with <code>argparse</code>.</p>
+        <p><strong>Libraries you've genuinely used:</strong></p>
+        <table class="kv-table">
+          <tr><td>os, sys</td><td>Filesystem traversal, path manipulation, exit codes</td></tr>
+          <tr><td>re</td><td>Regex — the backbone of log parsing</td></tr>
+          <tr><td>hashlib</td><td>SHA-256 hashing in the FIM project</td></tr>
+          <tr><td>argparse</td><td>Building command-line interfaces for all tools</td></tr>
+          <tr><td>json</td><td>Reading/writing structured data, baseline storage</td></tr>
+          <tr><td>subprocess</td><td>Running shell commands from Python (Nmap calls)</td></tr>
+          <tr><td>sqlite3</td><td>Database interaction in the SQL UAR project</td></tr>
+          <tr><td>email/MIME</td><td>Email header parsing in the Phishing Analyzer</td></tr>
+          <tr><td>flask</td><td>HTTP listener for honeypot + CS2 GSI event stream</td></tr>
+          <tr><td>datetime</td><td>Timestamp processing, session timing</td></tr>
+        </table>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"Python is my primary language for security automation. Every tool in my portfolio — log analysis, FIM, network scanning, phishing detection — is Python-driven. I don't just use tools, I build them. That means I understand exactly what commercial products are doing under the hood."</div>
+      </div>
+    </div>
+
+    <!-- Bash -->
+    <div class="entry searchable" data-keywords="bash shell scripting automation cron linux grep awk sed cis">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">Bash Scripting</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> Bash (Bourne Again Shell) is the native scripting language for Linux. Where Python is better for structured programs, Bash excels at orchestrating system commands, file manipulation, and quick automation that needs to run directly on a host without any dependencies.</p>
+        <p><strong>How you used it:</strong> The CIS Benchmark Auditor (Project 2) is largely Bash — each benchmark check is a shell command that tests a specific configuration. For example, checking whether SSH root login is disabled means running <code>grep "PermitRootLogin no" /etc/ssh/sshd_config</code> and returning pass or fail. This is exactly how enterprise scanners like OpenSCAP work internally. You also used Bash at IBM for quick triage scripts and automation during incident response.</p>
+        <p><strong>Key idioms you know:</strong> conditional logic (<code>if/else</code>), loops (<code>for/while</code>), text processing with <code>grep</code>, <code>awk</code>, <code>sed</code>, piping and redirection, exit codes, cron scheduling, and function definitions.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"Bash is my go-to for anything that runs directly on a Linux host. My CIS Benchmark tool is Bash-driven — each check is a shell command that tests a specific security configuration. It's the same approach OpenSCAP takes, just built from scratch to understand the logic."</div>
+      </div>
+    </div>
+
+    <!-- Splunk -->
+    <div class="entry searchable" data-keywords="splunk siem spl search log analysis dashboard alert correlation index sourcetype">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">Splunk</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> Splunk is the most widely deployed SIEM (Security Information and Event Management) platform in enterprise environments. It ingests logs from every source in an environment — firewalls, endpoints, servers, cloud, applications — indexes them, and makes them searchable in near real time. Alerts fire when a search matches a threshold.</p>
+        <p><strong>How you use it:</strong> Active daily practice as part of your SOC rotation. You write SPL (Splunk Processing Language) queries, build detection logic, and practice alert triage. SPL is SQL-like — it's a pipeline: <code>index=windows EventCode=4625 | stats count by src_ip | where count > 5</code> would flag IPs with more than 5 failed logins (brute force indicator).</p>
+        <p><strong>Core SPL commands:</strong></p>
+        <table class="kv-table">
+          <tr><td>search</td><td>Filter events — <code>index=main sourcetype=syslog "failed password"</code></td></tr>
+          <tr><td>stats</td><td>Aggregate — <code>| stats count by src_ip</code></td></tr>
+          <tr><td>eval</td><td>Create calculated fields — <code>| eval severity=if(count>10,"high","low")</code></td></tr>
+          <tr><td>rex</td><td>Extract fields with regex</td></tr>
+          <tr><td>timechart</td><td>Visualize events over time</td></tr>
+          <tr><td>transaction</td><td>Group related events into a single event (sessions)</td></tr>
+          <tr><td>lookup</td><td>Enrich with external data (threat intel feeds)</td></tr>
+        </table>
+        <p><strong>Key architecture concepts:</strong> Index (where data lives), sourcetype (how data is parsed), host (where it came from), forwarders (agents that send data to Splunk), search heads vs indexers.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I practice Splunk daily as part of my SOC learning rotation — writing SPL queries, building detection logic for brute force, lateral movement, and exfiltration patterns. I understand the architecture: forwarders push data, indexers store it, search heads query it. I know how an alert becomes a ticket."</div>
+      </div>
+      <div class="chip-row"><span class="chip">SPL</span><span class="chip">index / sourcetype</span><span class="chip">stats / eval / rex</span><span class="chip">dashboards</span><span class="chip">alerts</span><span class="chip">forwarders</span></div>
+    </div>
+
+    <!-- MITRE ATT&CK -->
+    <div class="entry searchable" data-keywords="mitre attack framework tactics techniques procedures ttp threat intel ta0001 t1565 t1485 t1105">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">MITRE ATT&CK Framework</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> MITRE ATT&CK is a globally recognized adversary behavior knowledge base, organized into 14 Tactics (the strategic goal — "why") and hundreds of Techniques (the specific method — "how"). It's become the common language of threat intelligence, detection engineering, and SOC reporting.</p>
+        <p><strong>The 14 Tactics (in order — memorize these):</strong></p>
+        <table class="kv-table">
+          <tr><td>TA0043</td><td>Reconnaissance — gathering info before attacking</td></tr>
+          <tr><td>TA0042</td><td>Resource Development — acquiring infrastructure</td></tr>
+          <tr><td>TA0001</td><td>Initial Access — getting into the network</td></tr>
+          <tr><td>TA0002</td><td>Execution — running malicious code</td></tr>
+          <tr><td>TA0003</td><td>Persistence — maintaining foothold</td></tr>
+          <tr><td>TA0004</td><td>Privilege Escalation — gaining higher permissions</td></tr>
+          <tr><td>TA0005</td><td>Defense Evasion — hiding from detection</td></tr>
+          <tr><td>TA0006</td><td>Credential Access — stealing credentials</td></tr>
+          <tr><td>TA0007</td><td>Discovery — understanding the environment</td></tr>
+          <tr><td>TA0008</td><td>Lateral Movement — moving through the network</td></tr>
+          <tr><td>TA0009</td><td>Collection — gathering data to exfiltrate</td></tr>
+          <tr><td>TA0011</td><td>Command & Control — communicating with implants</td></tr>
+          <tr><td>TA0010</td><td>Exfiltration — getting data out</td></tr>
+          <tr><td>TA0040</td><td>Impact — destroying or disrupting systems</td></tr>
+        </table>
+        <p><strong>Techniques directly in your projects:</strong> T1565.001 (Stored Data Manipulation — FIM detects), T1485 (Data Destruction — FIM detects), T1105 (Ingress Tool Transfer — FIM detects), T1046 (Network Service Discovery — Network Scanner), T1595 (Active Scanning — Network Scanner).</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"MITRE ATT&CK is how I think about threats — I map it into every project. My FIM tool tags each alert with the technique it detects: T1565.001 for file manipulation, T1485 for data destruction. When I write a detection, I don't just ask 'what does this look like in logs' — I ask 'what stage of the kill chain is this attacker in?'"</div>
+      </div>
+      <div class="chip-row"><span class="chip-mitre">T1565.001</span><span class="chip-mitre">T1485</span><span class="chip-mitre">T1105</span><span class="chip-mitre">T1046</span><span class="chip-mitre">T1595</span><span class="chip-mitre">T1053 (Scheduled Task)</span><span class="chip-mitre">T1078 (Valid Accounts)</span></div>
+    </div>
+
+    <!-- Wireshark -->
+    <div class="entry searchable" data-keywords="wireshark pcap packet capture network analysis traffic filter c2 beaconing">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">Wireshark</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> Wireshark is the industry standard for packet capture and network traffic analysis. It captures raw packets off the wire (or reads PCAP files) and lets you filter and inspect every byte of every conversation — from TCP handshakes to HTTP payloads to DNS lookups.</p>
+        <p><strong>How you use it:</strong> Daily SOC rotation — Network Analysis day. You analyze PCAPs to identify malicious traffic patterns. Key SOC scenarios: C2 beaconing (regular intervals, unusual destination, small consistent payload), data exfiltration (large outbound transfers, unusual protocols), DNS tunneling (abnormally large DNS queries), credential theft over plaintext protocols (HTTP, FTP, Telnet).</p>
+        <p><strong>Display filters you should know:</strong></p>
+        <table class="kv-table">
+          <tr><td><code>tcp.port == 443</code></td><td>Filter HTTPS traffic</td></tr>
+          <tr><td><code>http.request.method == "POST"</code></td><td>Outbound data submissions</td></tr>
+          <tr><td><code>dns</code></td><td>All DNS traffic (look for tunneling)</td></tr>
+          <tr><td><code>ip.addr == 10.0.0.5</code></td><td>Traffic to/from a specific IP</td></tr>
+          <tr><td><code>frame contains "password"</code></td><td>Find credential strings</td></tr>
+          <tr><td><code>tcp.flags.syn == 1 && tcp.flags.ack == 0</code></td><td>SYN scan detection</td></tr>
+        </table>
+        <p><strong>What to look for in a PCAP:</strong> Unusual destination IPs/ports, traffic at regular intervals (beaconing), large outbound payloads, cleartext credentials, unexpected protocols (IRC, unusual high ports), DNS queries to newly registered domains.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I do Wireshark practice daily — analyzing PCAPs to identify C2 beaconing, data exfiltration, and credential theft. Network forensics is a core SOC competency. I can filter a PCAP, follow a TCP stream, and reconstruct what an attacker was doing based purely on packet data."</div>
+      </div>
+      <div class="chip-row"><span class="chip">PCAP</span><span class="chip">BPF filters</span><span class="chip">TCP stream follow</span><span class="chip">DNS analysis</span><span class="chip">C2 beaconing</span><span class="chip">protocol analysis</span></div>
+    </div>
+
+    <!-- Nmap -->
+    <div class="entry searchable" data-keywords="nmap network scanner port scan host discovery service version detection python wrapper">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">Nmap</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> Nmap (Network Mapper) is the standard tool for network discovery, port scanning, and service fingerprinting. Every security professional uses it — for asset discovery, vulnerability assessment setup, and verifying attack surface.</p>
+        <p><strong>How you used it:</strong> You wrapped Nmap in Python for Project 4 (Network Scanner). Your tool calls Nmap programmatically, parses the XML output, and generates a risk-rated report — flagging dangerous exposed services like Telnet, FTP, unpatched SMB, and RDP.</p>
+        <p><strong>Important flags:</strong></p>
+        <table class="kv-table">
+          <tr><td><code>-sV</code></td><td>Service version detection</td></tr>
+          <tr><td><code>-sC</code></td><td>Run default NSE scripts</td></tr>
+          <tr><td><code>-O</code></td><td>OS detection</td></tr>
+          <tr><td><code>-p-</code></td><td>Scan all 65535 ports</td></tr>
+          <tr><td><code>-sS</code></td><td>SYN (stealth) scan</td></tr>
+          <tr><td><code>-oX</code></td><td>XML output (for programmatic parsing)</td></tr>
+          <tr><td><code>-T4</code></td><td>Aggressive timing (faster scan)</td></tr>
+        </table>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I built a Python wrapper around Nmap for my Network Scanner — it runs targeted scans, parses the XML output, and produces a structured security report with risk ratings. Building the wrapper forced me to understand every output field, not just read a pretty UI."</div>
+      </div>
+      <div class="chip-row"><span class="chip">-sV -sC</span><span class="chip">-oX (XML parse)</span><span class="chip">python-nmap</span><span class="chip">service fingerprinting</span></div>
+    </div>
+
+    <!-- CIS Benchmarks -->
+    <div class="entry searchable" data-keywords="cis benchmark compliance configuration standard level 1 level 2 hardening soc2 iso hipaa fedramp">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">CIS Benchmarks</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> CIS (Center for Internet Security) Benchmarks are consensus-developed, prescriptive security configuration guides for operating systems, cloud platforms, and applications. Level 1 = essential security baseline (lower impact on functionality). Level 2 = defense in depth (more restrictive, may impact usability).</p>
+        <p><strong>Why they matter:</strong> CIS Benchmarks are referenced as a technical control standard in virtually every major compliance framework — SOC 2, ISO 27001, PCI DSS, HIPAA, and FedRAMP all point to CIS as an acceptable hardening baseline. Knowing them deeply is a significant differentiator in both SOC and GRC roles.</p>
+        <p><strong>Major benchmark areas for Linux:</strong> Filesystem partition configuration, software patching, secure boot settings, process hardening, mandatory access control (SELinux/AppArmor), network parameter tuning (sysctl), logging and audit configuration, SSH daemon hardening, password and account policy, file permissions.</p>
+        <p><strong>How you used it:</strong> Audit & Compliance at Kyndryl, and you built the entire CIS Benchmark Auditor (Project 2) — an automated script that runs through every Level 1 check and generates a pass/fail compliance report with remediation guidance.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I built an automated CIS Benchmark auditor — it checks a Linux host against every Level 1 control and outputs a pass/fail compliance report with remediation steps. This is the same logic Tenable and Qualys use for compliance scanning. I built it from scratch to truly understand what each check is testing and why."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Level 1 / 2</span><span class="chip">sysctl hardening</span><span class="chip">PAM</span><span class="chip">SSH hardening</span><span class="chip">audit rules</span><span class="chip">password policy</span></div>
+    </div>
+
+    <!-- SQL -->
+    <div class="entry searchable" data-keywords="sql database query user access review UAR privilege orphan account compliance sqlite">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">SQL</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> SQL (Structured Query Language) is the standard language for querying relational databases. In GRC/compliance contexts, SQL is primarily used for user access reviews — systematically identifying who has access to what, detecting privilege violations, and generating audit evidence.</p>
+        <p><strong>How you used it:</strong> Project 8 (SQL UAR Audit) is built entirely in SQL and Python with SQLite. You simulate a realistic user/permissions database and write queries to identify: orphaned accounts (user terminated but access not revoked), over-privileged users (access exceeding their job function), dormant accounts (no login in 90+ days), shared accounts (SOD violation), and admin-level accounts missing MFA enrollment.</p>
+        <p><strong>Key query patterns for access reviews:</strong></p>
+        <table class="kv-table">
+          <tr><td>Orphaned accounts</td><td><code>LEFT JOIN</code> users to HR feed — find users with no active employee record</td></tr>
+          <tr><td>Privilege creep</td><td><code>GROUP BY</code> user, count roles — flag users with role count above baseline</td></tr>
+          <tr><td>Dormant accounts</td><td><code>WHERE last_login < DATE('now', '-90 days')</code></td></tr>
+          <tr><td>SoD violations</td><td>Users who hold conflicting roles (e.g., both "create payment" and "approve payment")</td></tr>
+        </table>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"My SQL project simulates a real compliance UAR workflow — I query a user database to surface orphaned accounts, privilege creep, dormant access, and separation-of-duties violations, then format the output as an audit deliverable. This is the exact access review evidence required for SOC 2 Type II. I designed it based on the real access reviews I ran at Kyndryl."</div>
+      </div>
+      <div class="chip-row"><span class="chip">SELECT / JOIN</span><span class="chip">WHERE / GROUP BY</span><span class="chip">SQLite</span><span class="chip">least privilege</span><span class="chip">UAR</span><span class="chip">SoD</span></div>
+    </div>
+
+    <!-- SHA-256 -->
+    <div class="entry searchable" data-keywords="sha256 hash hashing file integrity cryptography hashlib baseline drift">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">SHA-256 / Cryptographic Hashing</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> SHA-256 is a one-way cryptographic hash function from the SHA-2 family. It produces a deterministic 256-bit (64 hex character) fingerprint of any input. Change even a single bit of a file and the hash output changes completely — this is called the avalanche effect. It's computationally infeasible to reverse a SHA-256 hash to its original input.</p>
+        <p><strong>How you used it:</strong> The FIM project (Project 7) uses SHA-256 as its detection engine. Every monitored file gets hashed at baseline. A scheduled process re-hashes files and compares against the stored baseline. Hash change = anomaly. The stored baseline is a JSON file mapping filepath → expected hash → last verified timestamp.</p>
+        <p><strong>The code is simple, the concept is powerful:</strong> <code>import hashlib; hash = hashlib.sha256(open(filepath,'rb').read()).hexdigest()</code>. That's the core of how Tripwire, OSSEC, and every commercial FIM tool works.</p>
+        <p><strong>Why it's important in compliance:</strong> FIM using cryptographic hashing is a mandatory control in PCI DSS (Requirement 11.5), referenced in SOC 2, and a best practice in ISO 27001. Auditors want to see evidence that critical system files are being monitored for unauthorized modification.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"SHA-256 hashing is the core of my FIM tool. I baseline every critical file, store the hash, then detect any drift on a schedule. If the hash changes, that's either a legitimate approved change or an unauthorized modification — both need to be logged and reviewed. It's the same approach Tripwire uses, which is PCI DSS required."</div>
+      </div>
+    </div>
+
+    <!-- Windows Event IDs -->
+    <div class="entry searchable" data-keywords="windows event id 4624 4625 4648 4688 4698 4720 evtx log siem detection">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">Windows Event IDs</span>
+        <span class="entry-badge badge-navy">Tool</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What they are:</strong> Windows logs security events with numeric IDs in the Security, System, and Application event logs. These IDs are the raw material of Windows-based SIEM detection rules. Every SOC analyst needs these memorized — they appear in alert names, SIEM queries, and incident reports constantly.</p>
+        <table class="kv-table">
+          <tr><td><strong>4624</strong></td><td>Successful logon — baseline noise, but abnormal logon types (Type 3 = network, Type 10 = remote interactive) are interesting</td></tr>
+          <tr><td><strong>4625</strong></td><td>Failed logon — threshold-based detection for brute force (e.g., 5+ in 60s from same IP)</td></tr>
+          <tr><td><strong>4648</strong></td><td>Logon using explicit credentials — common in pass-the-hash and lateral movement</td></tr>
+          <tr><td><strong>4688</strong></td><td>New process created — process name + parent process tells you a lot (e.g., Word spawning PowerShell)</td></tr>
+          <tr><td><strong>4698</strong></td><td>Scheduled task created — common persistence mechanism (TA0003)</td></tr>
+          <tr><td><strong>4720</strong></td><td>User account created — should be rare, any unexpected creation is suspicious</td></tr>
+          <tr><td><strong>4732</strong></td><td>User added to privileged group — immediate investigation trigger</td></tr>
+          <tr><td><strong>4776</strong></td><td>Credential validation attempt (NTLM) — watch for spray patterns</td></tr>
+          <tr><td><strong>7045</strong></td><td>New service installed — common malware persistence method</td></tr>
+          <tr><td><strong>1102</strong></td><td>Audit log cleared — critical. An attacker covering their tracks.</td></tr>
+        </table>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"Windows Event IDs are the backbone of Windows-based detection. I know the critical ones cold — 4625 for brute force, 4688 for suspicious process creation, 4698 for scheduled task persistence, 1102 for log clearing. When I'm writing a Splunk detection rule, I start with the Event ID and work backwards from there."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ WORK EXPERIENCE ══════════ -->
+  <section class="section" id="experience">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-gold">Work Experience</span></div>
+    <h2 class="section-title">How to talk about where you've been</h2>
+    <p class="section-intro">Your IBM and Kyndryl experience is the backbone of your candidacy. This is what sets you apart from other M.S. students with only academic projects. Own it confidently.</p>
+
+    <div class="entry searchable" data-keywords="ibm global linux security sme tier 3 incident response IR enterprise">
+      <div class="entry-stripe stripe-gold"></div>
+      <div class="entry-head">
+        <span class="entry-title">IBM — Global Linux Security SME + Tier-3 IR Lead</span>
+        <span class="entry-badge badge-gold">Work</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What "Global Linux Security SME" actually means:</strong> SME = Subject Matter Expert. IBM is a company with tens of thousands of Linux servers across every major region. When another team — in any region — had a Linux security question they couldn't answer, you were who they called. That is not a junior role. It means IBM trusted your Linux security judgment globally.</p>
+        <p><strong>What "Tier-3 IR Lead" actually means:</strong> Incident response is structured in tiers. Tier-1 handles known, routine incidents from a playbook. Tier-2 handles escalations requiring more investigation. Tier-3 is for incidents that stumped Tier-1 and Tier-2 — novel attacks, deep forensics, situations with no playbook. You led that function. That implies comfort with uncertainty, deep technical depth, and owning the resolution of the hardest problems.</p>
+        <p><strong>What you likely did day-to-day:</strong> Triaging escalated security incidents on Linux hosts, performing log forensics (auth logs, audit logs, syslog), advising on secure configuration and hardening, responding to CVEs affecting Linux services, managing sudoers and privilege configurations, reviewing access requests, developing triage runbooks, and post-incident analysis.</p>
+        <p><strong>How to handle "tell me about a time you responded to an incident":</strong> Use the STAR format — Situation (Linux host showing unusual outbound traffic), Task (Tier-1/2 couldn't identify the source), Action (reviewed auth logs, process trees, network connections — identified a compromised service account running a rogue cron job), Result (isolated host, revoked credentials, patched the exploited service, wrote a detection rule).</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"At IBM I was the global Linux security SME — when teams in any region had a Linux security problem they couldn't solve, it came to me. As Tier-3 IR lead I handled the incidents that had already stumped two tiers below me. That experience gave me deep hands-on exposure to enterprise-scale threat response and the judgment to operate without a playbook."</div>
+      </div>
+    </div>
+
+    <div class="entry searchable" data-keywords="kyndryl audit compliance focal soc2 iso 27001 grc evidence control assessment">
+      <div class="entry-stripe stripe-gold"></div>
+      <div class="entry-head">
+        <span class="entry-title">Kyndryl — Audit & Compliance Focal</span>
+        <span class="entry-badge badge-gold">Work</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>Context:</strong> Kyndryl is the managed infrastructure company spun off from IBM in 2021 — one of the largest IT infrastructure services companies in the world. You moved here as Audit & Compliance Focal, shifting from purely technical IR work into the GRC lane.</p>
+        <p><strong>What "Audit & Compliance Focal" means:</strong> You were the central point of contact for compliance activities — the person who coordinated audit evidence, managed control assessments, tracked remediation of gaps, and served as the liaison between technical teams and external auditors. This is exactly the role a GRC Analyst plays.</p>
+        <p><strong>What you likely did:</strong> Collecting and organizing evidence for SOC 2 / ISO 27001 audits, running user access reviews (which you turned into Project 8), tracking open control deficiencies, writing or updating security policies, reviewing vendor risk assessments, and participating in audit walkthroughs with external auditors.</p>
+        <p><strong>Why this is gold for GRC roles:</strong> Most GRC candidates have academic knowledge of frameworks. You have real hands-on experience being the focal point for an enterprise compliance program at a major infrastructure company. That is rare and valuable.</p>
+        <p><strong>The bridge to your projects:</strong> The SQL UAR project exists because you ran real access reviews here and wanted to automate the logic. The CIS Benchmark project came from the hardening standards you worked with. Your IBM experience drove the IR-focused projects. Your entire portfolio is experience-backed, not just theoretical.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"At Kyndryl I was the compliance focal for the team — I owned audit evidence collection, tracked control gaps, and ran access reviews. That's why my SQL UAR project mirrors a real audit workflow rather than a textbook example. Everything I've built comes directly from problems I encountered in the field."</div>
+      </div>
+    </div>
+
+    <div class="entry searchable" data-keywords="harlem children zone data aide current role pace university ms cybersecurity gpa">
+      <div class="entry-stripe stripe-gold"></div>
+      <div class="entry-head">
+        <span class="entry-title">Harlem Children's Zone — Data Aide + Pace M.S. (Current)</span>
+        <span class="entry-badge badge-gold">Work</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>How to frame this period:</strong> This is your "bridge" period — you're completing your M.S. while building a public portfolio that proves your skills, not just claims them. That combination is the story: enterprise experience (IBM/Kyndryl) + formal academic rigor (Pace, 3.92 GPA) + self-driven project work (8 open-source tools on GitHub).</p>
+        <p><strong>The narrative:</strong> After enterprise roles at IBM and Kyndryl you pursued your M.S. in Cybersecurity to formalize and deepen your knowledge, and simultaneously built a portfolio of 8 open-source blue team tools to demonstrate what you can do in a hands-on context. That's a person who invests in themselves — most candidates do one or two of these things, not all three at once.</p>
+        <p><strong>GPA matters here:</strong> 3.92 in a technical M.S. program signals intellectual rigor. Mention it if they ask about your education.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I'm currently finishing my M.S. in Cybersecurity at Pace — 3.92 GPA — while working at Harlem Children's Zone. The past year I've focused on building my GitHub portfolio: 8 open-source blue team tools that back up the enterprise experience from IBM and Kyndryl with concrete, demonstrable work."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CERTIFICATIONS ══════════ -->
+  <section class="section" id="certs">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-plum">Certifications</span></div>
+    <h2 class="section-title">In progress — how to talk about them</h2>
+    <p class="section-intro">Both are in progress and expected April 2026. Never describe them as active until you've confirmed passing. Do describe what they cover and why you're pursuing them — it signals depth and commitment.</p>
+
+    <div class="entry searchable" data-keywords="comptia security plus SY0-701 dod 8570 certification domains exam">
+      <div class="entry-stripe stripe-plum"></div>
+      <div class="entry-head">
+        <span class="entry-title">CompTIA Security+</span>
+        <span class="entry-badge badge-plum">In Progress</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The most widely recognized entry-to-mid security certification. It's vendor-neutral, globally recognized, and DoD 8570 approved — required for many federal and defense contractor security positions. Most SOC Analyst job postings list it as preferred or required.</p>
+        <p><strong>Current exam: SY0-701.</strong> Five domains:</p>
+        <table class="kv-table">
+          <tr><td>Domain 1 (12%)</td><td>General Security Concepts — basic terminology, controls, cryptography</td></tr>
+          <tr><td>Domain 2 (22%)</td><td>Threats, Vulnerabilities & Mitigations — attack types, malware, social engineering</td></tr>
+          <tr><td>Domain 3 (18%)</td><td>Security Architecture — network design, cloud, virtualization</td></tr>
+          <tr><td>Domain 4 (28%)</td><td>Security Operations — monitoring, IR, identity management — highest weight</td></tr>
+          <tr><td>Domain 5 (20%)</td><td>Security Program Management — GRC, policies, risk management</td></tr>
+        </table>
+        <p><strong>Key things it covers that you should be able to discuss:</strong> CIA triad, defense in depth, zero trust architecture, threat intelligence, vulnerability scanning vs. penetration testing, SOAR, IR lifecycle (PICERL), PKI and certificate management, identity federation (SAML, OAuth, OIDC).</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I'm finishing Security+ this month. It's been a good framework for formalizing things I've done hands-on — the operations domain covers IR workflows I ran at IBM, and the GRC domain maps directly to my compliance work at Kyndryl."</div>
+      </div>
+    </div>
+
+    <div class="entry searchable" data-keywords="iso 27001 internal auditor isms information security management standard annex a controls soa">
+      <div class="entry-stripe stripe-plum"></div>
+      <div class="entry-head">
+        <span class="entry-title">ISO 27001 Internal Auditor</span>
+        <span class="entry-badge badge-plum">In Progress</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> ISO 27001 is the international standard for establishing, implementing, and managing an Information Security Management System (ISMS). The Internal Auditor certification qualifies you to independently audit an organization's ISMS against the standard — a formal credential for GRC roles.</p>
+        <p><strong>Key concepts you should know:</strong></p>
+        <table class="kv-table">
+          <tr><td>ISMS</td><td>Information Security Management System — the framework of policies, processes, and controls</td></tr>
+          <tr><td>Annex A</td><td>93 controls across 4 themes (Organizational, People, Physical, Technological)</td></tr>
+          <tr><td>SoA</td><td>Statement of Applicability — which controls apply to the org, which are excluded and why</td></tr>
+          <tr><td>Risk Assessment</td><td>Identify assets → identify threats → assess likelihood/impact → decide treatment</td></tr>
+          <tr><td>PDCA cycle</td><td>Plan-Do-Check-Act — the continuous improvement loop for the ISMS</td></tr>
+          <tr><td>Nonconformity</td><td>A finding where the org doesn't meet a standard requirement</td></tr>
+          <tr><td>Corrective Action</td><td>The documented plan to fix a nonconformity and prevent recurrence</td></tr>
+          <tr><td>Audit evidence</td><td>Records, interviews, observations — how you verify a control is operating effectively</td></tr>
+        </table>
+        <p><strong>Why this is powerful for GRC interviews:</strong> Most GRC candidates know what ISO 27001 is. Auditor certification means you can evaluate whether controls actually work — not just document that they exist. That's the difference between a junior and mid-level GRC professional.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I'm finishing my ISO 27001 Internal Auditor certification — which ties directly to my compliance work at Kyndryl where I collected audit evidence and tracked ISMS controls. Being able to formally audit an ISMS, identify nonconformities, and write corrective action findings is a step beyond just knowing the standard."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ KEY CONCEPTS ══════════ -->
+  <section class="section" id="concepts">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-rust">Key Concepts</span></div>
+    <h2 class="section-title">Things a recruiter might ask about</h2>
+    <p class="section-intro">These aren't on your resume explicitly but are foundational to cybersecurity conversations. Know these cold.</p>
+
+    <div class="entry searchable" data-keywords="incident response picerl lifecycle phases preparation identification containment eradication recovery">
+      <div class="entry-stripe stripe-rust"></div>
+      <div class="entry-head">
+        <span class="entry-title">Incident Response Lifecycle (PICERL)</span>
+        <span class="entry-badge badge-rust">Concept</span>
+      </div>
+      <div class="entry-body">
+        <p>The standard IR lifecycle taught in NIST SP 800-61 and referenced in Security+. Every SOC role interview will reference this. PICERL is a common mnemonic:</p>
+        <table class="kv-table">
+          <tr><td><strong>P — Preparation</strong></td><td>Build playbooks, configure tooling, train the team, establish communication channels. This is the 80% of IR work done before any incident.</td></tr>
+          <tr><td><strong>I — Identification</strong></td><td>Detect and confirm an incident is occurring. Distinguish true positives from false positives. Assign severity. Log everything from this moment.</td></tr>
+          <tr><td><strong>C — Containment</strong></td><td>Stop the bleeding — isolate affected systems, block C2 IPs, disable compromised accounts. Short-term containment buys time; long-term containment stabilizes the environment.</td></tr>
+          <tr><td><strong>E — Eradication</strong></td><td>Remove the threat — delete malware, close the access vector, patch the vulnerability. Don't skip to recovery before this is done.</td></tr>
+          <tr><td><strong>R — Recovery</strong></td><td>Restore affected systems to normal operation. Monitor closely post-recovery for re-infection. Validate that the fix actually worked.</td></tr>
+          <tr><td><strong>L — Lessons Learned</strong></td><td>Post-incident review. What happened, why, what did we do well, what do we improve. Update playbooks. This step is often skipped under pressure — don't let it be.</td></tr>
+        </table>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"The IR lifecycle I follow is PICERL — Preparation, Identification, Containment, Eradication, Recovery, Lessons Learned. At IBM as Tier-3 lead I was primarily operating in Identification and Containment — by the time something reached Tier-3, Preparation had already failed somewhere and I had to contain quickly before writing the eradication plan."</div>
+      </div>
+    </div>
+
+    <div class="entry searchable" data-keywords="cia triad confidentiality integrity availability security fundamentals">
+      <div class="entry-stripe stripe-rust"></div>
+      <div class="entry-head">
+        <span class="entry-title">CIA Triad + Core Security Principles</span>
+        <span class="entry-badge badge-rust">Concept</span>
+      </div>
+      <div class="entry-body">
+        <p>The three pillars of information security. Attackers always target at least one of these.</p>
+        <table class="kv-table">
+          <tr><td><strong>Confidentiality</strong></td><td>Information is only accessible to those authorized. Attacks: data exfiltration, eavesdropping, credential theft. Controls: encryption, access control, MFA.</td></tr>
+          <tr><td><strong>Integrity</strong></td><td>Information is accurate and has not been tampered with. Attacks: man-in-the-middle, file modification (what FIM detects), SQL injection. Controls: hashing, digital signatures, FIM.</td></tr>
+          <tr><td><strong>Availability</strong></td><td>Systems are accessible when needed. Attacks: DDoS, ransomware. Controls: redundancy, backups, DDoS mitigation, DR planning.</td></tr>
+        </table>
+        <p><strong>Other principles to know:</strong> Least Privilege (only the access needed), Defense in Depth (layered controls — if one fails, another catches it), Zero Trust (never trust, always verify — even inside the network), Need to Know, Separation of Duties (no single person controls an entire process).</p>
+      </div>
+    </div>
+
+    <div class="entry searchable" data-keywords="soc grc roles difference analyst tier siem threat hunt compliance risk">
+      <div class="entry-stripe stripe-rust"></div>
+      <div class="entry-head">
+        <span class="entry-title">SOC vs GRC — Know the difference</span>
+        <span class="entry-badge badge-rust">Concept</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>SOC (Security Operations Center):</strong> Operational, reactive, technical. Day-to-day monitoring, alert triage, incident response, threat hunting. Tools: SIEM, EDR, network detection, ticketing. Measured by: mean time to detect (MTTD), mean time to respond (MTTR), tickets closed, false positive rate. You bring: IBM IR experience, all 8 projects, Splunk/Wireshark practice.</p>
+        <p><strong>GRC (Governance, Risk & Compliance):</strong> Strategic, proactive, process-oriented. Policy development, risk assessments, framework compliance (ISO 27001, SOC 2, NIST CSF), vendor risk management, audit evidence, control testing. Tools: GRC platforms (ServiceNow, Archer), Excel, ticketing. Measured by: audit findings closed, compliance posture score, risk register currency. You bring: Kyndryl compliance experience, SQL UAR project, CIS Benchmark project, ISO 27001 cert.</p>
+        <p><strong>Your unique position:</strong> You are genuinely qualified for both. Most candidates pick one lane — you have real enterprise experience in both. Lead with the role's emphasis but always mention the other lane as a differentiator.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CHEATSHEETS ══════════ -->
+  <section class="section" id="cheatsheet">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-navy">Quick Reference</span></div>
+    <h2 class="section-title">Cheatsheets</h2>
+    <p class="section-intro">These are the fast-recall items. Review these before every screening call.</p>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <div class="cheat-title">Common TCP Ports</div>
+        <div class="cheat-row"><span class="cheat-key">21</span><span class="cheat-val">FTP — cleartext, risky</span></div>
+        <div class="cheat-row"><span class="cheat-key">22</span><span class="cheat-val">SSH — encrypted remote</span></div>
+        <div class="cheat-row"><span class="cheat-key">23</span><span class="cheat-key" style="color:#991b1b">Telnet — cleartext, always bad</span></div>
+        <div class="cheat-row"><span class="cheat-key">25</span><span class="cheat-val">SMTP — email sending</span></div>
+        <div class="cheat-row"><span class="cheat-key">53</span><span class="cheat-val">DNS — watch for tunneling</span></div>
+        <div class="cheat-row"><span class="cheat-key">80/443</span><span class="cheat-val">HTTP / HTTPS</span></div>
+        <div class="cheat-row"><span class="cheat-key">135/445</span><span class="cheat-val">SMB — common attack vector</span></div>
+        <div class="cheat-row"><span class="cheat-key">3389</span><span class="cheat-key" style="color:#991b1b">RDP — never expose externally</span></div>
+        <div class="cheat-row"><span class="cheat-key">8080/8443</span><span class="cheat-val">Alt HTTP/HTTPS</span></div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-title">Windows Event IDs</div>
+        <div class="cheat-row"><span class="cheat-key">4624</span><span class="cheat-val">Successful logon</span></div>
+        <div class="cheat-row"><span class="cheat-key">4625</span><span class="cheat-val">Failed logon (brute force)</span></div>
+        <div class="cheat-row"><span class="cheat-key">4648</span><span class="cheat-val">Explicit credentials (PtH)</span></div>
+        <div class="cheat-row"><span class="cheat-key">4688</span><span class="cheat-val">Process created</span></div>
+        <div class="cheat-row"><span class="cheat-key">4698</span><span class="cheat-val">Scheduled task (persistence)</span></div>
+        <div class="cheat-row"><span class="cheat-key">4720</span><span class="cheat-val">New user created</span></div>
+        <div class="cheat-row"><span class="cheat-key">4732</span><span class="cheat-val">Added to privileged group</span></div>
+        <div class="cheat-row"><span class="cheat-key">7045</span><span class="cheat-val">New service installed</span></div>
+        <div class="cheat-row"><span class="cheat-key">1102</span><span class="cheat-key" style="color:#991b1b">Audit log cleared!</span></div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-title">MITRE ATT&CK — Top Tactics</div>
+        <div class="cheat-row"><span class="cheat-key">TA0001</span><span class="cheat-val">Initial Access</span></div>
+        <div class="cheat-row"><span class="cheat-key">TA0002</span><span class="cheat-val">Execution</span></div>
+        <div class="cheat-row"><span class="cheat-key">TA0003</span><span class="cheat-val">Persistence</span></div>
+        <div class="cheat-row"><span class="cheat-key">TA0004</span><span class="cheat-val">Privilege Escalation</span></div>
+        <div class="cheat-row"><span class="cheat-key">TA0005</span><span class="cheat-val">Defense Evasion</span></div>
+        <div class="cheat-row"><span class="cheat-key">TA0006</span><span class="cheat-val">Credential Access</span></div>
+        <div class="cheat-row"><span class="cheat-key">TA0008</span><span class="cheat-val">Lateral Movement</span></div>
+        <div class="cheat-row"><span class="cheat-key">TA0010</span><span class="cheat-val">Exfiltration</span></div>
+        <div class="cheat-row"><span class="cheat-key">TA0040</span><span class="cheat-val">Impact</span></div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-title">IR Lifecycle (PICERL)</div>
+        <div class="cheat-row"><span class="cheat-key">P</span><span class="cheat-val">Preparation</span></div>
+        <div class="cheat-row"><span class="cheat-key">I</span><span class="cheat-val">Identification</span></div>
+        <div class="cheat-row"><span class="cheat-key">C</span><span class="cheat-val">Containment</span></div>
+        <div class="cheat-row"><span class="cheat-key">E</span><span class="cheat-val">Eradication</span></div>
+        <div class="cheat-row"><span class="cheat-key">R</span><span class="cheat-val">Recovery</span></div>
+        <div class="cheat-row"><span class="cheat-key">L</span><span class="cheat-val">Lessons Learned</span></div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-title">Compliance Frameworks</div>
+        <div class="cheat-row"><span class="cheat-key">SOC 2</span><span class="cheat-val">SaaS / service orgs, Trust Service Criteria</span></div>
+        <div class="cheat-row"><span class="cheat-key">ISO 27001</span><span class="cheat-val">International ISMS standard, 93 controls</span></div>
+        <div class="cheat-row"><span class="cheat-key">PCI DSS</span><span class="cheat-val">Payment card data, 12 requirements</span></div>
+        <div class="cheat-row"><span class="cheat-key">HIPAA</span><span class="cheat-val">Healthcare data, PHI protection</span></div>
+        <div class="cheat-row"><span class="cheat-key">NIST CSF</span><span class="cheat-val">Identify, Protect, Detect, Respond, Recover</span></div>
+        <div class="cheat-row"><span class="cheat-key">FedRAMP</span><span class="cheat-val">Federal cloud authorization, based on NIST 800-53</span></div>
+        <div class="cheat-row"><span class="cheat-key">GDPR</span><span class="cheat-val">EU data privacy, consent + breach notification</span></div>
+      </div>
+      <div class="cheat-card">
+        <div class="cheat-title">Your Projects at a Glance</div>
+        <div class="cheat-row"><span class="cheat-key">P1</span><span class="cheat-val">Log Analyzer — auth log parsing</span></div>
+        <div class="cheat-row"><span class="cheat-key">P2</span><span class="cheat-val">CIS Benchmark — compliance auditor</span></div>
+        <div class="cheat-row"><span class="cheat-key">P3</span><span class="cheat-val">Phishing Analyzer — email/URL intel</span></div>
+        <div class="cheat-row"><span class="cheat-key">P4</span><span class="cheat-val">Network Scanner — Nmap wrapper</span></div>
+        <div class="cheat-row"><span class="cheat-key">P5</span><span class="cheat-val">MITRE Mapper — ATT&CK intelligence</span></div>
+        <div class="cheat-row"><span class="cheat-key">P6</span><span class="cheat-val">Honeypot — deception + TTP capture</span></div>
+        <div class="cheat-row"><span class="cheat-key">P7</span><span class="cheat-val">FIM — SHA-256 file integrity</span></div>
+        <div class="cheat-row"><span class="cheat-key">P8</span><span class="cheat-val">SQL UAR — compliance audit</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PROJECTS ══════════ -->
+  <section class="section" id="p1">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-forest">Project 1</span></div>
+    <h2 class="section-title">Log Analyzer</h2>
+    <div class="entry searchable" data-keywords="log analyzer python auth.log syslog failed login brute force detection regex">
+      <div class="entry-stripe stripe-forest"></div>
+      <div class="entry-head">
+        <span class="entry-title">log-analyzer</span>
+        <span class="entry-badge badge-forest">github.com/SankethSubhas</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What problem does it solve?</strong> Linux servers log every login attempt, sudo command, service restart, and system message to files like <code>/var/log/auth.log</code> and <code>/var/log/syslog</code>. Manually reading these files during an incident or daily review is tedious and error-prone. The Log Analyzer automates that first-pass triage — surfacing the things that actually matter.</p>
+        <p><strong>What it does:</strong> Takes one or more log files as input. Parses each line with regex to extract timestamps, usernames, source IPs, and event types. Applies detection logic to identify: failed login attempts per IP/user (threshold-based brute force detection), successful logins from unusual hours, unauthorized sudo usage attempts, new user account creation, and repeated SSH connection attempts from the same IP.</p>
+        <p><strong>How it works technically:</strong> The core is a Python regex engine that matches log line patterns. Different log formats (auth.log, syslog, journald) have different structures — the tool handles each parser separately. Results are counted using Python's <code>Counter</code> and <code>defaultdict</code> data structures. When a threshold is crossed (e.g., 5 failures in 60 seconds), the entry is flagged as a security event. Output is a structured report: summary statistics + flagged events, sorted by severity.</p>
+        <p><strong>The security relevance:</strong> This is literally what a Tier-1 SOC analyst does every morning. The difference is they're doing it inside a SIEM (Splunk, QRadar) rather than a command-line script. Building it from scratch forces you to understand the underlying detection logic — threshold-based anomaly detection, pattern matching, and time-windowed correlation — which are the same primitives inside every SIEM alert rule.</p>
+        <p><strong>What you'd add with more time:</strong> Time-based windowing for more accurate brute force detection, IP geolocation lookups, correlation with known malicious IP feeds, and integration into a Splunk or ELK pipeline.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"My Log Analyzer parses Linux auth logs and automatically surfaces brute force patterns, privilege escalation attempts, and suspicious login activity — the same triage a SOC analyst runs manually every day. I built it because I wanted to understand the detection logic inside a SIEM rather than just consume alerts from one."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">regex</span><span class="chip">auth.log</span><span class="chip">syslog</span><span class="chip">brute force detection</span><span class="chip">threshold analysis</span><span class="chip">log parsing</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="p2">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-forest">Project 2</span></div>
+    <h2 class="section-title">CIS Benchmark Auditor</h2>
+    <div class="entry searchable" data-keywords="cis benchmark auditor bash python compliance check level 1 linux hardening configuration openscap tenable">
+      <div class="entry-stripe stripe-forest"></div>
+      <div class="entry-head">
+        <span class="entry-title">cis-benchmark-auditor</span>
+        <span class="entry-badge badge-forest">github.com/SankethSubhas</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What problem does it solve?</strong> Before you can audit a system's security posture, you need a standard to audit against. CIS Benchmarks are that standard. But manually working through hundreds of benchmark checks is slow and inconsistent. This tool automates the entire assessment.</p>
+        <p><strong>What it does:</strong> Runs a host through CIS Benchmark Level 1 controls for Linux. Each check tests a specific configuration item and returns pass, fail, or not-applicable. At the end, it generates a formatted compliance report showing: total controls checked, pass/fail/N/A counts, a risk score, and per-finding remediation guidance. Designed to run on any standard RHEL/Ubuntu system.</p>
+        <p><strong>How it works technically:</strong> Each CIS check is a discrete Bash function. For example, the SSH root login check runs <code>grep -i "PermitRootLogin" /etc/ssh/sshd_config</code> and validates the value is "no". The filesystem partition check verifies that <code>/tmp</code> and <code>/var</code> are on separate partitions. Password policy checks read <code>/etc/login.defs</code> and <code>/etc/pam.d/common-password</code>. Python orchestrates the Bash checks via subprocess, collects results, and generates the report.</p>
+        <p><strong>Real-world parallel:</strong> This is exactly what Tenable Nessus Compliance Checks, Qualys Policy Compliance, and OpenSCAP do. They run the same per-control shell checks under the hood. Understanding how they work makes you a much more effective user of commercial scanners and a credible voice when audit findings are disputed.</p>
+        <p><strong>Categories of checks it covers:</strong> Filesystem configuration (partitions, permissions, nodev/nosuid mounts), software and patch management, secure boot settings, additional process hardening, mandatory access control (SELinux), network parameters (IPv4/IPv6 hardening via sysctl), logging and audit configuration (auditd rules), SSH server configuration, system access and authentication (PAM, password policy), user and group settings.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I built an automated CIS Benchmark auditor — you run it against a Linux host and it tests every Level 1 control, generates a pass/fail compliance report, and tells you exactly how to fix each failure. It's the same logic as Tenable or OpenSCAP, but built from scratch so I could understand what each check is actually testing."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Bash</span><span class="chip">Python</span><span class="chip">CIS Level 1</span><span class="chip">SSH hardening</span><span class="chip">auditd</span><span class="chip">PAM</span><span class="chip">sysctl</span><span class="chip">compliance reporting</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="p3">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-forest">Project 3</span></div>
+    <h2 class="section-title">Phishing Analyzer</h2>
+    <div class="entry searchable" data-keywords="phishing analyzer email header url spf dkim dmarc mime python threat intel">
+      <div class="entry-stripe stripe-forest"></div>
+      <div class="entry-head">
+        <span class="entry-title">phishing-analyzer</span>
+        <span class="entry-badge badge-forest">github.com/SankethSubhas</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What problem does it solve?</strong> Phishing is the #1 initial access vector across all breach reports. SOC analysts spend significant time triaging suspicious email reports. This tool automates the first-pass analysis that would normally take 10–15 minutes per email.</p>
+        <p><strong>What it does:</strong> Accepts an email file (.eml format) as input. Extracts and analyzes: full MIME header chain, From/Reply-To discrepancies, originating IP (the actual sending server before any mail relay), SPF/DKIM/DMARC authentication result, all embedded URLs (checking for lookalike domains, IP-based URLs, URL shorteners, excessive redirects), attachments, and urgency/threat language patterns in the subject and body. Outputs a risk score and a structured indicator report.</p>
+        <p><strong>How it works technically:</strong> Python's built-in <code>email</code> library parses the MIME structure. The <code>Received</code> header chain is traced backwards to find the originating IP. SPF/DKIM/DMARC results are parsed from authentication headers (these are added by the receiving mail server). URLs are extracted with regex, then analyzed: IP-based URLs (skip domain resolution — attacker-controlled server), homograph attacks (letters substituted with similar Unicode characters), excessive subdomains, recently registered domains.</p>
+        <p><strong>What recruiters care about from this project:</strong> That you understand the mechanics of email authentication (SPF = who can send on behalf of a domain, DKIM = cryptographic signature of the message body, DMARC = policy for what to do with failures). These three are a major part of email security in any corporate environment.</p>
+        <p><strong>SPF/DKIM/DMARC explained simply:</strong> SPF is "here are the IP addresses allowed to send email from our domain." DKIM is "the email body hasn't been tampered with since we sent it" (cryptographic hash). DMARC ties them together: "if SPF or DKIM fail, quarantine or reject the email." A phishing email frequently fails one or more of these.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"My Phishing Analyzer parses suspicious emails — tracing the header chain to find the real originating IP, checking SPF/DKIM/DMARC authentication, and analyzing every embedded URL for lookalike domains and redirect chains. Phishing triage is a daily SOC task. I wanted to understand the exact indicators that make an email malicious rather than just flagging it as suspicious."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">MIME parsing</span><span class="chip">SPF / DKIM / DMARC</span><span class="chip">header analysis</span><span class="chip">URL extraction</span><span class="chip">risk scoring</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="p4">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-forest">Project 4</span></div>
+    <h2 class="section-title">Network Scanner</h2>
+    <div class="entry searchable" data-keywords="network scanner nmap python port service detection host discovery risk vulnerability">
+      <div class="entry-stripe stripe-forest"></div>
+      <div class="entry-head">
+        <span class="entry-title">network-scanner</span>
+        <span class="entry-badge badge-forest">github.com/SankethSubhas</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What problem does it solve?</strong> Before you can defend a network, you need to know what's on it. Network visibility is the foundation of both vulnerability management and incident response. This tool automates asset discovery and risk identification.</p>
+        <p><strong>What it does:</strong> Accepts a target IP or CIDR range. Runs Nmap service version detection and default scripts against it. Parses every open port and running service. Applies a risk-rating engine: services like Telnet, unencrypted FTP, exposed SMB, and RDP are high risk. Outdated service versions are flagged. Results are formatted into a structured security report with risk categories (critical, high, medium, informational).</p>
+        <p><strong>How it works technically:</strong> Calls Nmap via Python's <code>subprocess</code> module with the <code>-oX</code> flag to get XML output. Parses the XML tree with Python's <code>xml.etree.ElementTree</code>. Maps each detected service to a risk score using a lookup dictionary. The risk dictionary is based on known dangerous services (Telnet on 23, SMBv1 on 445, RDP on 3389, FTP on 21 with anonymous login) and common exploited vulnerabilities in standard services.</p>
+        <p><strong>The security story:</strong> This is a lightweight internal vulnerability scanner. The discovery + service flagging workflow maps to the first phase of every vulnerability management program: know your assets, know what's exposed, prioritize by risk. MITRE techniques T1046 (Network Service Discovery) and T1595 (Active Scanning) describe exactly what this tool does from an attacker's perspective — which is why defenders need to do it to their own environment first.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"My Network Scanner wraps Nmap in Python — it discovers hosts, maps open ports and services, and risk-rates the findings. Telnet, SMB, RDP exposed externally all get flagged immediately. It's a lightweight vulnerability scanner built from scratch so I understand how commercial tools like Tenable classify exposure risk."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">Nmap</span><span class="chip">XML parsing</span><span class="chip">risk classification</span><span class="chip-mitre">T1046 – Network Service Discovery</span><span class="chip-mitre">T1595 – Active Scanning</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="p5">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-forest">Project 5</span></div>
+    <h2 class="section-title">MITRE ATT&CK Mapper</h2>
+    <div class="entry searchable" data-keywords="mitre attack mapper tactics techniques ioc indicator threat intelligence python navigator">
+      <div class="entry-stripe stripe-forest"></div>
+      <div class="entry-head">
+        <span class="entry-title">mitre-attack-mapper</span>
+        <span class="entry-badge badge-forest">github.com/SankethSubhas</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What problem does it solve?</strong> Knowing that a file was modified or a process spawned is only half the story. The other half is context: what stage of an attack does this represent? What tactic is the adversary executing? What other techniques should you look for now? The MITRE ATT&CK Mapper answers those questions automatically.</p>
+        <p><strong>What it does:</strong> Accepts security observables as input — process names, registry keys, network behaviors, file paths, command-line strings. Cross-references them against the ATT&CK knowledge base. Returns: the matching Tactic ID and name, the Technique ID and name, a plain-English description of what the attacker is trying to accomplish, common threat actor groups associated with the technique, and recommended detections and mitigations from the ATT&CK playbook.</p>
+        <p><strong>How it works technically:</strong> The ATT&CK knowledge base is available as a structured STIX/JSON file from MITRE's GitHub. The tool loads this dataset at startup and builds an index mapping keywords, software names, and behavioral signatures to technique objects. Queries are matched against this index. Output is structured as a TTP (Tactics, Techniques, and Procedures) report.</p>
+        <p><strong>Why this matters operationally:</strong> This is threat intelligence enrichment — taking a raw indicator and turning it into actionable context. In a real SOC workflow, this happens in SIEM platforms via ATT&CK enrichment plugins, or manually by analysts during investigation. Building a version of it forces you to understand the data model deeply. When you say "this alert maps to T1053 Scheduled Task / Cron Job under TA0003 Persistence," you sound like a trained threat analyst — not a student.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"My MITRE ATT&CK Mapper takes a security event or indicator and returns the ATT&CK context — the tactic, technique, what the attacker is trying to accomplish, and what to look for next. It's threat intelligence enrichment. When I see a scheduled task created at an unusual hour, I don't just flag it — I know that's TA0003 Persistence and I know which other TTPs to hunt for."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">ATT&CK STIX/JSON</span><span class="chip">threat intel enrichment</span><span class="chip">TTP mapping</span><span class="chip">IOC analysis</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="p6">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-forest">Project 6</span></div>
+    <h2 class="section-title">Honeypot</h2>
+    <div class="entry searchable" data-keywords="honeypot deception fake service attacker logging ttp capture threat intel cowrie dionaea">
+      <div class="entry-stripe stripe-forest"></div>
+      <div class="entry-head">
+        <span class="entry-title">honeypot</span>
+        <span class="entry-badge badge-forest">github.com/SankethSubhas</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What problem does it solve?</strong> Traditional security tools generate alerts, but many of those alerts are false positives — normal activity that looks suspicious. A honeypot has zero false positives. Any interaction with a honeypot is, by definition, unauthorized — there's no legitimate reason for any user or system to connect to it.</p>
+        <p><strong>What it does:</strong> Stands up simulated service listeners on standard ports (SSH on 22, HTTP on 80, or custom ports). When an attacker probes or connects, the honeypot mimics a real service just long enough to capture: the attacker's IP address and timestamp, the service they targeted, credentials they tried (username/password combinations), commands they attempted to run, and any payloads or tools they tried to transfer. All interactions are logged to a structured file for analysis.</p>
+        <p><strong>How it works technically:</strong> Python's <code>socket</code> library opens a TCP listener on the target port. A custom handler mimics the banner or prompt of the real service (e.g., for SSH: <code>SSH-2.0-OpenSSH_7.4</code>). When a connection is made, the handler reads the attacker's input, logs it, and optionally responds with a fake success message to keep them engaged longer. Flask provides an HTTP interface for real-time log viewing.</p>
+        <p><strong>What the logs tell you:</strong> Credential stuffing attempts (you'll see the exact passwords from breach lists), scanning behavior patterns (how attackers probe before attacking), common payloads (shell commands they try immediately after "login"), and attacker IP infrastructure (which IPs are actively scanning in real time). This data is pure threat intelligence with no noise.</p>
+        <p><strong>Real-world parallel:</strong> Commercial deception platforms — Attivo Networks, Illusive, TrapX, and Canarytokens — are enterprise honeypot ecosystems. You built the foundational concept. Open-source equivalents: Cowrie (SSH/Telnet honeypot), Dionaea (malware capture), OpenCanary.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"My honeypot simulates a vulnerable SSH service to attract and log attacker behavior. Any traffic it captures is 100% malicious — zero false positives, by design. I've used it to collect credential stuffing lists, common payload patterns, and attacker IP signatures. It's deception technology: the same concept as commercial platforms like Attivo or Canarytokens."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">socket</span><span class="chip">Flask</span><span class="chip">deception tech</span><span class="chip">TTP capture</span><span class="chip">zero false positives</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="p7">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-forest">Project 7</span></div>
+    <h2 class="section-title">File Integrity Monitor (FIM)</h2>
+    <div class="entry searchable" data-keywords="file integrity monitor FIM sha256 hash baseline drift detection tripwire OSSEC T1565 T1485 T1105 PCI DSS">
+      <div class="entry-stripe stripe-forest"></div>
+      <div class="entry-head">
+        <span class="entry-title">file-integrity-monitor</span>
+        <span class="entry-badge badge-forest">github.com/SankethSubhas</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What problem does it solve?</strong> An attacker who gains access to a system often modifies files — replacing legitimate binaries with backdoored versions, altering configuration files to maintain access, or dropping web shells in web server directories. Without FIM, these changes can go undetected for weeks. FIM solves this by creating a cryptographic baseline and alerting on any deviation.</p>
+        <p><strong>What it does:</strong> Phase 1 — Baseline: walks a defined set of monitored paths (e.g., <code>/etc/</code>, <code>/usr/bin/</code>, <code>/var/www/html/</code>), computes SHA-256 hashes for every file, and stores the results in a JSON database with path, hash, file size, permissions, and timestamp. Phase 2 — Continuous Monitoring: runs on a schedule (via cron or a daemon loop), re-hashes everything in scope, and compares to the baseline. Any change — modification (hash differs), addition (new file not in baseline), or deletion (file missing) — fires an alert with full context: which file, what changed, when, and the MITRE ATT&CK technique the change maps to.</p>
+        <p><strong>How it works technically:</strong> <code>hashlib.sha256(open(path, 'rb').read()).hexdigest()</code> is the core hash operation. The baseline is stored as a JSON dict mapping filepath → {hash, size, permissions, mtime}. The comparison loop uses Python's <code>os.walk()</code> to traverse the monitored directory tree. Alerts include a diff of what changed and are written to a structured log file. An optional email or webhook notification can be configured for real-time alerts.</p>
+        <p><strong>Files you should always monitor:</strong> <code>/etc/passwd</code> and <code>/etc/shadow</code> (account modifications), <code>/etc/sudoers</code> and <code>/etc/sudoers.d/</code> (privilege escalation path), <code>/etc/ssh/sshd_config</code> (backdoor SSH config changes), <code>/usr/bin/</code> and <code>/usr/sbin/</code> (binary replacement), <code>/var/www/html/</code> (web shell drops), <code>/tmp/</code> and <code>/var/tmp/</code> (malware staging).</p>
+        <p><strong>Compliance requirement:</strong> FIM is explicitly required by PCI DSS Requirement 11.5 ("Deploy a change-detection mechanism to alert personnel to unauthorized modification of critical system files"). It's also a best practice control under SOC 2 (Common Criteria 6.8) and ISO 27001 (Annex A.12.5).</p>
+        <p><strong>MITRE ATT&CK mapping:</strong> The FIM tool detects evidence of three techniques: T1565.001 (Stored Data Manipulation — modifying files to alter their content), T1485 (Data Destruction — deleting critical files), and T1105 (Ingress Tool Transfer — new files appearing in monitored directories, suggesting tool drop).</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"My FIM tool takes a cryptographic baseline of critical system files with SHA-256, then monitors continuously for any modification, addition, or deletion. Every alert is tagged with the MITRE ATT&CK technique it indicates. FIM is a mandatory control in PCI DSS — I built it to understand exactly what commercial tools like Tripwire are doing, and why the control matters from both an attack and compliance perspective."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">hashlib SHA-256</span><span class="chip">JSON baseline</span><span class="chip">os.walk()</span><span class="chip">cron scheduling</span><span class="chip">PCI DSS Req 11.5</span></div>
+      <div class="chip-row"><span class="chip-mitre">T1565.001 – Stored Data Manipulation</span><span class="chip-mitre">T1485 – Data Destruction</span><span class="chip-mitre">T1105 – Ingress Tool Transfer</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="p8">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-forest">Project 8</span></div>
+    <h2 class="section-title">SQL User Access Review & Compliance Audit</h2>
+    <div class="entry searchable" data-keywords="sql user access review UAR compliance audit soc2 iso grc privilege orphan dormant separation duties">
+      <div class="entry-stripe stripe-forest"></div>
+      <div class="entry-head">
+        <span class="entry-title">sql-uar-audit</span>
+        <span class="entry-badge badge-forest">github.com/SankethSubhas</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What problem does it solve?</strong> Every major compliance framework requires periodic review of who has access to what. Known as a User Access Review (UAR) or Access Certification, this is a control that confirms access remains appropriate and that terminated employees don't retain active accounts. Without automation, this is a tedious spreadsheet exercise. This project automates the entire workflow.</p>
+        <p><strong>What it does:</strong> Works against a simulated user/permissions database. Executes a suite of SQL queries to identify six categories of access violations:</p>
+        <table class="kv-table">
+          <tr><td><strong>Orphaned Accounts</strong></td><td>Users with active system access but no corresponding active HR record — terminated employees who still have login credentials</td></tr>
+          <tr><td><strong>Over-privileged Users</strong></td><td>Users whose system access exceeds what their role in the organization requires (privilege creep from role changes)</td></tr>
+          <tr><td><strong>Dormant Accounts</strong></td><td>Accounts with no login activity in the past 90 days — often forgotten service accounts or long-absent employees</td></tr>
+          <tr><td><strong>Shared Accounts</strong></td><td>Credentials shared between multiple users — a direct SOD (Separation of Duties) violation and forensics nightmare</td></tr>
+          <tr><td><strong>SoD Violations</strong></td><td>Users who hold conflicting roles — e.g., both "create payment" and "approve payment" (one person controlling an entire financial process)</td></tr>
+          <tr><td><strong>Admin Without MFA</strong></td><td>Accounts with elevated privileges that haven't enrolled in multi-factor authentication</td></tr>
+        </table>
+        <p><strong>How it works technically:</strong> Python creates an SQLite database and populates it with realistic test data (users, roles, access logs, HR records). Each violation category is a SQL query — using JOINs, WHERE clauses, GROUP BY aggregations, and HAVING filters. Results from all queries are compiled into a formatted compliance report with finding counts, severity ratings, and recommended remediation actions.</p>
+        <p><strong>Why this project stands out for GRC roles:</strong> A junior GRC candidate will say "I know what a UAR is." You can say "I built the automation for one." The queries in this project mirror exactly what a GRC analyst does in a quarterly access review — and the report output mirrors what gets presented to auditors as evidence of control operation.</p>
+        <p><strong>The IBM/Kyndryl connection:</strong> You ran real access reviews at Kyndryl. This project is the automated version of that manual process. That narrative — "I saw how tedious this was in the field, so I built a tool to automate it" — is extremely compelling to a GRC hiring manager.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"My SQL UAR project automates the quarterly access review workflow — I query a user database to surface orphaned accounts, privilege creep, dormant access, shared credentials, and SoD violations, then output a formatted compliance report. This is the exact evidence required for SOC 2 Type II and ISO 27001 audits. I built it because I ran real access reviews at Kyndryl and wanted to turn that manual process into something auditable and reproducible."</div>
+      </div>
+      <div class="chip-row"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">UAR</span><span class="chip">least privilege</span><span class="chip">SoD</span><span class="chip">SOC 2</span><span class="chip">ISO 27001</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="p9">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-gold">Bonus Project</span></div>
+    <h2 class="section-title">InspectorBOTConnor</h2>
+    <div class="entry searchable" data-keywords="inspectorbotconnor CS2 GSI overlay real time event monitoring SIEM architecture coaching detection rules flask">
+      <div class="entry-stripe stripe-gold"></div>
+      <div class="entry-head">
+        <span class="entry-title">InspectorBOTConnor — CS2 GSI Security Event Monitor</span>
+        <span class="entry-badge badge-gold">Security Event Monitoring</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A real-time coaching overlay for Counter-Strike 2, built using CS2's Game State Integration (GSI) API. It monitors live game events, classifies them across 18 detection scenarios, and surfaces coaching verdicts. Architecturally, it is a SIEM pipeline running on game data.</p>
+        <p><strong>The SIEM architecture parallel — this is the key angle:</strong> CS2's GSI works by pushing a continuous JSON event stream to a local HTTP endpoint on every game state change (player health, position, weapon state, kill/death events, round transitions, etc.). InspectorBOTConnor does the following with that stream:</p>
+        <table class="kv-table">
+          <tr><td><strong>Log Source</strong></td><td>CS2 game engine (equivalent to: endpoint agent, network device)</td></tr>
+          <tr><td><strong>Ingestion</strong></td><td>Flask HTTP server receives JSON events at defined interval (equivalent to: Splunk forwarder, Kafka topic)</td></tr>
+          <tr><td><strong>Normalization</strong></td><td>Raw JSON parsed into structured event objects — player state, event type, context (equivalent to: syslog parsing, field extraction)</td></tr>
+          <tr><td><strong>Correlation Engine</strong></td><td>18 detection rules evaluate each event. "Died while reloading" = T1562 analog (defense impairment). "Pushed 1v3 without info" = T1078 analog (using valid but unwarranted access). (equivalent to: SIEM correlation rules, Sigma rules)</td></tr>
+          <tr><td><strong>Alerting</strong></td><td>When a rule fires, a verdict is generated and displayed on the overlay (equivalent to: SIEM alert → ticket in ServiceNow)</td></tr>
+          <tr><td><strong>Session Report</strong></td><td>End-of-session summary window: top death causes, behavioral patterns, improvement recommendations (equivalent to: SOC shift report, incident post-mortem)</td></tr>
+        </table>
+        <p><strong>The 18 detection scenarios</strong> each function like a correlation rule: they define a pattern of conditions, a trigger threshold, and a response action. This is exactly how SIEM rules work — if [condition A] and [condition B] within [time window T] then [fire alert].</p>
+        <p><strong>Why it's a portfolio differentiator:</strong> It's technically impressive (real-time event stream processing), genuinely memorable in an interview (you built a SIEM for a video game), and directly demonstrates skills that transfer to security operations: event ingestion, normalization, rule-based detection, alert generation, and session analytics. Most candidates have textbook projects. This one has a story.</p>
+      </div>
+      <div class="pitch-box">
+        <div class="pitch-eyebrow">▶ Tell the recruiter</div>
+        <div class="pitch-text">"I built a real-time monitoring system for CS2 using the same pipeline as a SIEM — the game pushes a live event stream, my tool ingests and normalizes it, applies 18 correlation rules, fires alerts, and generates a session summary report. Same architecture as Splunk. The data source just happens to be a game engine instead of a firewall. It's an unusual project, but the engineering is the same."</div>
+      </div>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">CS2 GSI</span><span class="chip">JSON event stream</span><span class="chip">real-time detection</span><span class="chip">18 correlation rules</span><span class="chip">session analytics</span></div>
+    </div>
+
+    <!-- Interview Narrative -->
+    <div class="entry searchable" data-keywords="inspectorbotconnor interview narrative explain why built SIEM CS2 how explain">
+      <div class="entry-stripe stripe-gold"></div>
+      <div class="entry-head">
+        <span class="entry-title">How to explain InspectorBOTConnor in an interview — full narrative</span>
+        <span class="entry-badge badge-gold">Interview Script</span>
+      </div>
+      <div class="entry-body">
+
+        <p><strong>The opening — why you built it</strong></p>
+        <div class="pitch-box" style="margin-bottom:1.25rem;">
+          <div class="pitch-eyebrow">▶ Say this</div>
+          <div class="pitch-text">"I wanted to understand how SIEM systems actually work under the hood. Not just how to use one, but how the pipeline is built. The problem is, setting up a real SIEM in a lab means simulating fake attack data, which never feels real. So I looked for a data source that produces real, continuous, structured events I could work with. CS2 has a feature called Game State Integration — the game engine pushes a live JSON event stream to any HTTP endpoint you define, on every game state change. Health, position, weapons, kills, deaths, round transitions — all of it. I realized that stream has the exact same structure as security telemetry. So I built a monitoring system around it."</div>
+        </div>
+
+        <p><strong>What problem it addresses</strong></p>
+        <div class="pitch-box" style="margin-bottom:1.25rem;">
+          <div class="pitch-eyebrow">▶ Say this</div>
+          <div class="pitch-text">"The project addresses two things. First, it proves I understand SIEM architecture by actually building one, not just using one. Second, it produces something genuinely useful — a real-time coaching overlay that tells you what mistakes you're making mid-game and why, which no off-the-shelf CS2 tool does in a structured, analytical way."</div>
+        </div>
+
+        <p><strong>How it works — the technical breakdown</strong></p>
+        <div class="pitch-box" style="margin-bottom:1.25rem;">
+          <div class="pitch-eyebrow">▶ Say this</div>
+          <div class="pitch-text">"The architecture maps directly to a SIEM pipeline. The game engine is the log source — same as a firewall or endpoint agent. It pushes events continuously. Flask acts as the ingestion layer — same role as a Splunk forwarder or a Kafka consumer. It receives the JSON stream at a defined HTTP endpoint. A normalization layer parses the raw JSON into structured event objects — player state, event type, context. Same as field extraction in Splunk. Then a correlation engine runs 18 detection rules against each event. Each rule defines a pattern, a threshold, and a response. For example: died while reloading, pushed a 1v3 without information, used the wrong utility at the wrong time. These are the same if-condition-A-and-condition-B-within-time-window-T-then-fire-alert rules that SIEM correlation logic uses. When a rule fires, a verdict appears on the overlay in real time. That's the alert. End of session, it generates a summary report — top death causes, behavioral patterns, what to improve. Same as a SOC shift report or a post-incident summary."</div>
+        </div>
+
+        <p><strong>Why it matters for the interview</strong></p>
+        <div class="pitch-box" style="margin-bottom:1.25rem;">
+          <div class="pitch-eyebrow">▶ Say this</div>
+          <div class="pitch-text">"What I want the interviewer to take away is that I didn't just consume a SIEM, I built one. I understand event ingestion, normalization, correlation rules, alerting, and session analytics because I implemented each layer from scratch. The data source happens to be a game engine instead of a firewall. The engineering is the same."</div>
+        </div>
+
+        <p><strong>One-liner version if they ask casually</strong></p>
+        <div class="pitch-box">
+          <div class="pitch-eyebrow">▶ Say this</div>
+          <div class="pitch-text">"I built a real-time monitoring system for CS2 using the same pipeline architecture as a SIEM. The game pushes a live event stream, my tool ingests it, applies 18 correlation rules, fires alerts, and generates a session report. Same as Splunk — different data source."</div>
+        </div>
+
+        <p style="margin-top:1.25rem;"><strong>The key landing point — always come back to this:</strong> <em>Same architecture, different domain.</em> That's what makes it memorable and defensible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ INTERVIEW QUESTIONS ══════════ -->
+  <section class="section" id="questions">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-rust">Interview Prep</span></div>
+    <h2 class="section-title">Common screening call questions</h2>
+    <p class="section-intro">These are the questions that come up in 90% of SOC and GRC screening calls. Read the answers out loud — say them in your own voice, not word for word.</p>
+
+    <div class="q-box searchable" data-keywords="tell me about yourself background intro">
+      <div class="q-question">Q: "Tell me about yourself / walk me through your background."</div>
+      <div class="q-answer">"I started in enterprise security at IBM as the global Linux security SME and Tier-3 incident response lead — that's where I built my technical foundation. I moved into the GRC side at Kyndryl as audit and compliance focal, which gave me the framework perspective. I'm finishing my M.S. in Cybersecurity at Pace with a 3.92 GPA, and alongside that I've built 8 open-source blue team security tools that are live on GitHub. I'm looking for a SOC or GRC analyst role where I can bring both sides together."</div>
+    </div>
+
+    <div class="q-box searchable" data-keywords="why cybersecurity motivated interested">
+      <div class="q-question">Q: "Why cybersecurity? Why this role specifically?"</div>
+      <div class="q-answer">"Cybersecurity is the one field where you have to think like both a defender and an attacker at the same time. The work at IBM put me in the middle of real incidents — not simulations. Once you've triaged a live Tier-3 incident, everything else feels smaller and more manageable. The SOC analyst role appeals to me because it's where detection meets response — you're not just writing policies, you're running the tools that catch things in real time."</div>
+    </div>
+
+    <div class="q-box searchable" data-keywords="weakness area improve development">
+      <div class="q-question">Q: "What's a weakness or area you're working on?"</div>
+      <div class="q-answer">"I've spent most of my career on the Linux side and in compliance, so I've been deliberately building more Windows endpoint and cloud security depth. That's why my SOC rotation includes Windows Event ID analysis and Splunk practice daily — I want my detection skills to be platform-agnostic, not Linux-only. I'm also pursuing Security+ to formalize the theoretical gaps."</div>
+    </div>
+
+    <div class="q-box searchable" data-keywords="project portfolio built tool describe">
+      <div class="q-question">Q: "Tell me about a project you've built."</div>
+      <div class="q-answer">"The one I find myself explaining most is my File Integrity Monitor. It takes a SHA-256 hash baseline of critical system files, monitors them continuously, and alerts on any unauthorized modification — same approach as Tripwire. What I liked about building it was mapping every alert to a MITRE ATT&CK technique: T1565.001 for file manipulation, T1485 for deletions. FIM is also a required PCI DSS control, which tied it directly back to compliance work I did at Kyndryl. It's the project that best connects my technical and GRC backgrounds."</div>
+    </div>
+
+    <div class="q-box searchable" data-keywords="incident response handle walk through scenario">
+      <div class="q-question">Q: "Walk me through how you'd handle a security incident."</div>
+      <div class="q-answer">"I'd follow the PICERL lifecycle. First — identify and confirm: is this a true positive? What systems are affected? What's the severity? Then contain quickly — isolate affected hosts, block known-bad IPs at the firewall, disable compromised credentials. Don't skip to eradication before containment is solid or you risk the threat spreading. Eradication: remove the malware, close the access vector, patch the vulnerability. Recovery: restore from clean backup or rebuild if necessary, monitor closely post-recovery. Then lessons learned — update the playbook, write the detection rule, do the post-mortem. At IBM, Tier-3 usually meant I was jumping in at containment after Tier-1 and Tier-2 had already done initial identification. Speed mattered because systems were already live and affected."</div>
+    </div>
+
+    <div class="q-box searchable" data-keywords="sponsorship visa authorization work">
+      <div class="q-question">Q: "Are you authorized to work in the US / do you need sponsorship?"</div>
+      <div class="q-answer">"I'm currently authorized to work. I'm happy to discuss specifics if we reach the offer stage." <br><em style="font-size:13px;color:var(--muted);">(Do not go into H1B cap-exempt details unless directly pushed. Keep it short and redirect to the work.)</em></div>
+    </div>
+  </section>
+
+  <!-- ══════════ SOC VS GRC ══════════ -->
+  <section class="section" id="soc-vs-grc">
+    <div class="section-eyebrow"><span class="eyebrow-tag tag-navy">Role Clarity</span></div>
+    <h2 class="section-title">SOC vs GRC — Know which lane you're in</h2>
+    <p class="section-intro">You're applying to both. The pitch needs to shift depending on who you're talking to. Here's how to read the room and adjust.</p>
+
+    <div class="entry searchable" data-keywords="soc analyst role detection monitoring triage alert incident">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">SOC Analyst — What they want</span>
+        <span class="entry-badge badge-navy">SOC</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>Their day:</strong> Monitor SIEM dashboards, triage alerts, investigate potential incidents, escalate confirmed incidents, write up findings. Shift-based work. High alert volume, pattern recognition, fast decision-making.</p>
+        <p><strong>What they're hiring for:</strong> Someone who can sit at a keyboard, know what they're looking at in a SIEM, distinguish a true positive from a false positive, and execute a playbook. Tool proficiency matters. Calmness under pressure matters. Writing a clear incident report matters.</p>
+        <p><strong>Lead with:</strong> IBM Tier-3 IR experience, Splunk/Wireshark practice, Log Analyzer + FIM + Honeypot + Network Scanner projects, MITRE ATT&CK knowledge, Windows Event IDs.</p>
+        <p><strong>SOC pitch adjustment:</strong> "My IBM experience was operationally heavy — real-time incident response at scale. I'm now rounding out that experience with Splunk practice, PCAP analysis, and a full blue team project portfolio to be effective in a SOC workflow from day one."</p>
+      </div>
+    </div>
+
+    <div class="entry searchable" data-keywords="grc analyst compliance risk governance audit framework policy">
+      <div class="entry-stripe stripe-navy"></div>
+      <div class="entry-head">
+        <span class="entry-title">GRC Analyst — What they want</span>
+        <span class="entry-badge badge-navy">GRC</span>
+      </div>
+      <div class="entry-body">
+        <p><strong>Their day:</strong> Manage compliance program, collect audit evidence, track control deficiencies, update policies, run risk assessments, liaise with auditors, run access reviews, report to CISO or VP Risk.</p>
+        <p><strong>What they're hiring for:</strong> Someone who understands compliance frameworks (SOC 2, ISO 27001, NIST), can talk to technical teams AND auditors, is organized and documentation-focused, and can translate technical risks into business language.</p>
+        <p><strong>Lead with:</strong> Kyndryl Audit & Compliance Focal experience, CIS Benchmark project, SQL UAR project, ISO 27001 Internal Auditor cert in progress, understanding of SOC 2 / PCI DSS controls, least privilege and SoD concepts.</p>
+        <p><strong>GRC pitch adjustment:</strong> "At Kyndryl I was the compliance focal — audit evidence, control tracking, access reviews. My technical background from IBM makes me unusual in a GRC role: I can read what the technical controls are actually doing, not just document that they exist. That's valuable when you're disputing an audit finding with an external auditor."</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ top</button>
+
+<script>
+function doSearch(q) {
+  const cards = document.querySelectorAll('.searchable');
+  const cnt = document.getElementById('search-count');
+  if (!q.trim()) {
+    cards.forEach(c => { c.classList.remove('hidden'); clearHL(c); });
+    cnt.textContent = '';
+    return;
+  }
+  const t = q.toLowerCase();
+  let n = 0;
+  cards.forEach(c => {
+    const txt = ((c.dataset.keywords || '') + ' ' + c.textContent).toLowerCase();
+    if (txt.includes(t)) { c.classList.remove('hidden'); applyHL(c, q); n++; }
+    else { c.classList.add('hidden'); clearHL(c); }
+  });
+  cnt.textContent = n + ' result' + (n !== 1 ? 's' : '');
+}
+
+function applyHL(el, q) {
+  clearHL(el);
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  nodes.forEach(n => {
+    if (!n.parentElement || ['SCRIPT','STYLE','CODE'].includes(n.parentElement.tagName)) return;
+    if (!re.test(n.textContent)) return;
+    re.lastIndex = 0;
+    const s = document.createElement('span');
+    s.innerHTML = n.textContent.replace(re, '<mark class="hl">$1</mark>');
+    n.parentNode.replaceChild(s, n);
+  });
+}
+
+function clearHL(el) {
+  el.querySelectorAll('mark.hl').forEach(m => { m.outerHTML = m.textContent; });
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('back-top').classList.toggle('show', scrollY > 400);
+});
+
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.15, rootMargin: '-5% 0px -75% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

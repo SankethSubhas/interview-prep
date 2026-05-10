@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Commands Field Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --cyan: #79c0ff;
+  --yellow: #e3b341;
+  --red: #f85149;
+  --purple: #d2a8ff;
+  --orange: #ffa657;
+  --blue: #1f6feb;
+  --blue-light: #388bfd;
+  --accent: #58a6ff;
+  --sans: 'Sora', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 230px;
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-logo {
+  padding: 0 16px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--green), var(--cyan));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.logo-text { font-size: 13px; font-weight: 600; color: var(--text); }
+.logo-sub { font-size: 10px; color: var(--muted); }
+
+.nav-section {
+  padding: 10px 16px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12.5px;
+  transition: all 0.12s;
+  border-left: 2px solid transparent;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--text);
+  background: rgba(88,166,255,0.08);
+  border-left-color: var(--accent);
+}
+
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── MAIN ── */
+.main { margin-left: 230px; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0d1117 0%, #0f1923 50%, #0d1117 100%);
+  padding: 64px 60px 56px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(63,185,80,0.08) 0%, transparent 60%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 20%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(121,192,255,0.06) 0%, transparent 60%);
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(63,185,80,0.12);
+  border: 1px solid rgba(63,185,80,0.3);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 span { color: var(--green); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 580px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stat {
+  text-align: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 20px;
+}
+
+.hero-stat-num {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── CONTENT ── */
+.content { padding: 0 60px 80px; }
+
+/* ── SECTION HEADERS ── */
+.section-header {
+  margin: 60px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(63,185,80,0.1);
+  border: 1px solid rgba(63,185,80,0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.02);
+  border-left: 3px solid var(--green);
+  border-radius: 0 6px 6px 0;
+}
+
+/* ── COMMAND CARDS ── */
+.cmd-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.cmd-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface2);
+}
+
+.cmd-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cmd-name {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.cmd-tagline {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.cmd-type {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.type-nav { background: rgba(121,192,255,0.12); color: var(--cyan); border: 1px solid rgba(121,192,255,0.3); }
+.type-file { background: rgba(63,185,80,0.12); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+.type-perm { background: rgba(255,166,87,0.12); color: var(--orange); border: 1px solid rgba(255,166,87,0.3); }
+.type-proc { background: rgba(248,81,73,0.12); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+.type-net { background: rgba(210,168,255,0.12); color: var(--purple); border: 1px solid rgba(210,168,255,0.3); }
+.type-sys { background: rgba(227,179,65,0.12); color: var(--yellow); border: 1px solid rgba(227,179,65,0.3); }
+.type-text { background: rgba(88,166,255,0.12); color: var(--accent); border: 1px solid rgba(88,166,255,0.3); }
+
+.cmd-body { padding: 20px; }
+
+.cmd-desc {
+  color: #c9d1d9;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* ── TERMINAL WINDOWS ── */
+.terminal {
+  background: #010409;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+  font-family: var(--mono);
+}
+
+.term-bar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.term-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+
+.term-dot-r { background: #ff5f57; }
+.term-dot-y { background: #ffbd2e; }
+.term-dot-g { background: #28c840; }
+
+.term-label {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--sans);
+}
+
+.term-body {
+  padding: 14px 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.prompt {
+  color: var(--green);
+  user-select: none;
+}
+
+.prompt-user { color: var(--cyan); }
+.prompt-host { color: var(--purple); }
+.prompt-path { color: var(--accent); }
+.prompt-sym { color: var(--green); }
+
+.cmd-text { color: #e6edf3; }
+.cmd-arg { color: var(--yellow); }
+.cmd-flag { color: var(--orange); }
+.cmd-path { color: var(--cyan); }
+.out { color: var(--muted); display: block; }
+.out-green { color: var(--green); display: block; }
+.out-yellow { color: var(--yellow); display: block; }
+.out-red { color: var(--red); display: block; }
+.out-cyan { color: var(--cyan); display: block; }
+.out-white { color: #e6edf3; display: block; }
+.out-purple { color: var(--purple); display: block; }
+.comment { color: #484f58; display: block; }
+.blank { display: block; height: 6px; }
+
+/* ── PERMISSIONS VISUAL ── */
+.perm-visual {
+  background: #010409;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.perm-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 6px 0;
+}
+
+.perm-block {
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-right: 2px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.perm-type { color: var(--muted); background: rgba(255,255,255,0.04); }
+.perm-u { color: var(--cyan); background: rgba(121,192,255,0.12); }
+.perm-g { color: var(--green); background: rgba(63,185,80,0.12); }
+.perm-o { color: var(--orange); background: rgba(255,166,87,0.12); }
+.perm-arrow { color: var(--muted); margin: 0 8px; }
+.perm-label { color: var(--muted); font-size: 11px; margin-left: 4px; }
+
+.perm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12.5px;
+}
+
+.perm-table th {
+  background: var(--surface2);
+  color: var(--muted);
+  padding: 6px 10px;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+}
+
+.perm-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(48,54,61,0.5);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #c9d1d9;
+}
+
+.perm-table tr:hover td { background: rgba(255,255,255,0.02); }
+.perm-table td:first-child { color: var(--yellow); font-weight: 600; }
+.perm-table td:nth-child(2) { color: var(--green); }
+
+/* ── TIPS / CALLOUTS ── */
+.tip {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tip-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+.tip-green { background: rgba(63,185,80,0.06); border: 1px solid rgba(63,185,80,0.2); color: #aff0bc; }
+.tip-yellow { background: rgba(227,179,65,0.06); border: 1px solid rgba(227,179,65,0.2); color: #f0d78a; }
+.tip-red { background: rgba(248,81,73,0.06); border: 1px solid rgba(248,81,73,0.2); color: #ffada9; }
+.tip-blue { background: rgba(88,166,255,0.06); border: 1px solid rgba(88,166,255,0.2); color: #a5c8ff; }
+
+.tip strong { display: block; font-weight: 600; margin-bottom: 2px; }
+
+/* ── FLAGS TABLE ── */
+.flags-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12.5px;
+}
+
+.flags-table th {
+  background: var(--surface2);
+  color: var(--muted);
+  padding: 7px 12px;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  font-family: var(--sans);
+  border-bottom: 1px solid var(--border);
+}
+
+.flags-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(48,54,61,0.4);
+  color: #c9d1d9;
+  vertical-align: top;
+}
+
+.flags-table td:first-child {
+  font-family: var(--mono);
+  color: var(--yellow);
+  font-weight: 600;
+  white-space: nowrap;
+  width: 120px;
+}
+
+.flags-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ── GRID ── */
+.cmd-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ── DIVIDER ── */
+.rule {
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+
+/* ── QUICK REF TABLE ── */
+.quickref {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.qr-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.qr-cmd {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(63,185,80,0.08);
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.qr-desc {
+  font-size: 12.5px;
+  color: #c9d1d9;
+  line-height: 1.5;
+}
+
+/* scroll */
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .content { padding: 0 40px 40px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🐧</div>
+    <div>
+      <div class="logo-text">Linux Field Guide</div>
+      <div class="logo-sub">Sanketh Subhas · 2026</div>
+    </div>
+  </div>
+
+  <div class="nav-section">Navigation</div>
+  <a href="#nav" class="nav-link"><span class="nav-dot" style="background:#79c0ff"></span>pwd · cd · ls</a>
+  <a href="#find" class="nav-link"><span class="nav-dot" style="background:#79c0ff"></span>find · locate · which</a>
+
+  <div class="nav-section">Files & Dirs</div>
+  <a href="#files" class="nav-link"><span class="nav-dot" style="background:#3fb950"></span>cp · mv · rm · mkdir</a>
+  <a href="#content" class="nav-link"><span class="nav-dot" style="background:#3fb950"></span>cat · less · head · tail</a>
+  <a href="#links" class="nav-link"><span class="nav-dot" style="background:#3fb950"></span>ln · touch · stat</a>
+
+  <div class="nav-section">Permissions</div>
+  <a href="#perms" class="nav-link"><span class="nav-dot" style="background:#ffa657"></span>chmod (numeric)</a>
+  <a href="#chmod-sym" class="nav-link"><span class="nav-dot" style="background:#ffa657"></span>chmod (symbolic)</a>
+  <a href="#chown" class="nav-link"><span class="nav-dot" style="background:#ffa657"></span>chown · chgrp · umask</a>
+  <a href="#special" class="nav-link"><span class="nav-dot" style="background:#ffa657"></span>SUID · SGID · Sticky</a>
+
+  <div class="nav-section">Text Processing</div>
+  <a href="#grep" class="nav-link"><span class="nav-dot" style="background:#58a6ff"></span>grep · egrep</a>
+  <a href="#awk-sed" class="nav-link"><span class="nav-dot" style="background:#58a6ff"></span>awk · sed · cut</a>
+  <a href="#pipes" class="nav-link"><span class="nav-dot" style="background:#58a6ff"></span>Pipes · Redirection</a>
+
+  <div class="nav-section">Processes</div>
+  <a href="#proc" class="nav-link"><span class="nav-dot" style="background:#f85149"></span>ps · top · htop</a>
+  <a href="#kill" class="nav-link"><span class="nav-dot" style="background:#f85149"></span>kill · pkill · nice</a>
+  <a href="#systemctl" class="nav-link"><span class="nav-dot" style="background:#f85149"></span>systemctl · journalctl</a>
+
+  <div class="nav-section">Users & Groups</div>
+  <a href="#users" class="nav-link"><span class="nav-dot" style="background:#d2a8ff"></span>useradd · usermod · passwd</a>
+  <a href="#sudo" class="nav-link"><span class="nav-dot" style="background:#d2a8ff"></span>sudo · su · id</a>
+
+  <div class="nav-section">Networking</div>
+  <a href="#network" class="nav-link"><span class="nav-dot" style="background:#d2a8ff"></span>ip · ss · ping · curl</a>
+  <a href="#ssh" class="nav-link"><span class="nav-dot" style="background:#d2a8ff"></span>ssh · scp · rsync</a>
+
+  <div class="nav-section">System Info</div>
+  <a href="#disk" class="nav-link"><span class="nav-dot" style="background:#e3b341"></span>df · du · lsblk</a>
+  <a href="#sysinfo" class="nav-link"><span class="nav-dot" style="background:#e3b341"></span>free · uptime · uname</a>
+  <a href="#logs" class="nav-link"><span class="nav-dot" style="background:#e3b341"></span>dmesg · /var/log</a>
+
+  <div class="nav-section">Advanced</div>
+  <a href="#tar" class="nav-link"><span class="nav-dot" style="background:#8b949e"></span>tar · gzip · zip</a>
+  <a href="#cron" class="nav-link"><span class="nav-dot" style="background:#8b949e"></span>cron · crontab</a>
+  <a href="#pkg" class="nav-link"><span class="nav-dot" style="background:#8b949e"></span>dnf · yum · apt</a>
+  <a href="#quickref" class="nav-link"><span class="nav-dot" style="background:#8b949e"></span>Quick Reference</a>
+</nav>
+
+<main class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🐧 RHEL · CentOS · Ubuntu · Debian</div>
+  <h1>Linux Commands<br><span>Field Guide</span></h1>
+  <p>Every fundamental Linux command with real terminal output, flags explained, and the "why" behind each one. Permissions covered both ways — numeric and symbolic.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">80+</div><div class="hero-stat-label">Commands Covered</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">12</div><div class="hero-stat-label">Categories</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100+</div><div class="hero-stat-label">Terminal Examples</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">RHEL</div><div class="hero-stat-label">Primary Reference</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══ SECTION 1: NAVIGATION ═══ -->
+<div class="section-header" id="nav">
+  <span class="section-num">§1</span>
+  <h2 class="section-title">Navigation</h2>
+</div>
+<p class="section-desc">Before doing anything in Linux, you need to know where you are and how to move around the filesystem. These three commands are used constantly — every single day.</p>
+
+<!-- PWD -->
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">pwd</div>
+        <div class="cmd-tagline">Print Working Directory — where am I right now?</div>
+      </div>
+    </div>
+    <span class="cmd-type type-nav">Navigation</span>
+  </div>
+  <div class="cmd-body">
+    <p class="cmd-desc">Prints the full absolute path of the directory you are currently in. The simplest command in Linux — but you will use it constantly to orient yourself.</p>
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">bash — sanketh@server</span></div>
+      <div class="term-body">
+        <span class="comment"># Print current directory</span>
+        <span><span class="prompt-user">sanketh</span><span class="prompt-sym">@</span><span class="prompt-host">server</span><span class="prompt-sym">:</span><span class="prompt-path">~</span><span class="prompt-sym">$ </span><span class="cmd-text">pwd</span></span>
+        <span class="out-cyan">/home/sanketh</span>
+        <span class="blank"></span>
+        <span class="comment"># After navigating into a folder</span>
+        <span><span class="prompt-user">sanketh</span><span class="prompt-sym">@</span><span class="prompt-host">server</span><span class="prompt-sym">:</span><span class="prompt-path">~/projects</span><span class="prompt-sym">$ </span><span class="cmd-text">pwd</span></span>
+        <span class="out-cyan">/home/sanketh/projects</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CD -->
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">cd</div>
+        <div class="cmd-tagline">Change Directory — move to a different folder</div>
+      </div>
+    </div>
+    <span class="cmd-type type-nav">Navigation</span>
+  </div>
+  <div class="cmd-body">
+    <p class="cmd-desc">Changes your current working directory. Learn the shortcuts — they will save you a lot of typing.</p>
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">bash</span></div>
+      <div class="term-body">
+        <span class="comment"># Go to your home directory (3 ways)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cd</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cd <span class="cmd-path">~</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cd <span class="cmd-path">/home/sanketh</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Go up one level (parent directory)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cd <span class="cmd-path">..</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Go up two levels</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cd <span class="cmd-path">../..</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Go to previous directory (toggle back and forth)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cd <span class="cmd-path">-</span></span></span>
+        <span class="out">/home/sanketh/projects</span>
+        <span class="blank"></span>
+        <span class="comment"># Absolute path (starts from root /)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cd <span class="cmd-path">/var/log</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Relative path (from where you are now)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cd <span class="cmd-path">projects/myapp</span></span></span>
+      </div>
+    </div>
+    <div class="tip tip-blue">
+      <div class="tip-icon">💡</div>
+      <div><strong>Absolute vs Relative paths</strong> Absolute starts with <code>/</code> — it always works regardless of where you are. Relative does NOT start with <code>/</code> — it is relative to your current directory.</div>
+    </div>
+  </div>
+</div>
+
+<!-- LS -->
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">ls</div>
+        <div class="cmd-tagline">List — show what is in a directory</div>
+      </div>
+    </div>
+    <span class="cmd-type type-nav">Navigation</span>
+  </div>
+  <div class="cmd-body">
+    <p class="cmd-desc">Lists files and directories. <code>ls -la</code> is the most-used variant — you will run this dozens of times per day. The <code>-l</code> flag reveals permissions, ownership, and sizes.</p>
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">bash</span></div>
+      <div class="term-body">
+        <span class="comment"># Simple list</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls</span></span>
+        <span class="out">Desktop  Documents  Downloads  projects  scripts</span>
+        <span class="blank"></span>
+        <span class="comment"># Long format: permissions, owner, size, date, name</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-l</span></span></span>
+        <span class="out">total 20</span>
+        <span class="out-cyan">drwxr-xr-x 2 sanketh sanketh 4096 Mar 10 09:15 Desktop</span>
+        <span class="out-cyan">drwxr-xr-x 5 sanketh sanketh 4096 Mar 12 14:22 projects</span>
+        <span class="out-green">-rwxr-xr-x 1 sanketh sanketh  512 Mar 11 10:00 deploy.sh</span>
+        <span class="out">-rw-r--r-- 1 sanketh sanketh 2048 Mar  9 08:30 notes.txt</span>
+        <span class="blank"></span>
+        <span class="comment"># Show hidden files too (files starting with .)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-la</span></span></span>
+        <span class="out">total 28</span>
+        <span class="out">drwxr-xr-x  8 sanketh sanketh 4096 Mar 13 10:00 .</span>
+        <span class="out">drwxr-xr-x 25 root    root    4096 Mar  1 08:00 ..</span>
+        <span class="out">-rw-------  1 sanketh sanketh  220 Mar  1 08:00 .bash_history</span>
+        <span class="out-cyan">-rw-r--r--  1 sanketh sanketh 3771 Mar  1 08:00 .bashrc</span>
+        <span class="out-cyan">drwxr-xr-x  2 sanketh sanketh 4096 Mar 10 09:15 Desktop</span>
+        <span class="blank"></span>
+        <span class="comment"># Human-readable file sizes (KB, MB, GB)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-lh</span></span></span>
+        <span class="out">-rw-r--r-- 1 sanketh sanketh 2.0K Mar  9 08:30 notes.txt</span>
+        <span class="out-green">-rwxr-xr-x 1 sanketh sanketh  512 Mar 11 10:00 deploy.sh</span>
+        <span class="blank"></span>
+        <span class="comment"># Sort by modification time (newest first)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-lt</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># List a specific directory without navigating there</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-la</span> <span class="cmd-path">/var/log</span></span></span>
+      </div>
+    </div>
+    <table class="flags-table">
+      <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>-l</td><td>Long format — shows permissions, owner, size, date</td></tr>
+        <tr><td>-a</td><td>All — shows hidden files (those starting with .)</td></tr>
+        <tr><td>-h</td><td>Human-readable sizes (KB, MB, GB) — always pair with -l</td></tr>
+        <tr><td>-t</td><td>Sort by modification time, newest first</td></tr>
+        <tr><td>-r</td><td>Reverse order (use with -t for oldest first)</td></tr>
+        <tr><td>-R</td><td>Recursive — list all subdirectories too</td></tr>
+        <tr><td>-S</td><td>Sort by file size, largest first</td></tr>
+      </tbody>
+    </table>
+    <div class="tip tip-green">
+      <div class="tip-icon">📋</div>
+      <div><strong>Reading ls -l output</strong> The 10-character string at the start (e.g. <code>-rwxr-xr-x</code>) breaks down as: [1] file type, [2-4] owner permissions, [5-7] group permissions, [8-10] others permissions. <code>d</code> = directory, <code>-</code> = regular file, <code>l</code> = symlink.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FIND -->
+<div class="cmd-card" id="find">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">find</div>
+        <div class="cmd-tagline">Search for files and directories anywhere on the system</div>
+      </div>
+    </div>
+    <span class="cmd-type type-nav">Navigation</span>
+  </div>
+  <div class="cmd-body">
+    <p class="cmd-desc"><code>find</code> is one of the most powerful Linux commands. It searches the filesystem recursively and can filter by name, type, size, permissions, modification time, and more. Security teams use it constantly.</p>
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">bash</span></div>
+      <div class="term-body">
+        <span class="comment"># Find file by exact name (starting from current dir .)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">.</span> <span class="cmd-flag">-name</span> <span class="cmd-arg">"notes.txt"</span></span></span>
+        <span class="out-cyan">./projects/notes.txt</span>
+        <span class="blank"></span>
+        <span class="comment"># Find ALL .log files anywhere on system</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">/</span> <span class="cmd-flag">-name</span> <span class="cmd-arg">"*.log"</span> <span class="cmd-flag">-type</span> f</span></span>
+        <span class="out">/var/log/syslog</span>
+        <span class="out">/var/log/auth.log</span>
+        <span class="out">/var/log/nginx/access.log</span>
+        <span class="blank"></span>
+        <span class="comment"># Find directories only (-type d)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">/home</span> <span class="cmd-flag">-type</span> d <span class="cmd-flag">-name</span> <span class="cmd-arg">"scripts"</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Find files larger than 100MB</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">/var</span> <span class="cmd-flag">-size</span> +100M</span></span>
+        <span class="blank"></span>
+        <span class="comment"># Find files modified in last 7 days</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">/etc</span> <span class="cmd-flag">-mtime</span> -7</span></span>
+        <span class="blank"></span>
+        <span class="comment"># Find files with SUID bit set (security audit use case)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">/</span> <span class="cmd-flag">-perm</span> -4000 <span class="cmd-flag">-type</span> f 2>/dev/null</span></span>
+        <span class="out">/usr/bin/sudo</span>
+        <span class="out">/usr/bin/passwd</span>
+        <span class="blank"></span>
+        <span class="comment"># Find and delete files (CAREFUL with this)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">/tmp</span> <span class="cmd-flag">-name</span> <span class="cmd-arg">"*.tmp"</span> <span class="cmd-flag">-delete</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Find files owned by a specific user</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">/home</span> <span class="cmd-flag">-user</span> <span class="cmd-arg">sanketh</span></span></span>
+      </div>
+    </div>
+    <div class="tip tip-yellow">
+      <div class="tip-icon">🔍</div>
+      <div><strong>Security use case</strong> <code>find / -perm -4000 -type f</code> finds all SUID binaries — files that run with root privileges regardless of who runs them. This is a critical check in security audits and the OSCP exam.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 2: FILES ═══ -->
+<div class="section-header" id="files">
+  <span class="section-num">§2</span>
+  <h2 class="section-title">File &amp; Directory Operations</h2>
+</div>
+<p class="section-desc">Creating, copying, moving, renaming, and deleting files. These commands form the bulk of day-to-day Linux work. Pay attention to the flags — many have a "safe" version and a "dangerous" version.</p>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">mkdir · touch · rm · cp · mv</div>
+        <div class="cmd-tagline">Create, copy, move, delete</div>
+      </div>
+    </div>
+    <span class="cmd-type type-file">Files</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">bash</span></div>
+      <div class="term-body">
+        <span class="comment">## ── mkdir: Make Directory ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">mkdir <span class="cmd-arg">myproject</span></span></span>
+        <span class="comment"># Create nested directories in one shot (-p = parents)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">mkdir <span class="cmd-flag">-p</span> <span class="cmd-path">myproject/src/utils</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── touch: Create empty file or update timestamp ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">touch <span class="cmd-arg">newfile.txt</span></span></span>
+        <span class="comment"># Create multiple files at once</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">touch <span class="cmd-arg">file1.txt file2.txt file3.txt</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── cp: Copy ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cp <span class="cmd-arg">source.txt</span> <span class="cmd-path">destination.txt</span></span></span>
+        <span class="comment"># Copy file to a directory</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cp <span class="cmd-arg">notes.txt</span> <span class="cmd-path">/home/sanketh/backup/</span></span></span>
+        <span class="comment"># Copy entire directory recursively (-r)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cp <span class="cmd-flag">-r</span> <span class="cmd-path">myproject/</span> <span class="cmd-path">/backup/myproject/</span></span></span>
+        <span class="comment"># Copy and preserve timestamps/permissions (-a = archive)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cp <span class="cmd-flag">-a</span> <span class="cmd-path">myproject/</span> <span class="cmd-path">/backup/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── mv: Move or Rename ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">mv <span class="cmd-arg">oldname.txt</span> <span class="cmd-arg">newname.txt</span></span><span class="comment">  # rename</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">mv <span class="cmd-arg">file.txt</span> <span class="cmd-path">/var/backups/</span></span><span class="comment">       # move</span></span>
+        <span class="comment"># Move and ask before overwriting (-i = interactive)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">mv <span class="cmd-flag">-i</span> <span class="cmd-arg">file.txt</span> <span class="cmd-path">/var/backups/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── rm: Remove ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">rm <span class="cmd-arg">file.txt</span></span></span>
+        <span class="comment"># Remove directory and all contents (-r) — USE CAREFULLY</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">rm <span class="cmd-flag">-r</span> <span class="cmd-path">myproject/</span></span></span>
+        <span class="comment"># Force remove without asking (-f) — VERY DANGEROUS</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">rm <span class="cmd-flag">-rf</span> <span class="cmd-path">myproject/</span></span></span>
+        <span class="comment"># Remove directory only if empty</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">rmdir <span class="cmd-path">emptydir/</span></span></span>
+      </div>
+    </div>
+    <div class="tip tip-red">
+      <div class="tip-icon">⚠️</div>
+      <div><strong>rm -rf is permanent — no Recycle Bin in Linux</strong> There is no undo for <code>rm -rf</code>. Always double-check your path before running it. <code>rm -rf /</code> (with a space before /) will delete your entire operating system. Always use <code>rm -ri</code> in production environments to confirm before deleting.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FILE CONTENT -->
+<div class="cmd-card" id="content">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">cat · less · head · tail</div>
+        <div class="cmd-tagline">View file contents</div>
+      </div>
+    </div>
+    <span class="cmd-type type-file">Files</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">bash</span></div>
+      <div class="term-body">
+        <span class="comment">## ── cat: Print file contents to screen ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cat <span class="cmd-path">/etc/hostname</span></span></span>
+        <span class="out-cyan">server01</span>
+        <span class="comment"># Show line numbers</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cat <span class="cmd-flag">-n</span> <span class="cmd-path">script.sh</span></span></span>
+        <span class="out">     1  #!/bin/bash</span>
+        <span class="out">     2  echo "Hello World"</span>
+        <span class="blank"></span>
+        <span class="comment">## ── less: Scroll through large files (q to quit) ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">less <span class="cmd-path">/var/log/syslog</span></span></span>
+        <span class="out"><em>  [interactive viewer — use arrow keys, q to quit, /term to search]</em></span>
+        <span class="blank"></span>
+        <span class="comment">## ── head: First 10 lines (default) ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">head <span class="cmd-path">/var/log/auth.log</span></span></span>
+        <span class="out">Mar 13 08:00:01 server01 sshd[1234]: Accepted publickey for sanketh</span>
+        <span class="out">Mar 13 08:01:22 server01 sudo:  sanketh : TTY=pts/0 ; PWD=/home/sanketh</span>
+        <span class="comment"># First 20 lines</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">head <span class="cmd-flag">-n 20</span> <span class="cmd-path">/etc/passwd</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── tail: Last 10 lines ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tail <span class="cmd-path">/var/log/nginx/error.log</span></span></span>
+        <span class="comment"># LIVE: Follow file as it updates — essential for log monitoring</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tail <span class="cmd-flag">-f</span> <span class="cmd-path">/var/log/syslog</span></span></span>
+        <span class="out-green">Mar 13 10:15:01 server01 CRON[5678]: (root) CMD (/usr/bin/backup.sh)</span>
+        <span class="out-green">Mar 13 10:15:02 server01 backup: Starting backup process...</span>
+        <span class="out"><em>  [continues updating live — Ctrl+C to stop]</em></span>
+        <span class="blank"></span>
+        <span class="comment">## ── wc: Word/Line/Byte Count ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">wc <span class="cmd-flag">-l</span> <span class="cmd-path">/etc/passwd</span></span></span>
+        <span class="out">  35 /etc/passwd</span>
+        <span class="comment"># Count lines  (-l), words (-w), characters (-c)</span>
+      </div>
+    </div>
+    <div class="tip tip-green">
+      <div class="tip-icon">🔥</div>
+      <div><strong>tail -f is essential for SOC work</strong> When monitoring a system, <code>tail -f /var/log/auth.log</code> shows you failed logins in real time. Combine it with grep: <code>tail -f /var/log/auth.log | grep "Failed"</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- LINKS -->
+<div class="cmd-card" id="links">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">ln · stat</div>
+        <div class="cmd-tagline">Links and file metadata</div>
+      </div>
+    </div>
+    <span class="cmd-type type-file">Files</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">bash</span></div>
+      <div class="term-body">
+        <span class="comment">## ── ln: Create Links ──</span>
+        <span class="comment"># Hard link: both names point to same actual data on disk</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ln <span class="cmd-arg">original.txt</span> <span class="cmd-arg">hardlink.txt</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Soft/Symbolic link: a pointer/shortcut to another file (-s)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ln <span class="cmd-flag">-s</span> <span class="cmd-path">/var/log/nginx</span> <span class="cmd-path">~/nginx-logs</span></span></span>
+        <span class="out">lrwxrwxrwx 1 sanketh sanketh 14 Mar 13 10:00 nginx-logs -> /var/log/nginx</span>
+        <span class="blank"></span>
+        <span class="comment">## ── stat: Detailed file metadata ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">stat <span class="cmd-path">notes.txt</span></span></span>
+        <span class="out-white">  File: notes.txt</span>
+        <span class="out-white">  Size: 2048      Blocks: 8    IO Block: 4096  regular file</span>
+        <span class="out-white">Device: fd00h/64768d  Inode: 131073  Links: 1</span>
+        <span class="out-cyan">Access: (0644/-rw-r--r--)  Uid: (1000/sanketh)  Gid: (1000/sanketh)</span>
+        <span class="out-yellow">Access: 2026-03-13 09:00:00</span>
+        <span class="out-yellow">Modify: 2026-03-12 14:22:00</span>
+        <span class="out-yellow">Change: 2026-03-12 14:22:00</span>
+      </div>
+    </div>
+    <div class="tip tip-blue">
+      <div class="tip-icon">🔗</div>
+      <div><strong>Hard vs Soft link</strong> Hard link: same inode, both point to actual disk data. Deleting original doesn't break it. Soft/Symbolic link: just a pointer. If original is deleted, symlink breaks. Symlinks can cross filesystems; hard links cannot. You'll almost always use <code>ln -s</code> (symlink).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 3: PERMISSIONS ═══ -->
+<div class="section-header" id="perms">
+  <span class="section-num">§3</span>
+  <h2 class="section-title">File Permissions — The Full Picture</h2>
+</div>
+<p class="section-desc">Understanding Linux permissions is critical for both Linux Admin and Security roles. Every file has three sets of permissions for three groups of users. There are two ways to set permissions with chmod: numeric (octal) and symbolic. You need to know both.</p>
+
+<!-- PERMISSION ANATOMY -->
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">Permission Anatomy</div>
+        <div class="cmd-tagline">How to read the permission string from ls -l</div>
+      </div>
+    </div>
+    <span class="cmd-type type-perm">Permissions</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">bash — reading ls -l output</span></div>
+      <div class="term-body">
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-l</span> <span class="cmd-path">deploy.sh</span></span></span>
+        <span class="out-cyan">-rwxr-xr-- 1 sanketh devops 512 Mar 11 10:00 deploy.sh</span>
+        <span class="blank"></span>
+        <span class="out"> - r w x r - x r - -   1  sanketh  devops  512  deploy.sh</span>
+        <span class="out"> │ ├─────┤ ├─────┤ ├─────┤</span>
+        <span class="out"> │ Owner  Group  Others</span>
+        <span class="out"> │</span>
+        <span class="out"> └── File type: - = file, d = directory, l = symlink</span>
+      </div>
+    </div>
+    <div class="perm-visual">
+      <div style="margin-bottom:12px; color: #8b949e; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;">Example: -rwxr-xr-- decomposed</div>
+      <div class="perm-row">
+        <span class="perm-block perm-type">-</span>
+        <span class="perm-arrow">|</span>
+        <span class="perm-block perm-u">rwx</span>
+        <span class="perm-arrow">|</span>
+        <span class="perm-block perm-g">r-x</span>
+        <span class="perm-arrow">|</span>
+        <span class="perm-block perm-o">r--</span>
+        <span class="perm-label">= File type | Owner perms | Group perms | Others perms</span>
+      </div>
+      <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <div style="background:rgba(121,192,255,0.06); border:1px solid rgba(121,192,255,0.2); border-radius:6px; padding:10px; font-size:12px;">
+          <div style="color:#79c0ff; font-weight:700; margin-bottom:4px;">Owner (u) = rwx</div>
+          <div style="color:#8b949e;">Read ✓ Write ✓ Execute ✓</div>
+          <div style="color:#8b949e; font-size:11px; margin-top:4px;">4+2+1 = <span style="color:#e3b341;">7</span></div>
+        </div>
+        <div style="background:rgba(63,185,80,0.06); border:1px solid rgba(63,185,80,0.2); border-radius:6px; padding:10px; font-size:12px;">
+          <div style="color:#3fb950; font-weight:700; margin-bottom:4px;">Group (g) = r-x</div>
+          <div style="color:#8b949e;">Read ✓ Write ✗ Execute ✓</div>
+          <div style="color:#8b949e; font-size:11px; margin-top:4px;">4+0+1 = <span style="color:#e3b341;">5</span></div>
+        </div>
+        <div style="background:rgba(255,166,87,0.06); border:1px solid rgba(255,166,87,0.2); border-radius:6px; padding:10px; font-size:12px;">
+          <div style="color:#ffa657; font-weight:700; margin-bottom:4px;">Others (o) = r--</div>
+          <div style="color:#8b949e;">Read ✓ Write ✗ Execute ✗</div>
+          <div style="color:#8b949e; font-size:11px; margin-top:4px;">4+0+0 = <span style="color:#e3b341;">4</span></div>
+        </div>
+      </div>
+      <div style="margin-top:10px; color:#58a6ff; font-size:13px; font-family: var(--mono);">Total: 754 → chmod 754 deploy.sh</div>
+    </div>
+    <table class="perm-table">
+      <thead><tr><th>Permission</th><th>Symbol</th><th>Octal</th><th>On a File</th><th>On a Directory</th></tr></thead>
+      <tbody>
+        <tr><td>Read</td><td>r</td><td>4</td><td>View file contents</td><td>List directory contents (ls)</td></tr>
+        <tr><td>Write</td><td>w</td><td>2</td><td>Modify/delete file</td><td>Create/delete files inside</td></tr>
+        <tr><td>Execute</td><td>x</td><td>1</td><td>Run as program/script</td><td>Enter directory (cd)</td></tr>
+        <tr><td>None</td><td>-</td><td>0</td><td>No permission</td><td>No permission</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CHMOD NUMERIC -->
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">chmod — Numeric (Octal) Mode</div>
+        <div class="cmd-tagline">Set permissions using 3-digit numbers. Fast, precise, most common in scripts.</div>
+      </div>
+    </div>
+    <span class="cmd-type type-perm">Permissions</span>
+  </div>
+  <div class="cmd-body">
+    <p class="cmd-desc">Each digit represents Owner, Group, Others. Each digit is the SUM of r=4, w=2, x=1. So <code>755</code> means Owner=7(rwx), Group=5(r-x), Others=5(r-x).</p>
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">chmod — numeric mode</span></div>
+      <div class="term-body">
+        <span class="comment"># 755: owner=rwx, group=r-x, others=r-x (standard for scripts/dirs)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">755</span> <span class="cmd-path">script.sh</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-l</span> <span class="cmd-path">script.sh</span></span></span>
+        <span class="out-green">-rwxr-xr-x 1 sanketh sanketh 512 Mar 11 10:00 script.sh</span>
+        <span class="blank"></span>
+        <span class="comment"># 644: owner=rw-, group=r--, others=r-- (standard for text files)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">644</span> <span class="cmd-path">config.txt</span></span></span>
+        <span class="out">-rw-r--r-- 1 sanketh sanketh 2048 Mar 13 config.txt</span>
+        <span class="blank"></span>
+        <span class="comment"># 600: owner=rw-, no one else (SSH private keys MUST be 600)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">600</span> <span class="cmd-path">~/.ssh/id_rsa</span></span></span>
+        <span class="out">-rw------- 1 sanketh sanketh 1675 Mar  1 id_rsa</span>
+        <span class="blank"></span>
+        <span class="comment"># 700: owner=rwx, nobody else (private directories)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">700</span> <span class="cmd-path">private/</span></span></span>
+        <span class="out-cyan">drwx------ 2 sanketh sanketh 4096 Mar 13 private/</span>
+        <span class="blank"></span>
+        <span class="comment"># 777: everyone rwx — AVOID in production (security risk)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">777</span> <span class="cmd-path">public_temp/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Apply recursively to all files in directory (-R)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-flag">-R</span> <span class="cmd-arg">755</span> <span class="cmd-path">/var/www/html/</span></span></span>
+      </div>
+    </div>
+    <table class="perm-table">
+      <thead><tr><th>Octal</th><th>Symbolic</th><th>Common Use Case</th></tr></thead>
+      <tbody>
+        <tr><td>400</td><td>r--------</td><td>Read-only for owner (rare)</td></tr>
+        <tr><td>600</td><td>rw-------</td><td>SSH private keys, sensitive config files</td></tr>
+        <tr><td>644</td><td>rw-r--r--</td><td>Regular files — owner edits, others read</td></tr>
+        <tr><td>700</td><td>rwx------</td><td>Private scripts, directories</td></tr>
+        <tr><td>750</td><td>rwxr-x---</td><td>Scripts for owner + group, hidden from others</td></tr>
+        <tr><td>755</td><td>rwxr-xr-x</td><td>Scripts, web files, directories (most common)</td></tr>
+        <tr><td>775</td><td>rwxrwxr-x</td><td>Shared directories (team collaboration)</td></tr>
+        <tr><td>777</td><td>rwxrwxrwx</td><td>Fully open — AVOID (security risk)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CHMOD SYMBOLIC -->
+<div class="cmd-card" id="chmod-sym">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">chmod — Symbolic Mode</div>
+        <div class="cmd-tagline">u/g/o/a + symbols +/-/= + permissions. Add or remove specific permissions without knowing the full number.</div>
+      </div>
+    </div>
+    <span class="cmd-type type-perm">Permissions</span>
+  </div>
+  <div class="cmd-body">
+    <p class="cmd-desc">Symbolic mode is more flexible than numeric — you can ADD or REMOVE a specific permission without affecting others. Use it when you only want to change one thing (like making a script executable).</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px; font-family:var(--mono); font-size:12px;">
+      <div style="background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:10px;">
+        <div style="color:#e3b341; font-weight:700; margin-bottom:6px;">WHO</div>
+        <div style="color:#79c0ff;">u = user (owner)</div>
+        <div style="color:#3fb950;">g = group</div>
+        <div style="color:#ffa657;">o = others</div>
+        <div style="color:#d2a8ff;">a = all (u+g+o)</div>
+      </div>
+      <div style="background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:10px;">
+        <div style="color:#e3b341; font-weight:700; margin-bottom:6px;">OPERATOR</div>
+        <div style="color:#3fb950;">+ = add permission</div>
+        <div style="color:#f85149;">- = remove permission</div>
+        <div style="color:#58a6ff;">= = set exactly (replace)</div>
+      </div>
+      <div style="background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:10px;">
+        <div style="color:#e3b341; font-weight:700; margin-bottom:6px;">PERMISSION</div>
+        <div style="color:#e6edf3;">r = read</div>
+        <div style="color:#e6edf3;">w = write</div>
+        <div style="color:#e6edf3;">x = execute</div>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">chmod — symbolic mode</span></div>
+      <div class="term-body">
+        <span class="comment"># Add execute permission for owner only</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">u+x</span> <span class="cmd-path">script.sh</span></span></span>
+        <span class="out">Before: -rw-r--r--  →  After: -rwxr--r--</span>
+        <span class="blank"></span>
+        <span class="comment"># Add execute for EVERYONE (+x shorthand = a+x)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">+x</span> <span class="cmd-path">script.sh</span></span></span>
+        <span class="out">Before: -rw-r--r--  →  After: -rwxr-xr-x</span>
+        <span class="blank"></span>
+        <span class="comment"># Remove write permission from group and others</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">go-w</span> <span class="cmd-path">config.txt</span></span></span>
+        <span class="out">Before: -rw-rw-rw-  →  After: -rw-r--r--</span>
+        <span class="blank"></span>
+        <span class="comment"># Set owner to rwx, group to rx, others to nothing (= replaces)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">u=rwx,g=rx,o=</span> <span class="cmd-path">private.sh</span></span></span>
+        <span class="out">-rwxr-x--- 1 sanketh sanketh 512 private.sh</span>
+        <span class="blank"></span>
+        <span class="comment"># Add write for group only</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">g+w</span> <span class="cmd-path">shared_dir/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Remove all permissions from others</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">o-rwx</span> <span class="cmd-path">secrets.txt</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Make script executable — the most common use of symbolic chmod</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">+x</span> <span class="cmd-path">deploy.sh</span> <span class="cmd-flag">&amp;&amp;</span> <span class="cmd-text">./deploy.sh</span></span></span>
+      </div>
+    </div>
+    <div class="tip tip-green">
+      <div class="tip-icon">🎯</div>
+      <div><strong>Numeric vs Symbolic — when to use which</strong>  Use <strong>numeric</strong> when you want to SET the complete permission (e.g., <code>chmod 755</code>). Use <strong>symbolic</strong> when you want to ADD or REMOVE one specific permission without changing others (e.g., <code>chmod +x</code> to just make something executable).</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHOWN -->
+<div class="cmd-card" id="chown">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">chown · chgrp · umask</div>
+        <div class="cmd-tagline">Change ownership and set default permissions</div>
+      </div>
+    </div>
+    <span class="cmd-type type-perm">Permissions</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">chown / chgrp / umask</span></div>
+      <div class="term-body">
+        <span class="comment">## ── chown: Change file owner ──</span>
+        <span class="comment"># Change owner to 'deploy'</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo chown <span class="cmd-arg">deploy</span> <span class="cmd-path">app.py</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Change owner AND group in one command</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo chown <span class="cmd-arg">deploy:devops</span> <span class="cmd-path">app.py</span></span></span>
+        <span class="out">-rw-r--r-- 1 deploy devops 2048 app.py</span>
+        <span class="blank"></span>
+        <span class="comment"># Change ownership recursively (entire web directory)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo chown <span class="cmd-flag">-R</span> <span class="cmd-arg">www-data:www-data</span> <span class="cmd-path">/var/www/html/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── chgrp: Change group only ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo chgrp <span class="cmd-arg">developers</span> <span class="cmd-path">project/</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo chgrp <span class="cmd-flag">-R</span> <span class="cmd-arg">developers</span> <span class="cmd-path">project/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── umask: Default permissions for NEW files ──</span>
+        <span class="comment"># See current umask value</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">umask</span></span>
+        <span class="out-yellow">0022</span>
+        <span class="blank"></span>
+        <span class="comment"># HOW IT WORKS:</span>
+        <span class="comment"># Default max for files = 666 (no execute by default)</span>
+        <span class="comment"># Default max for dirs  = 777</span>
+        <span class="comment"># umask 022 SUBTRACTS from the max:</span>
+        <span class="comment"># Files: 666 - 022 = 644 (rw-r--r--)  ← what new files get</span>
+        <span class="comment"># Dirs:  777 - 022 = 755 (rwxr-xr-x)  ← what new dirs get</span>
+        <span class="blank"></span>
+        <span class="comment"># Set stricter umask for current session</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">umask <span class="cmd-arg">027</span></span></span>
+        <span class="comment"># Now: Files=640, Dirs=750 — others get NO access</span>
+        <span class="blank"></span>
+        <span class="comment"># Make permanent (add to ~/.bashrc or /etc/profile)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">echo <span class="cmd-arg">"umask 027"</span> >> ~/.bashrc</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPECIAL BITS -->
+<div class="cmd-card" id="special">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">SUID · SGID · Sticky Bit</div>
+        <div class="cmd-tagline">Special permission bits — important for security audits</div>
+      </div>
+    </div>
+    <span class="cmd-type type-perm">Permissions</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">special bits</span></div>
+      <div class="term-body">
+        <span class="comment">## ── SUID (Set User ID) — runs as file's OWNER ──</span>
+        <span class="comment"># /usr/bin/passwd is SUID — regular users can change their password</span>
+        <span class="comment"># because passwd needs root access to edit /etc/shadow</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-l</span> <span class="cmd-path">/usr/bin/passwd</span></span></span>
+        <span class="out-red">-rwsr-xr-x 1 root root 59640 Mar 22 passwd</span>
+        <span class="comment">#        ↑ 's' in owner's execute bit = SUID is set</span>
+        <span class="blank"></span>
+        <span class="comment"># Set SUID: prepend 4 to the octal</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">4755</span> <span class="cmd-path">myscript</span></span></span>
+        <span class="comment"># Symbolic: chmod u+s myscript</span>
+        <span class="blank"></span>
+        <span class="comment">## ── SGID (Set Group ID) ──</span>
+        <span class="comment"># On a directory: new files inherit the directory's group</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">2775</span> <span class="cmd-path">shared_project/</span></span></span>
+        <span class="comment"># Symbolic: chmod g+s shared_project/</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-ld</span> <span class="cmd-path">shared_project/</span></span></span>
+        <span class="out-green">drwxrwsr-x 2 sanketh devops 4096 shared_project/</span>
+        <span class="comment">#              ↑ 's' in group's execute bit = SGID</span>
+        <span class="blank"></span>
+        <span class="comment">## ── Sticky Bit — protects files in shared directories ──</span>
+        <span class="comment"># On /tmp: anyone can create files, but only YOU can delete YOUR files</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-ld</span> <span class="cmd-path">/tmp</span></span></span>
+        <span class="out-yellow">drwxrwxrwt 1 root root 4096 /tmp</span>
+        <span class="comment">#              ↑ 't' in others execute bit = sticky bit</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">chmod <span class="cmd-arg">1777</span> <span class="cmd-path">shared/</span></span></span>
+        <span class="comment"># Symbolic: chmod +t shared/</span>
+      </div>
+    </div>
+    <div class="tip tip-yellow">
+      <div class="tip-icon">🔐</div>
+      <div><strong>Security audit use</strong> SUID binaries run as root regardless of who executes them. Finding unexpected SUID files is a key step in privilege escalation during security assessments: <code>find / -perm -4000 -type f 2>/dev/null</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 4: TEXT PROCESSING ═══ -->
+<div class="section-header" id="grep">
+  <span class="section-num">§4</span>
+  <h2 class="section-title">Text Processing &amp; Search</h2>
+</div>
+<p class="section-desc">Linux is text-driven. Every config file, log, and output is text. grep, awk, sed, and pipes are the power tools that turn raw text into useful information. SOC analysts use these constantly.</p>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">grep</div>
+        <div class="cmd-tagline">Search text — the single most-used tool in log analysis</div>
+      </div>
+    </div>
+    <span class="cmd-type type-text">Text</span>
+  </div>
+  <div class="cmd-body">
+    <p class="cmd-desc"><code>grep</code> searches for patterns in text. In cybersecurity, you use grep to hunt through log files for specific IPs, usernames, error codes, or suspicious patterns.</p>
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">grep examples</span></div>
+      <div class="term-body">
+        <span class="comment"># Basic: find lines containing "Failed" in auth.log</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-arg">"Failed"</span> <span class="cmd-path">/var/log/auth.log</span></span></span>
+        <span class="out-red">Mar 13 10:01:22 server sshd[1234]: Failed password for root from 192.168.1.100</span>
+        <span class="out-red">Mar 13 10:01:24 server sshd[1234]: Failed password for root from 192.168.1.100</span>
+        <span class="blank"></span>
+        <span class="comment"># Case-insensitive (-i)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-flag">-i</span> <span class="cmd-arg">"error"</span> <span class="cmd-path">/var/log/syslog</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Show line numbers (-n)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-flag">-n</span> <span class="cmd-arg">"root"</span> <span class="cmd-path">/etc/passwd</span></span></span>
+        <span class="out">1:root:x:0:0:root:/root:/bin/bash</span>
+        <span class="blank"></span>
+        <span class="comment"># Invert: show lines that do NOT match (-v)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-flag">-v</span> <span class="cmd-arg">"#"</span> <span class="cmd-path">/etc/ssh/sshd_config</span></span></span>
+        <span class="comment"># Shows only active (non-commented) config lines</span>
+        <span class="blank"></span>
+        <span class="comment"># Count matches (-c)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-flag">-c</span> <span class="cmd-arg">"Failed"</span> <span class="cmd-path">/var/log/auth.log</span></span></span>
+        <span class="out-yellow">47</span>
+        <span class="blank"></span>
+        <span class="comment"># Recursive search in directory (-r)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-flag">-r</span> <span class="cmd-arg">"password"</span> <span class="cmd-path">/etc/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Show context: 2 lines BEFORE and AFTER match (-A/-B/-C)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-flag">-A 2 -B 2</span> <span class="cmd-arg">"CRITICAL"</span> <span class="cmd-path">/var/log/syslog</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Use regex: find IPs in log</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-flag">-E</span> <span class="cmd-arg">"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}"</span> <span class="cmd-path">access.log</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Pipe: find failed SSH logins and count unique IPs</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">grep <span class="cmd-arg">"Failed password"</span> <span class="cmd-path">/var/log/auth.log</span> | awk <span class="cmd-arg">'{print $11}'</span> | sort | uniq <span class="cmd-flag">-c</span> | sort <span class="cmd-flag">-rn</span></span></span>
+        <span class="out-red">     47 192.168.1.100</span>
+        <span class="out-red">     23 10.0.0.50</span>
+        <span class="out">      3 172.16.0.1</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AWK SED CUT -->
+<div class="cmd-card" id="awk-sed">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">awk · sed · cut · sort · uniq</div>
+        <div class="cmd-tagline">Transform, filter, and manipulate text data</div>
+      </div>
+    </div>
+    <span class="cmd-type type-text">Text</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">awk · sed · cut · sort · uniq</span></div>
+      <div class="term-body">
+        <span class="comment">## ── awk: process columns of text ──</span>
+        <span class="comment"># Print 1st and 3rd column of /etc/passwd (: delimiter)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">awk <span class="cmd-flag">-F:</span> <span class="cmd-arg">'{print $1, $3}'</span> <span class="cmd-path">/etc/passwd</span></span></span>
+        <span class="out">root 0</span>
+        <span class="out">daemon 1</span>
+        <span class="out">sanketh 1000</span>
+        <span class="blank"></span>
+        <span class="comment"># Print lines where 3rd field (UID) is 0 (root accounts)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">awk <span class="cmd-flag">-F:</span> <span class="cmd-arg">'$3 == 0 {print $1}'</span> <span class="cmd-path">/etc/passwd</span></span></span>
+        <span class="out-red">root</span>
+        <span class="blank"></span>
+        <span class="comment">## ── sed: stream editor — find and replace ──</span>
+        <span class="comment"># Replace 'foo' with 'bar' in file (print to screen)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sed <span class="cmd-arg">'s/foo/bar/'</span> <span class="cmd-path">file.txt</span></span></span>
+        <span class="comment"># Replace ALL occurrences on each line (g flag)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sed <span class="cmd-arg">'s/foo/bar/g'</span> <span class="cmd-path">file.txt</span></span></span>
+        <span class="comment"># Edit file IN PLACE (-i flag) — modifies the actual file</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sed <span class="cmd-flag">-i</span> <span class="cmd-arg">'s/PasswordAuthentication yes/PasswordAuthentication no/'</span> <span class="cmd-path">/etc/ssh/sshd_config</span></span></span>
+        <span class="comment"># Delete lines containing a pattern</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sed <span class="cmd-arg">'/^#/d'</span> <span class="cmd-path">/etc/ssh/sshd_config</span></span><span class="comment">  # remove comment lines</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── cut: extract specific columns ──</span>
+        <span class="comment"># Get usernames from /etc/passwd (field 1, colon delimiter)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cut <span class="cmd-flag">-d:</span> <span class="cmd-flag">-f1</span> <span class="cmd-path">/etc/passwd</span></span></span>
+        <span class="out">root</span>
+        <span class="out">daemon</span>
+        <span class="out">sanketh</span>
+        <span class="blank"></span>
+        <span class="comment">## ── sort: sort lines ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sort <span class="cmd-path">names.txt</span></span><span class="comment">          # alphabetical</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sort <span class="cmd-flag">-n</span> <span class="cmd-path">numbers.txt</span></span><span class="comment">    # numeric sort</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sort <span class="cmd-flag">-r</span> <span class="cmd-path">file.txt</span></span><span class="comment">       # reverse order</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sort <span class="cmd-flag">-u</span> <span class="cmd-path">file.txt</span></span><span class="comment">       # unique only (removes duplicates)</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── uniq: remove or count duplicates ──</span>
+        <span class="comment"># (input must be sorted first)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sort <span class="cmd-path">ips.txt</span> | uniq</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sort <span class="cmd-path">ips.txt</span> | uniq <span class="cmd-flag">-c</span></span><span class="comment">  # count occurrences</span></span>
+        <span class="out">     47 192.168.1.100</span>
+        <span class="out">     23 10.0.0.50</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PIPES -->
+<div class="cmd-card" id="pipes">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">Pipes · Redirection</div>
+        <div class="cmd-tagline">The glue that makes Linux powerful — chain commands together</div>
+      </div>
+    </div>
+    <span class="cmd-type type-text">Text</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">pipes and redirection</span></div>
+      <div class="term-body">
+        <span class="comment">## ── Pipe | : send output of one command to another ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cat <span class="cmd-path">/etc/passwd</span> | grep <span class="cmd-arg">"sanketh"</span></span></span>
+        <span class="out">sanketh:x:1000:1000::/home/sanketh:/bin/bash</span>
+        <span class="blank"></span>
+        <span class="comment"># Count running processes</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ps aux | wc <span class="cmd-flag">-l</span></span></span>
+        <span class="out-yellow">147</span>
+        <span class="blank"></span>
+        <span class="comment"># Top 5 memory-hungry processes</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ps aux | sort <span class="cmd-flag">-k 4</span> <span class="cmd-flag">-rn</span> | head <span class="cmd-flag">-5</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── Redirection ──</span>
+        <span class="comment"># > : write stdout to file (overwrite)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-la</span> <span class="cmd-path">/etc/</span> > <span class="cmd-path">/tmp/etc_list.txt</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># >> : append stdout to file (don't overwrite)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">echo <span class="cmd-arg">"New entry"</span> >> <span class="cmd-path">/var/log/myapp.log</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># 2> : redirect stderr (error messages) to file</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">find <span class="cmd-path">/</span> <span class="cmd-flag">-name</span> <span class="cmd-arg">"*.conf"</span> 2><span class="cmd-path">/dev/null</span></span></span>
+        <span class="comment"># 2>/dev/null silences permission denied errors</span>
+        <span class="blank"></span>
+        <span class="comment"># &amp;&gt; : redirect BOTH stdout and stderr</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">./backup.sh &amp;> <span class="cmd-path">/var/log/backup.log</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># < : use file as stdin</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sort < <span class="cmd-path">unsorted.txt</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># tee: output to screen AND write to file simultaneously</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-flag">-la</span> | tee <span class="cmd-path">output.txt</span></span></span>
+      </div>
+    </div>
+    <div class="tip tip-green">
+      <div class="tip-icon">⚡</div>
+      <div><strong>The SOC analyst pipeline</strong> <code>grep "Failed password" /var/log/auth.log | awk '{print $11}' | sort | uniq -c | sort -rn | head -20</code> — This one-liner extracts source IPs from failed SSH logins, counts them, and shows the worst offenders. Pure log analysis power.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 5: PROCESSES ═══ -->
+<div class="section-header" id="proc">
+  <span class="section-num">§5</span>
+  <h2 class="section-title">Process Management</h2>
+</div>
+<p class="section-desc">Every running program is a process with a unique PID. Process management is core to both Linux Admin (keeping things running) and SOC work (finding malicious processes).</p>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">ps · top · htop</div>
+        <div class="cmd-tagline">View and monitor running processes</div>
+      </div>
+    </div>
+    <span class="cmd-type type-proc">Processes</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">ps · top · htop</span></div>
+      <div class="term-body">
+        <span class="comment">## ── ps: Snapshot of processes ──</span>
+        <span class="comment"># Most common: ALL processes with full details</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ps aux</span></span>
+        <span class="out-white">USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND</span>
+        <span class="out">root         1  0.0  0.1 169872  9800 ?        Ss   08:00   0:02 /sbin/init</span>
+        <span class="out">root       856  0.0  0.2 100008 15000 ?        Ss   08:00   0:00 /usr/sbin/sshd</span>
+        <span class="out-cyan">sanketh   5423  0.1  0.5 450000 35000 pts/0    Ss   10:00   0:01 bash</span>
+        <span class="blank"></span>
+        <span class="comment"># Find specific process</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ps aux | grep <span class="cmd-arg">nginx</span></span></span>
+        <span class="out">root  1234 0.0 0.1 97388 4896 ? Ss 10:00 0:00 nginx: master process</span>
+        <span class="out">www   1235 0.0 0.1 97388 3200 ? S  10:00 0:00 nginx: worker process</span>
+        <span class="blank"></span>
+        <span class="comment"># Show process tree (parent-child relationships)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ps <span class="cmd-flag">axjf</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── top: Live process monitor ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">top</span></span>
+        <span class="out"><em>  [Live updating display — press q to quit, k to kill a process]</em></span>
+        <span class="out-white">top - 10:15:22 up 5 days, 2:30, 1 user, load avg: 0.15, 0.10, 0.08</span>
+        <span class="out-white">Tasks: 142 total,  1 running, 141 sleeping</span>
+        <span class="out-white">%Cpu(s):  2.3 us,  0.5 sy,  0.0 ni, 96.8 id,  0.3 wa</span>
+        <span class="out-white">MiB Mem : 16000.0 total,  8500.0 free,  5200.0 used</span>
+        <span class="blank"></span>
+        <span class="comment"># Sort by CPU: press Shift+P in top</span>
+        <span class="comment"># Sort by Memory: press Shift+M in top</span>
+        <span class="comment"># Kill process: press k, type PID</span>
+        <span class="blank"></span>
+        <span class="comment">## ── htop: Better interactive top (install if not present) ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">htop</span></span>
+        <span class="out"><em>  [Color-coded, mouse support, F9=kill, F6=sort, F3=search]</em></span>
+        <span class="blank"></span>
+        <span class="comment"># Check which port a process is using</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ss <span class="cmd-flag">-tulpn</span> | grep <span class="cmd-arg">:22</span></span></span>
+        <span class="out-cyan">tcp  LISTEN  0  128  0.0.0.0:22  0.0.0.0:*  users:(("sshd",pid=856))</span>
+      </div>
+    </div>
+    <table class="flags-table">
+      <thead><tr><th>ps Flag</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>a</td><td>All users' processes</td></tr>
+        <tr><td>u</td><td>User-oriented format (shows %CPU, %MEM)</td></tr>
+        <tr><td>x</td><td>Include processes without a controlling terminal (daemons)</td></tr>
+        <tr><td>f</td><td>Full format with tree structure</td></tr>
+        <tr><td>e</td><td>Every process on the system</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- KILL -->
+<div class="cmd-card" id="kill">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">kill · pkill · killall · nice</div>
+        <div class="cmd-tagline">Send signals to processes — terminate, pause, reload</div>
+      </div>
+    </div>
+    <span class="cmd-type type-proc">Processes</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">kill · pkill · nice · jobs</span></div>
+      <div class="term-body">
+        <span class="comment">## ── Signals ──</span>
+        <span class="comment"># 15 = SIGTERM (polite: please stop, lets process clean up)</span>
+        <span class="comment"># 9  = SIGKILL (force kill, no cleanup — use as last resort)</span>
+        <span class="comment"># 1  = SIGHUP  (reload config — many daemons respond to this)</span>
+        <span class="blank"></span>
+        <span class="comment">## ── kill: by PID ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">kill <span class="cmd-arg">1234</span></span><span class="comment">        # SIGTERM (graceful) — always try first</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">kill <span class="cmd-flag">-9</span> <span class="cmd-arg">1234</span></span><span class="comment">     # SIGKILL (force) — last resort</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">kill <span class="cmd-flag">-1</span> <span class="cmd-arg">1234</span></span><span class="comment">     # SIGHUP (reload config)</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── pkill: by process name ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">pkill <span class="cmd-arg">nginx</span></span><span class="comment">         # kills all nginx processes (SIGTERM)</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">pkill <span class="cmd-flag">-9</span> <span class="cmd-arg">firefox</span></span><span class="comment">   # force kill all firefox</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">pkill <span class="cmd-flag">-u</span> <span class="cmd-arg">baduser</span></span><span class="comment">    # kill all processes by user 'baduser'</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── killall: by exact name ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">killall <span class="cmd-arg">firefox</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── nice / renice: process priority ──</span>
+        <span class="comment"># Nice values: -20 (highest priority) to +19 (lowest)</span>
+        <span class="comment"># Start a backup with LOW priority (doesn't hog CPU)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">nice <span class="cmd-flag">-n 15</span> <span class="cmd-path">/usr/bin/backup.sh</span> &amp;</span></span>
+        <span class="blank"></span>
+        <span class="comment"># Change priority of running process</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo renice <span class="cmd-flag">-n 10</span> <span class="cmd-arg">-p 1234</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── Background / Foreground jobs ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">./long_script.sh &amp;</span></span><span class="comment">    # run in background</span>
+        <span class="out">[1] 5678</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">jobs</span></span><span class="comment">                  # list background jobs</span>
+        <span class="out">[1]+  Running    ./long_script.sh &</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">fg <span class="cmd-arg">1</span></span></span><span class="comment">                 # bring job 1 to foreground</span>
+        <span><span class="comment"># Ctrl+Z suspends a running process</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">bg <span class="cmd-arg">1</span></span></span><span class="comment">                 # resume suspended job in background</span>
+      </div>
+    </div>
+    <div class="tip tip-red">
+      <div class="tip-icon">🚦</div>
+      <div><strong>Always try SIGTERM before SIGKILL</strong> <code>kill PID</code> sends SIGTERM, giving the process a chance to save data and close connections cleanly. Only use <code>kill -9</code> if the process is completely unresponsive. Force-killing can corrupt data and leave zombie processes.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEMCTL -->
+<div class="cmd-card" id="systemctl">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">systemctl · journalctl</div>
+        <div class="cmd-tagline">Manage system services and read logs (systemd — modern RHEL/Ubuntu)</div>
+      </div>
+    </div>
+    <span class="cmd-type type-proc">Processes</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">systemctl · journalctl</span></div>
+      <div class="term-body">
+        <span class="comment">## ── systemctl: Manage services ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">systemctl <span class="cmd-arg">status</span> <span class="cmd-path">sshd</span></span></span>
+        <span class="out-green">● sshd.service - OpenSSH server daemon</span>
+        <span class="out">     Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled)</span>
+        <span class="out-green">     Active: active (running) since Mon 2026-03-13 08:00:00 UTC; 2h ago</span>
+        <span class="out">    Main PID: 856 (sshd)</span>
+        <span class="blank"></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo systemctl <span class="cmd-arg">start</span>   <span class="cmd-path">nginx</span></span><span class="comment">     # start</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo systemctl <span class="cmd-arg">stop</span>    <span class="cmd-path">nginx</span></span><span class="comment">     # stop</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo systemctl <span class="cmd-arg">restart</span> <span class="cmd-path">nginx</span></span><span class="comment">     # stop + start</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo systemctl <span class="cmd-arg">reload</span>  <span class="cmd-path">nginx</span></span><span class="comment">     # reload config (no downtime)</span></span>
+        <span class="blank"></span>
+        <span class="comment"># Enable: start automatically at boot</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo systemctl <span class="cmd-arg">enable</span> <span class="cmd-path">nginx</span></span></span>
+        <span class="comment"># Disable: do not start at boot</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo systemctl <span class="cmd-arg">disable</span> <span class="cmd-path">nginx</span></span></span>
+        <span class="comment"># Enable AND start immediately</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo systemctl enable --now <span class="cmd-path">nginx</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># List all running services</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">systemctl <span class="cmd-arg">list-units</span> <span class="cmd-flag">--type=service</span> <span class="cmd-flag">--state=running</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── journalctl: Read systemd logs ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">journalctl <span class="cmd-flag">-u</span> <span class="cmd-path">sshd</span></span><span class="comment">             # logs for sshd service</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">journalctl <span class="cmd-flag">-f</span></span><span class="comment">                    # live follow (like tail -f)</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">journalctl <span class="cmd-flag">-b</span></span><span class="comment">                    # logs from current boot only</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">journalctl <span class="cmd-flag">-xe</span></span><span class="comment">                   # recent errors with explanations</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">journalctl <span class="cmd-flag">--since</span> <span class="cmd-arg">"1 hour ago"</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">journalctl <span class="cmd-flag">--since</span> <span class="cmd-arg">"2026-03-13 09:00"</span> <span class="cmd-flag">--until</span> <span class="cmd-arg">"2026-03-13 10:00"</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">journalctl <span class="cmd-flag">-p</span> <span class="cmd-arg">err</span></span><span class="comment">               # only errors and above</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 6: USERS ═══ -->
+<div class="section-header" id="users">
+  <span class="section-num">§6</span>
+  <h2 class="section-title">Users &amp; Groups</h2>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">useradd · usermod · userdel · passwd · groupadd</div>
+        <div class="cmd-tagline">Manage user accounts and groups</div>
+      </div>
+    </div>
+    <span class="cmd-type type-perm">Users</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">user management</span></div>
+      <div class="term-body">
+        <span class="comment">## ── useradd: Create a new user ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo useradd <span class="cmd-arg">john</span></span></span>
+        <span class="comment"># Full: create home dir, set shell, add comment</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo useradd <span class="cmd-flag">-m -s /bin/bash -c</span> <span class="cmd-arg">"John Smith"</span> <span class="cmd-arg">john</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── passwd: Set password ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo passwd <span class="cmd-arg">john</span></span></span>
+        <span class="out">New password:</span>
+        <span class="out">Retype new password:</span>
+        <span class="out-green">passwd: password updated successfully</span>
+        <span class="blank"></span>
+        <span class="comment">## ── usermod: Modify existing user ──</span>
+        <span class="comment"># Add user to a group (-aG = append to group)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo usermod <span class="cmd-flag">-aG</span> <span class="cmd-arg">sudo</span> <span class="cmd-arg">john</span></span></span>
+        <span class="comment"># Add user to wheel group (sudo group on RHEL)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo usermod <span class="cmd-flag">-aG</span> <span class="cmd-arg">wheel</span> <span class="cmd-arg">john</span></span></span>
+        <span class="comment"># Change login shell</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo usermod <span class="cmd-flag">-s</span> <span class="cmd-arg">/bin/bash</span> <span class="cmd-arg">john</span></span></span>
+        <span class="comment"># Lock a user account (disable login)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo usermod <span class="cmd-flag">-L</span> <span class="cmd-arg">john</span></span></span>
+        <span class="comment"># Unlock</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo usermod <span class="cmd-flag">-U</span> <span class="cmd-arg">john</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── userdel: Delete user ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo userdel <span class="cmd-arg">john</span></span></span>
+        <span class="comment"># Delete user AND their home directory (-r)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo userdel <span class="cmd-flag">-r</span> <span class="cmd-arg">john</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── groupadd / gpasswd ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo groupadd <span class="cmd-arg">devops</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo gpasswd <span class="cmd-flag">-a</span> <span class="cmd-arg">john devops</span></span><span class="comment">    # add john to devops group</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo gpasswd <span class="cmd-flag">-d</span> <span class="cmd-arg">john devops</span></span><span class="comment">    # remove john from devops</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card" id="sudo">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">sudo · su · id · who · w</div>
+        <div class="cmd-tagline">Privilege escalation and user identity</div>
+      </div>
+    </div>
+    <span class="cmd-type type-perm">Users</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">sudo · su · id</span></div>
+      <div class="term-body">
+        <span class="comment">## ── sudo: Run as root (recommended) ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo <span class="cmd-arg">apt update</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo <span class="cmd-flag">-i</span></span><span class="comment">       # open root shell</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo <span class="cmd-flag">-u</span> <span class="cmd-arg">john</span> <span class="cmd-path">ls /home/john</span></span><span class="comment">   # run as another user</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── su: Switch user ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">su <span class="cmd-arg">john</span></span><span class="comment">         # switch to john (asks for john's password)</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">su <span class="cmd-flag">-</span> <span class="cmd-arg">john</span></span><span class="comment">        # full login shell as john (loads john's env)</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">su <span class="cmd-flag">-</span></span><span class="comment">             # switch to root</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── id: Who am I? What groups am I in? ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">id</span></span>
+        <span class="out-cyan">uid=1000(sanketh) gid=1000(sanketh) groups=1000(sanketh),4(adm),27(sudo),1001(devops)</span>
+        <span class="blank"></span>
+        <span class="comment">## ── who / w: Who is logged in? ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">who</span></span>
+        <span class="out">sanketh  pts/0        2026-03-13 08:00 (192.168.1.50)</span>
+        <span class="out">john     pts/1        2026-03-13 09:30 (10.0.0.25)</span>
+        <span class="blank"></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">w</span></span><span class="comment">   # more detailed: shows what they are doing</span>
+        <span class="out-white"> 10:15:22 up 5 days, 2:30, 2 users, load average: 0.15</span>
+        <span class="out-white">USER     TTY    FROM           LOGIN@   IDLE  WHAT</span>
+        <span class="out">sanketh  pts/0  192.168.1.50   08:00   0.00s  w</span>
+        <span class="out">john     pts/1  10.0.0.25      09:30   10:00  vim notes.txt</span>
+        <span class="blank"></span>
+        <span class="comment">## ── last: Login history ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">last</span></span>
+        <span class="out">sanketh  pts/0  192.168.1.50  Thu Mar 13 08:00   still logged in</span>
+        <span class="out">root     pts/0  192.168.1.100 Thu Mar 12 23:55 - 23:58  (00:02)</span>
+      </div>
+    </div>
+    <div class="tip tip-yellow">
+      <div class="tip-icon">🔍</div>
+      <div><strong>Security check</strong> <code>last | grep root</code> shows all root login history. If you see root logins from unexpected IPs or times, that is an incident indicator. <code>w</code> shows currently active users in real time.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 7: NETWORKING ═══ -->
+<div class="section-header" id="network">
+  <span class="section-num">§7</span>
+  <h2 class="section-title">Networking</h2>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">ip · ss · ping · curl · wget · netstat</div>
+        <div class="cmd-tagline">Network status, connections, and diagnostics</div>
+      </div>
+    </div>
+    <span class="cmd-type type-net">Network</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">networking commands</span></div>
+      <div class="term-body">
+        <span class="comment">## ── ip: Show network interfaces and routing ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ip <span class="cmd-arg">addr</span></span><span class="comment">               # show IPs on all interfaces</span></span>
+        <span class="out-white">2: eth0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;</span>
+        <span class="out-cyan">    inet 192.168.1.100/24 brd 192.168.1.255 scope global eth0</span>
+        <span class="out-cyan">    inet6 fe80::a00:27ff:fe00:0/64 scope link</span>
+        <span class="blank"></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ip <span class="cmd-arg">route</span></span><span class="comment">              # show routing table</span></span>
+        <span class="out">default via 192.168.1.1 dev eth0</span>
+        <span class="out">192.168.1.0/24 dev eth0 proto kernel</span>
+        <span class="blank"></span>
+        <span class="comment">## ── ss: Socket statistics (replaces netstat) ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ss <span class="cmd-flag">-tulpn</span></span><span class="comment">             # TCP/UDP listening ports + which process</span></span>
+        <span class="out-white">Netid State  Recv-Q Send-Q  Local Address:Port  Process</span>
+        <span class="out-cyan">tcp   LISTEN 0      128     0.0.0.0:22          users:(("sshd",pid=856))</span>
+        <span class="out-cyan">tcp   LISTEN 0      511     0.0.0.0:80          users:(("nginx",pid=1234))</span>
+        <span class="out-cyan">tcp   LISTEN 0      511     0.0.0.0:443         users:(("nginx",pid=1234))</span>
+        <span class="blank"></span>
+        <span class="comment"># Show all established connections</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ss <span class="cmd-flag">-tn</span> <span class="cmd-arg">state established</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── ping: Test connectivity ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ping <span class="cmd-arg">google.com</span></span></span>
+        <span class="out">64 bytes from 142.250.80.46: icmp_seq=1 ttl=117 time=12.3 ms</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ping <span class="cmd-flag">-c 4</span> <span class="cmd-arg">192.168.1.1</span></span><span class="comment">   # send exactly 4 pings</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── curl: Make HTTP requests / download ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">curl <span class="cmd-arg">https://example.com</span></span></span>
+        <span class="comment"># Download a file</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">curl <span class="cmd-flag">-O</span> <span class="cmd-arg">https://example.com/file.tar.gz</span></span></span>
+        <span class="comment"># Check headers only</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">curl <span class="cmd-flag">-I</span> <span class="cmd-arg">https://example.com</span></span></span>
+        <span class="out-white">HTTP/2 200</span>
+        <span class="out">content-type: text/html</span>
+        <span class="out">server: nginx</span>
+        <span class="blank"></span>
+        <span class="comment">## ── wget: Download files ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">wget <span class="cmd-arg">https://example.com/file.zip</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">wget <span class="cmd-flag">-q</span> <span class="cmd-arg">https://example.com/script.sh</span> <span class="cmd-flag">-O</span> <span class="cmd-path">/tmp/setup.sh</span></span></span>
+      </div>
+    </div>
+    <div class="tip tip-blue">
+      <div class="tip-icon">🔌</div>
+      <div><strong>Key ports to memorise</strong>  22=SSH, 80=HTTP, 443=HTTPS, 21=FTP, 25=SMTP, 53=DNS, 3306=MySQL, 5432=PostgreSQL, 3389=RDP, 8080=HTTP-alt. <code>ss -tulpn | grep LISTEN</code> shows what your server is actually listening on.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SSH SCP RSYNC -->
+<div class="cmd-card" id="ssh">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">ssh · scp · rsync</div>
+        <div class="cmd-tagline">Remote access and file transfer</div>
+      </div>
+    </div>
+    <span class="cmd-type type-net">Network</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">ssh · scp · rsync</span></div>
+      <div class="term-body">
+        <span class="comment">## ── ssh: Secure Shell remote login ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ssh <span class="cmd-arg">sanketh@192.168.1.100</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ssh <span class="cmd-flag">-p 2222</span> <span class="cmd-arg">sanketh@192.168.1.100</span></span><span class="comment">  # non-standard port</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ssh <span class="cmd-flag">-i</span> <span class="cmd-path">~/.ssh/mykey.pem</span> <span class="cmd-arg">ec2-user@1.2.3.4</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># Generate SSH key pair</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ssh-keygen <span class="cmd-flag">-t ed25519 -C</span> <span class="cmd-arg">"sanketh@work"</span></span></span>
+        <span class="comment"># Copy public key to remote server</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ssh-copy-id <span class="cmd-arg">sanketh@192.168.1.100</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── scp: Secure copy ──</span>
+        <span class="comment"># Copy LOCAL file to REMOTE</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">scp <span class="cmd-path">file.txt</span> <span class="cmd-arg">sanketh@server:/home/sanketh/</span></span></span>
+        <span class="comment"># Copy REMOTE file to LOCAL</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">scp <span class="cmd-arg">sanketh@server:/var/log/auth.log</span> <span class="cmd-path">/tmp/</span></span></span>
+        <span class="comment"># Copy directory (-r)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">scp <span class="cmd-flag">-r</span> <span class="cmd-path">myproject/</span> <span class="cmd-arg">sanketh@server:/home/sanketh/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── rsync: Smart sync (only transfers changes) ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">rsync <span class="cmd-flag">-avz</span> <span class="cmd-path">source/</span> <span class="cmd-arg">sanketh@server:/dest/</span></span></span>
+        <span class="comment"># -a = archive (preserves perms, timestamps)</span>
+        <span class="comment"># -v = verbose  -z = compress during transfer</span>
+        <span class="comment"># Dry run first (see what would change, don't do it)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">rsync <span class="cmd-flag">-avz --dry-run</span> <span class="cmd-path">source/</span> <span class="cmd-arg">sanketh@server:/dest/</span></span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 8: DISK & SYSTEM ═══ -->
+<div class="section-header" id="disk">
+  <span class="section-num">§8</span>
+  <h2 class="section-title">Disk &amp; System Information</h2>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">df · du · lsblk · free · uptime · uname</div>
+        <div class="cmd-tagline">Disk usage, memory, and system info</div>
+      </div>
+    </div>
+    <span class="cmd-type type-sys">System</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">system info commands</span></div>
+      <div class="term-body">
+        <span class="comment">## ── df: Disk space on mounted filesystems ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">df <span class="cmd-flag">-h</span></span><span class="comment">      # -h = human readable sizes</span></span>
+        <span class="out-white">Filesystem      Size  Used Avail Use% Mounted on</span>
+        <span class="out-green">/dev/sda1        50G   28G   22G  56% /</span>
+        <span class="out">/dev/sdb1       200G  180G   20G  90% /data</span>
+        <span class="out-red">/dev/sdc1        10G  9.8G  200M  98% /var/log</span>
+        <span class="comment"># 98% on /var/log — that's an incident waiting to happen</span>
+        <span class="blank"></span>
+        <span class="comment">## ── du: Disk usage of files/directories ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">du <span class="cmd-flag">-sh</span> <span class="cmd-path">/var/log/</span></span></span>
+        <span class="out-yellow">4.2G    /var/log/</span>
+        <span class="comment"># Top 10 largest directories under /var</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">du <span class="cmd-flag">-h</span> <span class="cmd-path">/var</span> | sort <span class="cmd-flag">-rh</span> | head <span class="cmd-flag">-10</span></span></span>
+        <span class="out">4.2G  /var/log</span>
+        <span class="out">1.1G  /var/log/nginx</span>
+        <span class="out">800M  /var/log/syslog</span>
+        <span class="blank"></span>
+        <span class="comment">## ── lsblk: List block devices ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">lsblk</span></span>
+        <span class="out-white">NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS</span>
+        <span class="out">sda      8:0    0   50G  0 disk</span>
+        <span class="out">├─sda1   8:1    0   49G  0 part /</span>
+        <span class="out">└─sda2   8:2    0    1G  0 part [SWAP]</span>
+        <span class="blank"></span>
+        <span class="comment">## ── free: Memory usage ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">free <span class="cmd-flag">-h</span></span></span>
+        <span class="out-white">               total       used       free     shared  buff/cache  available</span>
+        <span class="out">Mem:           15.6G       5.2G       8.4G      512M       2.0G      9.7G</span>
+        <span class="out">Swap:           1.0G         0B       1.0G</span>
+        <span class="blank"></span>
+        <span class="comment">## ── uptime: How long system has been running ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">uptime</span></span>
+        <span class="out"> 10:15:22 up 5 days, 2:30, 2 users, load average: 0.15, 0.10, 0.08</span>
+        <span class="comment"># Load avg: 1min, 5min, 15min (should be ≤ number of CPU cores)</span>
+        <span class="blank"></span>
+        <span class="comment">## ── uname: System information ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">uname <span class="cmd-flag">-a</span></span></span>
+        <span class="out-cyan">Linux server01 5.14.0-427.el9.x86_64 #1 SMP Mon Feb 12 13:23:28 UTC 2026 x86_64</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">uname <span class="cmd-flag">-r</span></span></span>
+        <span class="out">5.14.0-427.el9.x86_64</span>
+        <span class="comment"># Check OS release</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">cat <span class="cmd-path">/etc/os-release</span></span></span>
+        <span class="out">NAME="Red Hat Enterprise Linux"</span>
+        <span class="out">VERSION="9.3 (Plow)"</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGS -->
+<div class="cmd-card" id="logs">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">dmesg · /var/log · iostat · vmstat</div>
+        <div class="cmd-tagline">System logs and performance diagnostics</div>
+      </div>
+    </div>
+    <span class="cmd-type type-sys">System</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">logs and diagnostics</span></div>
+      <div class="term-body">
+        <span class="comment">## ── Key log files (/var/log) ──</span>
+        <span class="comment"># RHEL/CentOS logs</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tail <span class="cmd-flag">-f</span> <span class="cmd-path">/var/log/messages</span></span><span class="comment">     # general system log</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tail <span class="cmd-flag">-f</span> <span class="cmd-path">/var/log/secure</span></span><span class="comment">       # auth & SSH (RHEL/CentOS)</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tail <span class="cmd-flag">-f</span> <span class="cmd-path">/var/log/audit/audit.log</span></span><span class="comment">  # auditd (SELinux, system calls)</span></span>
+        <span class="blank"></span>
+        <span class="comment"># Ubuntu/Debian logs</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tail <span class="cmd-flag">-f</span> <span class="cmd-path">/var/log/syslog</span></span><span class="comment">       # general log</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tail <span class="cmd-flag">-f</span> <span class="cmd-path">/var/log/auth.log</span></span><span class="comment">      # SSH and authentication</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── dmesg: Kernel ring buffer (hardware messages) ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">dmesg | tail <span class="cmd-flag">-20</span></span></span>
+        <span class="out">[12345.678] ata1.00: failed command: READ FPDMA QUEUED</span>
+        <span class="out-red">[12345.679] ata1.00: error: { ICRC ABRT }</span>
+        <span class="comment"># ^ disk hardware errors — check this when server has disk issues</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">dmesg <span class="cmd-flag">-T</span></span><span class="comment">           # show with human-readable timestamps</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">dmesg <span class="cmd-flag">--level=err</span></span><span class="comment">   # only errors</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── iostat: CPU and I/O statistics ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">iostat <span class="cmd-flag">-x</span> <span class="cmd-arg">1 5</span></span><span class="comment">  # extended, 1-second intervals, 5 times</span></span>
+        <span class="out-white">Device   r/s  w/s  rMB/s  wMB/s  await  %util</span>
+        <span class="out">sda     12.5 45.2   1.2    4.5    2.3    35.0</span>
+        <span class="blank"></span>
+        <span class="comment">## ── vmstat: Virtual memory statistics ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">vmstat <span class="cmd-arg">1 5</span></span></span>
+        <span class="out-white">procs  memory       swap  io   system    cpu</span>
+        <span class="out-white"> r  b  swpd  free  si  so  bi   bo   in  cs  us sy id wa</span>
+        <span class="out"> 1  0     0 8400   0   0  50  100  200 400  5  2 90  3</span>
+        <span class="comment"># wa (wait) high = disk I/O bottleneck</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 9: ARCHIVING ═══ -->
+<div class="section-header" id="tar">
+  <span class="section-num">§9</span>
+  <h2 class="section-title">Archiving &amp; Compression</h2>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">tar · gzip · gunzip · zip · unzip</div>
+        <div class="cmd-tagline">Pack, compress, and extract files</div>
+      </div>
+    </div>
+    <span class="cmd-type type-sys">System</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">tar · gzip · zip</span></div>
+      <div class="term-body">
+        <span class="comment">## ── tar: The Swiss Army knife of archiving ──</span>
+        <span class="comment"># CREATE archive: c=create, z=gzip, v=verbose, f=filename</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tar <span class="cmd-flag">-czf</span> <span class="cmd-arg">backup.tar.gz</span> <span class="cmd-path">myproject/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># EXTRACT archive: x=extract</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tar <span class="cmd-flag">-xzf</span> <span class="cmd-arg">backup.tar.gz</span></span></span>
+        <span class="comment"># Extract to a specific directory</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tar <span class="cmd-flag">-xzf</span> <span class="cmd-arg">backup.tar.gz</span> <span class="cmd-flag">-C</span> <span class="cmd-path">/opt/restore/</span></span></span>
+        <span class="blank"></span>
+        <span class="comment"># LIST contents without extracting</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tar <span class="cmd-flag">-tzf</span> <span class="cmd-arg">backup.tar.gz</span></span></span>
+        <span class="out">myproject/</span>
+        <span class="out">myproject/src/main.py</span>
+        <span class="out">myproject/config.yaml</span>
+        <span class="blank"></span>
+        <span class="comment"># Without gzip (.tar only)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tar <span class="cmd-flag">-cf</span> <span class="cmd-arg">archive.tar</span> <span class="cmd-path">files/</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">tar <span class="cmd-flag">-xf</span> <span class="cmd-arg">archive.tar</span></span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── gzip: Compress/decompress single files ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">gzip <span class="cmd-arg">largefile.log</span></span><span class="comment">    # creates largefile.log.gz, removes original</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">gunzip <span class="cmd-arg">largefile.log.gz</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">gzip <span class="cmd-flag">-k</span> <span class="cmd-arg">file.log</span></span><span class="comment">      # keep original (-k)</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── zip / unzip ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">zip <span class="cmd-flag">-r</span> <span class="cmd-arg">archive.zip</span> <span class="cmd-path">myproject/</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">unzip <span class="cmd-arg">archive.zip</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">unzip <span class="cmd-arg">archive.zip</span> <span class="cmd-flag">-d</span> <span class="cmd-path">/opt/dest/</span></span></span>
+      </div>
+    </div>
+    <div class="tip tip-green">
+      <div class="tip-icon">🗜️</div>
+      <div><strong>tar flags cheat</strong>  <code>-c</code> Create, <code>-x</code> Extract, <code>-t</code> lisT, <code>-z</code> gZip, <code>-v</code> Verbose, <code>-f</code> Filename. Remember: <strong>c</strong>reate/<strong>x</strong>tract, then <strong>z</strong>ip optional, always <strong>f</strong>ile last.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 10: CRON ═══ -->
+<div class="section-header" id="cron">
+  <span class="section-num">§10</span>
+  <h2 class="section-title">Cron Jobs — Scheduled Tasks</h2>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">crontab</div>
+        <div class="cmd-tagline">Schedule commands to run automatically at specific times</div>
+      </div>
+    </div>
+    <span class="cmd-type type-sys">System</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">crontab</span></div>
+      <div class="term-body">
+        <span class="comment">## ── crontab: manage cron jobs ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">crontab <span class="cmd-flag">-e</span></span><span class="comment">      # edit your crontab (opens in vim/nano)</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">crontab <span class="cmd-flag">-l</span></span><span class="comment">      # list your cron jobs</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">crontab <span class="cmd-flag">-r</span></span><span class="comment">      # remove all your cron jobs (CAREFUL)</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── Cron syntax: minute hour day month weekday command ──</span>
+        <span class="out-purple"># ┌───────── minute (0–59)</span>
+        <span class="out-purple"># │ ┌─────── hour (0–23)</span>
+        <span class="out-purple"># │ │ ┌───── day of month (1–31)</span>
+        <span class="out-purple"># │ │ │ ┌─── month (1–12)</span>
+        <span class="out-purple"># │ │ │ │ ┌─ day of week (0–7, 0 and 7 = Sunday)</span>
+        <span class="out-purple"># │ │ │ │ │</span>
+        <span class="out-purple"># * * * * *  command</span>
+        <span class="blank"></span>
+        <span class="comment">## ── Examples ──</span>
+        <span class="comment"># Run backup every day at 3 AM</span>
+        <span class="out-cyan">0 3 * * * /usr/local/bin/backup.sh</span>
+        <span class="blank"></span>
+        <span class="comment"># Run every 15 minutes</span>
+        <span class="out-cyan">*/15 * * * * /usr/bin/health_check.sh</span>
+        <span class="blank"></span>
+        <span class="comment"># Run every hour</span>
+        <span class="out-cyan">0 * * * * /usr/bin/cleanup.sh</span>
+        <span class="blank"></span>
+        <span class="comment"># Run at 9 AM every weekday (Mon-Fri)</span>
+        <span class="out-cyan">0 9 * * 1-5 /usr/bin/report.sh</span>
+        <span class="blank"></span>
+        <span class="comment"># Run once a month on 1st at midnight</span>
+        <span class="out-cyan">0 0 1 * * /usr/bin/monthly_audit.sh</span>
+        <span class="blank"></span>
+        <span class="comment"># Log output to a file (recommended)</span>
+        <span class="out-cyan">0 3 * * * /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1</span>
+        <span class="blank"></span>
+        <span class="comment"># System-wide cron files</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">ls <span class="cmd-path">/etc/cron.d/</span> <span class="cmd-path">/etc/cron.daily/</span> <span class="cmd-path">/etc/cron.hourly/</span></span></span>
+      </div>
+    </div>
+    <div class="tip tip-yellow">
+      <div class="tip-icon">⏰</div>
+      <div><strong>Cron shorthand</strong>  <code>@reboot</code> = run at startup, <code>@daily</code> = once per day at midnight, <code>@hourly</code> = once per hour, <code>@weekly</code> = Sundays at midnight. Always redirect output: <code>>> /var/log/job.log 2>&1</code> otherwise cron errors disappear silently.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 11: PACKAGES ═══ -->
+<div class="section-header" id="pkg">
+  <span class="section-num">§11</span>
+  <h2 class="section-title">Package Management</h2>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-header-left">
+      <div>
+        <div class="cmd-name">dnf · yum (RHEL/CentOS) · apt (Ubuntu/Debian)</div>
+        <div class="cmd-tagline">Install, update, and remove software packages</div>
+      </div>
+    </div>
+    <span class="cmd-type type-sys">System</span>
+  </div>
+  <div class="cmd-body">
+    <div class="terminal">
+      <div class="term-bar"><div class="term-dot term-dot-r"></div><div class="term-dot term-dot-y"></div><div class="term-dot term-dot-g"></div><span class="term-label">dnf (RHEL 9) · apt (Ubuntu)</span></div>
+      <div class="term-body">
+        <span class="comment">## ── dnf / yum: RHEL, CentOS, Fedora ──</span>
+        <span class="comment"># dnf is the modern replacement for yum (RHEL 8+)</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo dnf <span class="cmd-arg">install</span> <span class="cmd-path">nginx</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo dnf <span class="cmd-arg">remove</span>  <span class="cmd-path">nginx</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo dnf <span class="cmd-arg">update</span></span><span class="comment">             # update all packages</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo dnf <span class="cmd-arg">upgrade</span> <span class="cmd-path">nginx</span></span><span class="comment">     # upgrade specific package</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">dnf <span class="cmd-arg">search</span> <span class="cmd-path">httpd</span></span><span class="comment">           # search for packages</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">dnf <span class="cmd-arg">info</span> <span class="cmd-path">nginx</span></span><span class="comment">              # show package details</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">dnf <span class="cmd-arg">list installed</span></span><span class="comment">          # list all installed</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">dnf <span class="cmd-arg">provides</span> <span class="cmd-path">/usr/bin/curl</span></span><span class="comment">  # which package owns a file</span></span>
+        <span class="blank"></span>
+        <span class="comment">## ── apt / apt-get: Ubuntu, Debian ──</span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo apt <span class="cmd-arg">update</span></span><span class="comment">              # refresh package lists FIRST</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo apt <span class="cmd-arg">install</span> <span class="cmd-path">nginx</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo apt <span class="cmd-arg">remove</span>  <span class="cmd-path">nginx</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo apt <span class="cmd-arg">purge</span>   <span class="cmd-path">nginx</span></span><span class="comment">        # remove + config files</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo apt <span class="cmd-arg">upgrade</span></span><span class="comment">              # upgrade all packages</span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">apt <span class="cmd-arg">search</span> <span class="cmd-path">nginx</span></span></span>
+        <span><span class="prompt-sym">$ </span><span class="cmd-text">sudo apt <span class="cmd-arg">autoremove</span></span><span class="comment">          # clean unused dependencies</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUICK REFERENCE ═══ -->
+<div class="section-header" id="quickref">
+  <span class="section-num">★</span>
+  <h2 class="section-title">Quick Reference Cheat Sheet</h2>
+</div>
+
+<div class="quickref">
+  <div class="qr-item"><span class="qr-cmd">pwd</span><span class="qr-desc">Print current directory path</span></div>
+  <div class="qr-item"><span class="qr-cmd">cd -</span><span class="qr-desc">Toggle back to previous directory</span></div>
+  <div class="qr-item"><span class="qr-cmd">ls -la</span><span class="qr-desc">List all files with full details including hidden</span></div>
+  <div class="qr-item"><span class="qr-cmd">ls -lh</span><span class="qr-desc">List with human-readable file sizes</span></div>
+  <div class="qr-item"><span class="qr-cmd">find / -name *.sh</span><span class="qr-desc">Find all .sh files on entire system</span></div>
+  <div class="qr-item"><span class="qr-cmd">mkdir -p a/b/c</span><span class="qr-desc">Create nested directories in one shot</span></div>
+  <div class="qr-item"><span class="qr-cmd">cp -a src/ dst/</span><span class="qr-desc">Copy directory preserving all attributes</span></div>
+  <div class="qr-item"><span class="qr-cmd">tail -f file</span><span class="qr-desc">Follow a log file live (Ctrl+C to stop)</span></div>
+  <div class="qr-item"><span class="qr-cmd">chmod +x file</span><span class="qr-desc">Make a file executable</span></div>
+  <div class="qr-item"><span class="qr-cmd">chmod 755 file</span><span class="qr-desc">rwxr-xr-x — standard for scripts</span></div>
+  <div class="qr-item"><span class="qr-cmd">chmod 644 file</span><span class="qr-desc">rw-r--r-- — standard for text files</span></div>
+  <div class="qr-item"><span class="qr-cmd">chmod 600 file</span><span class="qr-desc">rw------- — SSH keys MUST be this</span></div>
+  <div class="qr-item"><span class="qr-cmd">chmod u+x file</span><span class="qr-desc">Add execute for owner only (symbolic)</span></div>
+  <div class="qr-item"><span class="qr-cmd">chmod go-w file</span><span class="qr-desc">Remove write from group and others</span></div>
+  <div class="qr-item"><span class="qr-cmd">chown user:grp</span><span class="qr-desc">Change owner and group of a file</span></div>
+  <div class="qr-item"><span class="qr-cmd">chown -R user dir/</span><span class="qr-desc">Recursively change ownership</span></div>
+  <div class="qr-item"><span class="qr-cmd">grep -r "text" /</span><span class="qr-desc">Search for text recursively</span></div>
+  <div class="qr-item"><span class="qr-cmd">grep -v "#"</span><span class="qr-desc">Show lines that do NOT match</span></div>
+  <div class="qr-item"><span class="qr-cmd">ps aux</span><span class="qr-desc">Show all running processes</span></div>
+  <div class="qr-item"><span class="qr-cmd">ps aux | grep svc</span><span class="qr-desc">Find a specific process</span></div>
+  <div class="qr-item"><span class="qr-cmd">kill -15 PID</span><span class="qr-desc">Gracefully stop a process (try first)</span></div>
+  <div class="qr-item"><span class="qr-cmd">kill -9 PID</span><span class="qr-desc">Force kill a process (last resort)</span></div>
+  <div class="qr-item"><span class="qr-cmd">pkill -u user</span><span class="qr-desc">Kill all processes owned by user</span></div>
+  <div class="qr-item"><span class="qr-cmd">systemctl status</span><span class="qr-desc">Check service status</span></div>
+  <div class="qr-item"><span class="qr-cmd">systemctl enable --now svc</span><span class="qr-desc">Enable AND start immediately</span></div>
+  <div class="qr-item"><span class="qr-cmd">journalctl -f</span><span class="qr-desc">Follow all logs live</span></div>
+  <div class="qr-item"><span class="qr-cmd">journalctl -u svc -xe</span><span class="qr-desc">Service logs with error explanations</span></div>
+  <div class="qr-item"><span class="qr-cmd">df -h</span><span class="qr-desc">Disk space on all mounted filesystems</span></div>
+  <div class="qr-item"><span class="qr-cmd">du -sh dir/</span><span class="qr-desc">Size of a specific directory</span></div>
+  <div class="qr-item"><span class="qr-cmd">free -h</span><span class="qr-desc">RAM and swap usage</span></div>
+  <div class="qr-item"><span class="qr-cmd">ss -tulpn</span><span class="qr-desc">Show all listening ports + processes</span></div>
+  <div class="qr-item"><span class="qr-cmd">ip addr</span><span class="qr-desc">Show IP addresses on all interfaces</span></div>
+  <div class="qr-item"><span class="qr-cmd">tar -czf a.tar.gz dir/</span><span class="qr-desc">Create compressed archive</span></div>
+  <div class="qr-item"><span class="qr-cmd">tar -xzf a.tar.gz</span><span class="qr-desc">Extract compressed archive</span></div>
+  <div class="qr-item"><span class="qr-cmd">useradd -m user</span><span class="qr-desc">Create user with home directory</span></div>
+  <div class="qr-item"><span class="qr-cmd">usermod -aG grp user</span><span class="qr-desc">Add user to a group</span></div>
+  <div class="qr-item"><span class="qr-cmd">id user</span><span class="qr-desc">Show user's UID, GID, and groups</span></div>
+  <div class="qr-item"><span class="qr-cmd">last | grep root</span><span class="qr-desc">Show root login history</span></div>
+  <div class="qr-item"><span class="qr-cmd">command &</span><span class="qr-desc">Run command in background</span></div>
+  <div class="qr-item"><span class="qr-cmd">cmd1 && cmd2</span><span class="qr-desc">Run cmd2 only if cmd1 succeeds</span></div>
+  <div class="qr-item"><span class="qr-cmd">cmd1 || cmd2</span><span class="qr-desc">Run cmd2 only if cmd1 FAILS</span></div>
+  <div class="qr-item"><span class="qr-cmd">2>/dev/null</span><span class="qr-desc">Silence error messages</span></div>
+  <div class="qr-item"><span class="qr-cmd">history | grep ssh</span><span class="qr-desc">Search command history</span></div>
+  <div class="qr-item"><span class="qr-cmd">Ctrl+R</span><span class="qr-desc">Reverse search through command history</span></div>
+  <div class="qr-item"><span class="qr-cmd">!!</span><span class="qr-desc">Repeat last command</span></div>
+  <div class="qr-item"><span class="qr-cmd">sudo !!</span><span class="qr-desc">Repeat last command with sudo</span></div>
+</div>
+
+<div class="rule"></div>
+
+<div style="text-align:center; padding: 24px 0 60px; color: var(--muted); font-size: 13px;">
+  <span style="color: var(--green); font-family: var(--mono); font-size: 16px;">$ exit 0</span><br><br>
+  Linux Field Guide · Sanketh Subhas · March 2026<br>
+  <span style="font-size: 11px;">RHEL · CentOS · Ubuntu · Debian | 80+ commands | All fundamentals covered</span>
+</div>
+
+</div><!-- /content -->
+</main>
+
+</body>
+</html>

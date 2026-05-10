@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Tools — Field Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --paper: #f8f5ef;
+    --card: #ffffff;
+    --accent: #1a56db;
+    --accent-light: #e8f0fd;
+    --accent-mid: #b3ccf8;
+    --green: #0a7c47;
+    --green-light: #e0f5ec;
+    --amber: #b45309;
+    --amber-light: #fef3c7;
+    --red: #be123c;
+    --red-light: #fce7ef;
+    --purple: #6d28d9;
+    --purple-light: #ede9fe;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 220px;
+    height: 100vh;
+    background: var(--ink);
+    color: #e2e8f0;
+    padding: 28px 0;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-logo span {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.2;
+    color: white;
+    display: block;
+  }
+
+  .sidebar-logo small {
+    font-size: 11px;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .nav-section {
+    padding: 8px 20px 4px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 7px 20px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-link:hover {
+    color: white;
+    background: rgba(255,255,255,0.05);
+    border-left-color: var(--accent);
+  }
+
+  .nav-chip {
+    display: inline-block;
+    font-size: 9px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    margin-left: 220px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 72px 64px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,86,219,0.3) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109,40,217,0.2) 0%, transparent 70%);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(26,86,219,0.3);
+    color: var(--accent-mid);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(179,204,248,0.3);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 52px;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 em {
+    color: #93c5fd;
+    font-style: italic;
+  }
+
+  .hero p {
+    color: #94a3b8;
+    font-size: 16px;
+    max-width: 560px;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #cbd5e1;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content {
+    padding: 0 64px 80px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    margin: 72px 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-number {
+    width: 36px;
+    height: 36px;
+    background: var(--ink);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--ink);
+  }
+
+  .section-intro {
+    background: white;
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  /* ── TOOL CARDS ── */
+  .tool-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .tool-header {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tool-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .tool-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .tool-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  .tool-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .tool-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .tool-body {
+    padding: 28px;
+  }
+
+  /* ── SUBSECTIONS ── */
+  .subsection-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .subsection-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .prose {
+    color: #334155;
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  /* ── BULLET LISTS ── */
+  .bullet-list {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+
+  .bullet-list li {
+    padding: 6px 0 6px 22px;
+    position: relative;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.6;
+    border-bottom: 1px solid #f8fafc;
+  }
+
+  .bullet-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+    top: 8px;
+  }
+
+  .bullet-list strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ── HOW IT WORKS FLOW ── */
+  .flow-steps {
+    display: flex;
+    gap: 0;
+    margin: 16px 0 24px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .flow-step {
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+    position: relative;
+  }
+
+  .flow-step::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 16px;
+    z-index: 1;
+  }
+
+  .flow-step:last-child::after { display: none; }
+
+  .flow-node {
+    background: var(--accent-light);
+    border: 1.5px solid var(--accent-mid);
+    border-radius: 8px;
+    padding: 8px 6px;
+    margin: 0 12px 6px;
+  }
+
+  .flow-node-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+
+  .flow-desc {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 0 4px;
+  }
+
+  /* ── KEY FEATURE CHIPS ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .feature-chip {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .feature-chip strong {
+    display: block;
+    font-size: 12px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .callout-text { line-height: 1.6; }
+  .callout-text strong { display: block; margin-bottom: 2px; }
+
+  .callout-blue { background: var(--accent-light); color: #1e40af; border: 1px solid var(--accent-mid); }
+  .callout-green { background: var(--green-light); color: #065f46; border: 1px solid #6ee7b7; }
+  .callout-amber { background: var(--amber-light); color: #92400e; border: 1px solid #fcd34d; }
+  .callout-purple { background: var(--purple-light); color: #4c1d95; border: 1px solid #c4b5fd; }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: #0f1923;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: #7dd3fc;
+    overflow-x: auto;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .code-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+
+  /* ── INTERVIEW Q&A ── */
+  .qa-section {
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .qa-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .qa-badge {
+    background: var(--ink);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .qa-count {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .qa-item {
+    margin-bottom: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .qa-q {
+    background: #f8fafc;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .qa-q-label {
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .qa-a {
+    background: white;
+    padding: 12px 16px 12px 42px;
+    font-size: 13.5px;
+    color: #334155;
+    line-height: 1.7;
+  }
+
+  .qa-a::before {
+    content: '↳ ';
+    color: var(--accent);
+    font-weight: 600;
+    margin-left: -20px;
+  }
+
+  /* ── IBM TABLE ── */
+  .ibm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13.5px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .ibm-table th {
+    background: var(--ink);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  .ibm-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: #334155;
+    line-height: 1.6;
+  }
+
+  .ibm-table tr:last-child td { border-bottom: none; }
+  .ibm-table tr:nth-child(even) td { background: #fafafa; }
+
+  .ibm-table td:first-child {
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .ibm-table td:nth-child(2) {
+    color: var(--muted);
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  /* ── CHEAT SHEET ── */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .cheat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .cheat-term {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--ink);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    height: fit-content;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .cheat-def {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  /* ── FORMULA BOX ── */
+  .formula-box {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .formula-box::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-family: var(--serif);
+    font-size: 120px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+
+  .formula-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 10px;
+  }
+
+  .formula-text {
+    font-size: 15px;
+    color: #e2e8f0;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .formula-text strong {
+    color: #93c5fd;
+    font-style: normal;
+  }
+
+  /* ── DIVIDER ── */
+  .rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 32px 0;
+  }
+
+  /* ── COMPARISON ROW ── */
+  .vs-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: 16px 0;
+  }
+
+  .vs-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .vs-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .vs-box p { font-size: 13px; color: #475569; }
+
+  .vs-divider {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: #94a3b8;
+    text-align: center;
+    padding: 32px;
+    font-size: 13px;
+  }
+
+  .footer strong { color: white; }
+
+  /* ── COLOR VARS PER SECTION ── */
+  .monitoring .tool-icon { background: #fef3c7; }
+  .siem .tool-icon { background: #ede9fe; }
+  .edr .tool-icon { background: #fce7ef; }
+  .iam .tool-icon { background: #e0f5ec; }
+  .automation .tool-icon { background: var(--accent-light); }
+
+  /* scroll behavior */
+  html { scroll-behavior: smooth; }
+
+  @media print {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .content { padding: 0 40px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <span>Cyber Tools<br>Field Guide</span>
+    <small>Sanketh Subhas · 2026</small>
+  </div>
+
+  <div class="nav-section">§1 Monitoring</div>
+  <a href="#nagios" class="nav-link">Nagios <span class="nav-chip" style="background:#fef3c7;color:#92400e">Linux</span></a>
+  <a href="#datadog" class="nav-link">Datadog <span class="nav-chip" style="background:#fef3c7;color:#92400e">Linux</span></a>
+
+  <div class="nav-section">§2 SIEM</div>
+  <a href="#splunk" class="nav-link">Splunk <span class="nav-chip" style="background:#ede9fe;color:#4c1d95">SOC</span></a>
+  <a href="#qradar" class="nav-link">IBM QRadar <span class="nav-chip" style="background:#ede9fe;color:#4c1d95">SOC</span></a>
+  <a href="#sentinel" class="nav-link">MS Sentinel <span class="nav-chip" style="background:#ede9fe;color:#4c1d95">SOC</span></a>
+
+  <div class="nav-section">§3 EDR</div>
+  <a href="#crowdstrike" class="nav-link">CrowdStrike <span class="nav-chip" style="background:#fce7ef;color:#be123c">SOC</span></a>
+  <a href="#sentinelone" class="nav-link">SentinelOne <span class="nav-chip" style="background:#fce7ef;color:#be123c">SOC</span></a>
+
+  <div class="nav-section">§4 IAM / PAM</div>
+  <a href="#okta" class="nav-link">Okta <span class="nav-chip" style="background:#e0f5ec;color:#065f46">IAM</span></a>
+  <a href="#sailpoint" class="nav-link">SailPoint <span class="nav-chip" style="background:#e0f5ec;color:#065f46">IAM</span></a>
+  <a href="#cyberark" class="nav-link">CyberArk <span class="nav-chip" style="background:#e0f5ec;color:#065f46">IAM</span></a>
+
+  <div class="nav-section">§5 Automation</div>
+  <a href="#ansible" class="nav-link">Ansible <span class="nav-chip" style="background:var(--accent-light);color:var(--accent)">Linux</span></a>
+  <a href="#servicenow" class="nav-link">ServiceNow <span class="nav-chip" style="background:var(--accent-light);color:var(--accent)">All</span></a>
+
+  <div class="nav-section">§6 IBM Bridge</div>
+  <a href="#ibm" class="nav-link">Equivalents Table</a>
+  <a href="#cheatsheet" class="nav-link">Cheat Sheet</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Interview Prep · Study Guide</div>
+    <h1>Cybersecurity &amp; IT<br><em>Tools Field Guide</em></h1>
+    <p>Every tool from SOC Analyst, Linux Admin, and IAM roles — what it does, how it works, and 5 interview questions per tool with model answers.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">🔍 8 Tools Covered</span>
+      <span class="hero-pill">💬 50+ Interview Q&amp;As</span>
+      <span class="hero-pill">🏢 IBM Equivalents Mapped</span>
+      <span class="hero-pill">📋 Concepts Cheat Sheet</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ═══════════════ SECTION 1 ═══════════════ -->
+    <div class="section-header" id="s1">
+      <div class="section-number">1</div>
+      <h2 class="section-title">Monitoring Tools</h2>
+    </div>
+    <div class="section-intro">
+      Monitoring tools watch servers, networks, and applications 24/7. They alert you when something breaks — before users notice. This is the Linux Admin's first line of defence. Think of them as the hospital's vital-signs machines for your infrastructure.
+    </div>
+
+    <!-- ── NAGIOS ── -->
+    <div class="tool-card monitoring" id="nagios">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🔔</div>
+          <div>
+            <div class="tool-name">Nagios</div>
+            <div class="tool-subtitle">Open-Source Infrastructure Monitoring · est. 1999</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#fef3c7;color:#92400e">Linux Admin</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">Nagios is the original open-source monitoring system, used by millions of organizations for over 25 years. It monitors hosts, services, and network devices, sending alerts when things fail and again when they recover. The foundation on which most enterprise monitoring was built.</p>
+
+        <div class="subsection-title">How It Works</div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-node"><div class="flow-node-text">Plugin Runs</div></div>
+            <div class="flow-desc">Checks CPU, disk, port, service</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node"><div class="flow-node-text">Status Code</div></div>
+            <div class="flow-desc">0=OK, 1=Warn, 2=Critical</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node"><div class="flow-node-text">Threshold Hit</div></div>
+            <div class="flow-desc">CPU &gt; 90% triggers alert</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node"><div class="flow-node-text">Notify Admin</div></div>
+            <div class="flow-desc">Email / SMS fired</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node"><div class="flow-node-text">Dashboard</div></div>
+            <div class="flow-desc">Analyst sees red status</div>
+          </div>
+        </div>
+
+        <div class="subsection-title">Key Concepts</div>
+        <ul class="bullet-list">
+          <li><strong>Plugins:</strong> Small programs that test one thing — disk space, HTTP response, port availability. Returns a status code. 3,000+ community plugins.</li>
+          <li><strong>NRPE (Linux agent):</strong> Installed on remote servers so Nagios can run local checks (CPU, memory) across the network.</li>
+          <li><strong>NSClient++ (Windows agent):</strong> Windows equivalent of NRPE.</li>
+          <li><strong>Nagios Core</strong> = free open-source. <strong>Nagios XI</strong> = commercial version with polished UI, wizards, and support.</li>
+          <li><strong>Parent/child mapping:</strong> If a router is down, Nagios won't spam alerts for every device behind it — it knows the topology.</li>
+        </ul>
+
+        <div class="callout callout-amber">
+          <div class="callout-icon">💡</div>
+          <div class="callout-text"><strong>The analogy</strong> Nagios is the hospital's vital-signs monitor. Every bed (server) has sensors. If a patient's heart rate (CPU) spikes above the threshold, the nurse's station (your dashboard) gets an alarm.</div>
+        </div>
+
+        <div class="qa-section">
+          <div class="qa-title">
+            <span class="qa-badge">Interview Q&A</span>
+            <span class="qa-count">5 questions</span>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What is Nagios and how does it differ from a SIEM like Splunk?</div>
+            <div class="qa-a">Nagios is an infrastructure monitoring tool — it tracks uptime, performance, and health of servers and networks. A SIEM like Splunk focuses on security event correlation and threat detection. Nagios tells you <em>if</em> your server is down; Splunk tells you <em>why</em> and whether someone attacked it. Different purposes, often used together.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is a Nagios plugin and how does it work?</div>
+            <div class="qa-a">A plugin is a small executable Nagios runs to check a specific resource. It runs the check and returns a status code: 0 = OK, 1 = WARNING, 2 = CRITICAL, 3 = UNKNOWN, plus a human-readable message. Nagios processes the code and triggers notifications if thresholds are crossed. You can write plugins in any language — Bash, Python, Perl.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> How would you set up a CPU alert in Nagios?</div>
+            <div class="qa-a">Configure the check_cpu plugin for the target host, define warning and critical thresholds (e.g., warn at 80%, critical at 95%), and assign notification contacts. When CPU crosses the threshold, Nagios fires an email to the on-call admin with the host name, current value, and severity level.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> What is the difference between Nagios Core and Nagios XI?</div>
+            <div class="qa-a">Nagios Core is the free, open-source engine that requires manual file-based configuration — great for technical teams who want full control at no cost. Nagios XI is the commercial version built on Core, adding a web-based configuration wizard, polished dashboards, capacity planning reports, and enterprise support. Same engine, very different experience.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> You get a CRITICAL alert at 2 AM — server is unreachable. Walk me through your response.</div>
+            <div class="qa-a">First, verify it is not a false positive — check the Nagios dashboard and try pinging the server manually. If confirmed, check the console or IPMI (out-of-band management) for hardware errors. Review dmesg and /var/log/messages for the last known-good state. Check recent change logs — was anything deployed last night? If unresponsive, escalate per the runbook, document all steps taken in the incident ticket.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DATADOG ── -->
+    <div class="tool-card monitoring" id="datadog">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🐶</div>
+          <div>
+            <div class="tool-name">Datadog</div>
+            <div class="tool-subtitle">Cloud Observability Platform · SaaS · 900+ integrations</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#fef3c7;color:#92400e">Linux Admin · SOC</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">Datadog is the modern, cloud-native successor to Nagios. Where Nagios is on-prem and file-configured, Datadog is SaaS, deeply integrated with AWS/Azure/GCP, and covers metrics, logs, APM (application traces), and security all in one platform. It is the monitoring dashboard you are most likely to see in an MSSP or cloud-heavy environment.</p>
+
+        <div class="subsection-title">How It Works</div>
+        <ul class="bullet-list">
+          <li><strong>Datadog Agent:</strong> Lightweight process installed on each server or container. Collects metrics, tails log files, and ships everything to Datadog's cloud every few seconds.</li>
+          <li><strong>Metrics:</strong> CPU, memory, disk, network — visualized in real-time dashboards with anomaly detection.</li>
+          <li><strong>Logs:</strong> Centralized log collection from servers, apps, and databases. Searchable, filterable, with automated parsing.</li>
+          <li><strong>APM (Application Performance Monitoring):</strong> Traces requests across microservices to find bottlenecks and slow database queries.</li>
+          <li><strong>Monitors &amp; Alerts:</strong> Set thresholds; get PagerDuty/Slack/email alerts when breached. ML-powered anomaly detection.</li>
+          <li><strong>Cloud SIEM:</strong> Datadog also has a security monitoring layer — detection rules applied to log data to flag threats.</li>
+        </ul>
+
+        <div class="vs-row">
+          <div class="vs-box">
+            <div class="vs-box-title">Nagios</div>
+            <p>Free, on-prem, file-based config, plugin architecture, traditional servers, low cost</p>
+          </div>
+          <div class="vs-divider">vs</div>
+          <div class="vs-box">
+            <div class="vs-box-title">Datadog</div>
+            <p>Paid SaaS, cloud-first, plug-and-play integrations, ML anomaly detection, microservices-ready</p>
+          </div>
+        </div>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What is Datadog and when would you choose it over Nagios?</div>
+            <div class="qa-a">Datadog is a SaaS observability platform unifying metrics, logs, traces, and security in one place. Choose Datadog for cloud-native/containerized environments that need quick setup and deep AWS/Kubernetes integrations. Choose Nagios for traditional on-prem infrastructure where licensing cost is a constraint. Datadog scales faster; Nagios costs less.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is the Datadog Agent?</div>
+            <div class="qa-a">A lightweight daemon installed on each host or container. It monitors system metrics (CPU, memory, disk), tails log files, and sends all data to Datadog's cloud platform for analysis. It uses minimal resources and can be deployed via Ansible, Helm, or a one-line install command. No central server to manage — unlike Nagios.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> How would you alert when disk usage exceeds 90%?</div>
+            <div class="qa-a">Create a monitor in Datadog: select the disk.in_use metric filtered by host, set alert threshold at 90% and warning at 80%, configure notification channels (email, PagerDuty, Slack), and write a message template explaining the issue and remediation steps. Datadog will auto-resolve the alert when disk drops below the threshold.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> What is APM in Datadog and why does it matter for security?</div>
+            <div class="qa-a">APM traces requests as they flow through distributed systems — from user click through web server to database and back. From a security perspective, APM can detect anomalous patterns: unexpected data exfiltration via an API, sudden latency spikes that may indicate cryptomining, or unusual query patterns suggesting SQL injection probing.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> How does Datadog reduce alert fatigue compared to Nagios?</div>
+            <div class="qa-a">Datadog uses ML-powered anomaly detection that adapts to normal patterns — it only alerts when behaviour is genuinely unusual, not just when a static threshold is crossed. It also supports composite monitors (only alert if condition A AND B are true), alert suppression during maintenance windows, and auto-resolution when conditions normalise.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 2 ═══════════════ -->
+    <div class="section-header" id="s2">
+      <div class="section-number">2</div>
+      <h2 class="section-title">SIEM Tools</h2>
+    </div>
+    <div class="section-intro">
+      A SIEM is the central nervous system of a SOC. It collects logs from every device on the network — firewalls, servers, endpoints, cloud services — and correlates them to detect threats. If Nagios tells you the server is on fire, the SIEM tells you who lit the match.
+      <br><br>
+      <strong>Core flow:</strong> Collect logs → Normalize → Correlate → Alert → Investigate → Compliance report.
+    </div>
+
+    <!-- ── SPLUNK ── -->
+    <div class="tool-card siem" id="splunk">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🔭</div>
+          <div>
+            <div class="tool-name">Splunk</div>
+            <div class="tool-subtitle">SIEM / Log Analytics · Cisco Company · Industry #1</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#ede9fe;color:#4c1d95">SOC Analyst</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">Splunk is the world's most widely-used SIEM and log analytics platform (acquired by Cisco for $28B in 2024). It ingests machine-generated data from any source, indexes it, and makes it searchable in near-real time. The Splunk Enterprise Security (ES) add-on turns it into a full SIEM with correlation rules, incident management, and MITRE ATT&amp;CK mapping.</p>
+
+        <div class="subsection-title">Architecture</div>
+        <div class="feature-grid">
+          <div class="feature-chip"><strong>Universal Forwarder</strong>Lightweight agent on each source. Ships logs to indexer.</div>
+          <div class="feature-chip"><strong>Heavy Forwarder</strong>Filters and transforms data before forwarding.</div>
+          <div class="feature-chip"><strong>Indexer</strong>Stores and indexes all data. Makes it searchable.</div>
+          <div class="feature-chip"><strong>Search Head</strong>Web UI where analysts run searches and build dashboards.</div>
+          <div class="feature-chip"><strong>Enterprise Security</strong>SIEM layer: correlation rules, risk scoring, SOAR.</div>
+        </div>
+
+        <div class="subsection-title">SPL — Splunk's Query Language</div>
+        <p class="prose">SPL (Splunk Processing Language) works like a Unix pipeline. Each command transforms the previous output.</p>
+        <div class="code-label">Example: Find top 10 IPs causing failed logins</div>
+        <div class="code-block">index=auth action=failure
+| stats count by src_ip, user
+| sort - count
+| head 10</div>
+
+        <div class="subsection-title">Key Features</div>
+        <ul class="bullet-list">
+          <li><strong>Risk-Based Alerting (RBA):</strong> Assigns risk scores to users/devices. Only fires an alert when cumulative risk hits a threshold — massively reduces alert fatigue.</li>
+          <li><strong>UEBA (Behavioural Analytics):</strong> ML-based detection of anomalous user behaviour — detects insider threats and compromised accounts.</li>
+          <li><strong>Threat Intelligence Integration:</strong> Enriches events with external threat feeds (malicious IPs, domains, file hashes).</li>
+          <li><strong>SOAR (Splunk Phantom):</strong> Automated playbooks that execute response actions when incidents are triggered.</li>
+        </ul>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What is SPL and give me a real example search.</div>
+            <div class="qa-a">SPL (Splunk Processing Language) is Splunk's query syntax — it works as a pipeline where each command passes results to the next. Real example: <code>index=windows EventCode=4625 | stats count by Account | sort -count | head 10</code> — this finds the 10 accounts generating the most Windows failed login events (EventCode 4625). EventCode 4625 is a critical one to remember: it's a failed logon.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> How does Risk-Based Alerting reduce noise?</div>
+            <div class="qa-a">Instead of firing an alert for every suspicious event, RBA accumulates risk points against users and devices as low-level detections fire. Only when the accumulated score exceeds a threshold does a notable event get created for investigation. Minor anomalies are tracked silently. Only high-risk combinations surface — dramatically reducing analyst queue volume.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> What is a Universal Forwarder?</div>
+            <div class="qa-a">A Universal Forwarder is a lightweight Splunk agent installed on source systems — servers, endpoints, firewalls. It monitors specified log files, collects events, and forwards them to the Splunk indexer over an encrypted channel. It uses under 1% CPU and minimal memory on the source system, making it practical to deploy on thousands of machines.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> Splunk vs. QRadar — what are the key differences?</div>
+            <div class="qa-a">Splunk is more flexible — schema-on-read means you can query any data any way you want, great for ad-hoc investigation and custom analytics. QRadar is more structured — it correlates events into "offenses" with a more rigid workflow, and it uniquely correlates security events with actual network flow data. QRadar is cheaper at scale; Splunk has a richer ecosystem of apps.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> Suspicious PowerShell activity pops up in Splunk. Walk me through the investigation.</div>
+            <div class="qa-a">Search for the PowerShell events filtered by host and user. Review the full process lineage — what spawned PowerShell, what commands were run. Check for encoded base64 commands (a common evasion: powershell.exe -EncodedCommand). Look up destination IPs in threat intel. Check if the user normally runs PowerShell at this hour. If malicious, trigger the incident playbook: isolate via CrowdStrike, reset credentials, escalate to Tier 2 with the full timeline.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── QRADAR ── -->
+    <div class="tool-card siem" id="qradar">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🔵</div>
+          <div>
+            <div class="tool-name">IBM QRadar</div>
+            <div class="tool-subtitle">Enterprise SIEM · IBM Flagship · Your IBM Name-Drop</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#dbeafe;color:#1e40af">IBM Equivalent: USED THIS</span>
+      </div>
+      <div class="tool-body">
+        <div class="callout callout-blue">
+          <div class="callout-icon">⭐</div>
+          <div class="callout-text"><strong>You actually used QRadar at IBM.</strong> It is Splunk's biggest competitor. You can name-drop it directly: "We used IBM QRadar for SIEM operations at IBM — I worked with offenses for incident triage, used network flow data for lateral movement investigation, and helped tune correlation rules."</div>
+        </div>
+
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">IBM QRadar is IBM's flagship SIEM. Unlike Splunk's flexible schema-on-read approach, QRadar has a more structured workflow built around "offenses" — groups of related security events that together indicate an incident requiring investigation. It uniquely correlates security events with full network flow data.</p>
+
+        <div class="subsection-title">QRadar-Specific Concepts (Know These)</div>
+        <ul class="bullet-list">
+          <li><strong>Offense:</strong> QRadar's term for a security incident. Not just an individual alert — it groups all related events, flows, source IPs, and affected assets together. You investigate offenses, not raw events.</li>
+          <li><strong>DSM (Device Support Module):</strong> A parser for each log source. The Cisco ASA DSM knows exactly how to read Cisco firewall logs. 450+ DSMs built-in.</li>
+          <li><strong>Event data:</strong> Discrete log entries — login failures, firewall denies, process launches.</li>
+          <li><strong>Flow data:</strong> Network session records — source IP, destination IP, ports, bytes, duration. QRadar captures this natively, unlike Splunk.</li>
+          <li><strong>QFlow Processor:</strong> Performs deep packet inspection at Layer 7 — identifies the actual application in network traffic.</li>
+        </ul>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What is an "offense" in QRadar?</div>
+            <div class="qa-a">An offense is QRadar's term for a security incident. It is auto-created when correlation rules detect a suspicious pattern across multiple events. Rather than individual alerts, QRadar groups all related events, flows, the source IP's history, and affected assets into one consolidated case for investigation. It is a far cleaner workflow than hunting through thousands of raw alerts.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is the difference between event data and flow data?</div>
+            <div class="qa-a">Event data is a discrete log entry that captures a specific action at a specific time — a login, a firewall deny, a process launch. Flow data is a network session record between two hosts — it captures source IP, destination IP, ports, bytes transferred, and duration over the lifetime of the connection. QRadar correlates both together, which is its biggest differentiator from Splunk.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> How does QRadar help with compliance reporting?</div>
+            <div class="qa-a">QRadar has pre-built compliance report templates for PCI-DSS, HIPAA, SOX, and ISO 27001. It automatically tracks access to sensitive data, maintains audit trails, and flags unauthorized access in real time. Auditors can pull reports proving that access controls were enforced, terminated employees lost access, and all log sources remained active — directly from the QRadar console.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> You are at IBM and asked to describe the SIEM you used. How do you answer?</div>
+            <div class="qa-a">"We used IBM QRadar as our primary SIEM — it was our platform for log aggregation, security event correlation, and compliance reporting. I worked with QRadar offenses for incident triage, used the network flow data to investigate potential lateral movement, and contributed to tuning correlation rules to reduce false positives. QRadar is Splunk's biggest enterprise competitor and the core logic — collecting, normalizing, and correlating logs — is identical."</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> What is a DSM in QRadar and why does it matter?</div>
+            <div class="qa-a">A Device Support Module (DSM) is a parser that tells QRadar how to read and normalize logs from a specific vendor. For example, the Cisco ASA DSM knows how to extract the source IP, destination, action, and timestamp from Cisco firewall log entries. Without a DSM, QRadar would see raw text and cannot categorize or correlate the events. QRadar ships with 450+ DSMs covering most enterprise products.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SENTINEL ── -->
+    <div class="tool-card siem" id="sentinel">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">☁️</div>
+          <div>
+            <div class="tool-name">Microsoft Sentinel</div>
+            <div class="tool-subtitle">Cloud-Native SIEM · Azure-Based · Fastest Growing</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#ede9fe;color:#4c1d95">SOC Analyst</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">Microsoft Sentinel (formerly Azure Sentinel) is Microsoft's cloud-native SIEM. No hardware, infinitely scalable, and deeply integrated with Microsoft's ecosystem (Azure AD, Microsoft 365, Defender). It uses KQL (Kusto Query Language) instead of SPL. The fastest-growing SIEM, especially in Microsoft-heavy enterprises.</p>
+
+        <div class="subsection-title">Sentinel-Specific Concepts</div>
+        <ul class="bullet-list">
+          <li><strong>KQL (Kusto Query Language):</strong> Sentinel's query language. Similar pipe syntax to SPL but different commands. Analysts must know both SPL and KQL to be versatile.</li>
+          <li><strong>Data Connectors:</strong> 350+ pre-built connectors — plug Azure AD, Office 365, Defender, AWS, Cisco, etc. into Sentinel in minutes.</li>
+          <li><strong>Incidents:</strong> Sentinel's equivalent of QRadar's offenses — related alerts grouped into one investigation case.</li>
+          <li><strong>Playbooks:</strong> Automated response workflows built on Azure Logic Apps. Auto-disable a user, block an IP, open a ServiceNow ticket when an incident fires.</li>
+          <li><strong>UEBA:</strong> Built-in User and Entity Behavior Analytics — detects anomalous behaviour using Microsoft's ML models.</li>
+        </ul>
+
+        <div class="code-label">KQL Example: Find failed logins</div>
+        <div class="code-block">SecurityEvent
+| where EventID == 4625
+| summarize FailedCount = count() by Account
+| sort by FailedCount desc
+| take 10</div>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What makes Sentinel different from Splunk and QRadar?</div>
+            <div class="qa-a">Sentinel is cloud-native — no hardware, no storage limits, infinitely scalable, billed per GB ingested. It has unmatched integration with the Microsoft ecosystem (Azure AD, M365, Defender), giving it instant data access most SIEMs have to build connectors for. It uses KQL instead of SPL. The pay-per-GB model can be dramatically cheaper than Splunk at large scale.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is a Sentinel Playbook?</div>
+            <div class="qa-a">A Playbook is an automated response workflow built with Azure Logic Apps. When a specific incident triggers, the playbook runs — it can disable a compromised user account in Azure AD, send a Teams alert, block an IP at the firewall, create a ServiceNow ticket, or run a custom script. It replaces repetitive manual SOC tasks and reduces MTTR from hours to minutes.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> Suspicious logins from an unusual country are flagged. How do you investigate in Sentinel?</div>
+            <div class="qa-a">Query SigninLogs for the user filtered by time window. Check location, device compliance, and IP reputation. Look at what resources were accessed post-login. Check for MFA bypass or conditional access failures in AuditLogs. If confirmed suspicious, trigger the playbook to force MFA re-enrolment and temporarily block the sign-in via conditional access. Escalate with the full KQL timeline.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> What is Fusion in Sentinel?</div>
+            <div class="qa-a">Fusion is Sentinel's ML-based multi-stage attack detection. It correlates low-severity signals across multiple products (Azure AD, Defender, Sentinel) that individually look innocuous but together indicate a sophisticated attack. For example: impossible travel alert + anomalous resource access + rare admin operation = Fusion fires a high-confidence incident, even though none of the individual signals would have triggered on their own.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> Write a KQL query to find accounts with 10+ failed logins in 1 hour.</div>
+            <div class="qa-a"><code>SecurityEvent | where EventID == 4625 | where TimeGenerated > ago(1h) | summarize FailCount = count() by Account | where FailCount >= 10 | sort by FailCount desc</code> — this queries Windows Security Events for failed logon attempts (Event 4625), groups by account, and surfaces any with 10+ failures in the last hour. A strong brute-force indicator.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 3 ═══════════════ -->
+    <div class="section-header" id="s3">
+      <div class="section-number">3</div>
+      <h2 class="section-title">EDR Tools</h2>
+    </div>
+    <div class="section-intro">
+      An EDR is the security guard stationed at every laptop and server. While a SIEM watches the whole network from above, an EDR watches each individual endpoint — recording every process, file access, network connection, and registry change. Key difference from traditional AV: antivirus blocks known threats by signature. EDR detects based on <em>behaviour</em>.
+    </div>
+
+    <!-- ── CROWDSTRIKE ── -->
+    <div class="tool-card edr" id="crowdstrike">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🦅</div>
+          <div>
+            <div class="tool-name">CrowdStrike Falcon</div>
+            <div class="tool-subtitle">EDR · Cloud-Native · Gartner Leader 6 years running</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#fce7ef;color:#be123c">SOC Analyst</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">CrowdStrike is the #1 EDR platform globally. A single lightweight Falcon sensor on each endpoint streams behavioural telemetry to CrowdStrike's cloud for AI analysis. It became globally infamous in July 2024 when a faulty content update caused ~8.5 million Windows machines to BSOD simultaneously.</p>
+
+        <div class="subsection-title">How It Works — The Core Idea</div>
+        <div class="callout callout-purple">
+          <div class="callout-icon">🎬</div>
+          <div class="callout-text"><strong>Think of it as a DVR on every endpoint.</strong> The Falcon sensor records everything — every process, every file write, every network connection. If something malicious is detected (or found later), you have the full recording to review.</div>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>Indicators of Attack (IOAs):</strong> CrowdStrike focuses on BEHAVIOUR, not signatures. "Word.exe spawning PowerShell which makes an outbound connection" = IOA for macro malware. Catches zero-days.</li>
+          <li><strong>Falcon Sensor:</strong> Captures 400+ event types — process creation, file writes, registry changes, network connections, memory access — per second, per endpoint.</li>
+          <li><strong>Network Containment:</strong> One click isolates a machine from the network — it can only talk to CrowdStrike's cloud, not the rest of your environment. Stops lateral movement instantly.</li>
+          <li><strong>Process Tree:</strong> Visual forensic timeline showing exactly which process spawned what, what files were touched, what connections were made.</li>
+          <li><strong>OverWatch:</strong> CrowdStrike's 24/7 managed threat hunting team — human hunters who monitor your environment proactively.</li>
+        </ul>
+
+        <div class="subsection-title">MITRE ATT&amp;CK Integration</div>
+        <p class="prose">Every CrowdStrike detection is automatically mapped to the MITRE ATT&amp;CK framework — showing the tactic (e.g., Lateral Movement) and technique (e.g., Pass the Hash) being used. This gives immediate context without manual lookup.</p>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What is the difference between EDR and traditional antivirus?</div>
+            <div class="qa-a">Traditional AV blocks files it recognises as malicious based on hash signatures — it only catches known threats. EDR monitors runtime behaviour — it watches what processes DO, not what files they ARE. CrowdStrike's IOA-based detection can catch a brand-new piece of malware that has never been seen before, simply because it behaves like malware: spawning shells, making unusual network connections, modifying sensitive registry keys.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is an Indicator of Attack (IOA)?</div>
+            <div class="qa-a">An IOA is a behavioural pattern indicating an attack in progress, regardless of the specific tool used. Example: "Word.exe spawns cmd.exe which spawns PowerShell which makes an outbound connection to an external IP" — this is an IOA for a malicious macro attack, even if the specific malware is brand new with no known signature. IOAs focus on attacker tactics, making them effective against zero-days and living-off-the-land attacks.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> How do you isolate a compromised machine in CrowdStrike?</div>
+            <div class="qa-a">From the Falcon console, locate the affected host and click "Network Containment." The machine immediately enters isolation mode — all network traffic is blocked except communication with CrowdStrike's cloud. This stops the attacker from moving laterally or exfiltrating more data, while preserving your ability to remotely investigate and remediate the machine via the Falcon console.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> Walk me through a malware investigation in CrowdStrike.</div>
+            <div class="qa-a">Open the detection, review the process tree to see the full kill chain — what parent spawned what, what files were written, what network connections were made. Check the MITRE ATT&amp;CK mapping for context on tactics used. Look up destination IPs in threat intelligence. Search for the same IOCs across other hosts (lateral movement check). Quarantine the malicious file. Contain the host if needed. Write the incident report with all IOCs for IOC blocking in the firewall and other tools.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> What caused the CrowdStrike July 2024 global outage?</div>
+            <div class="qa-a">A faulty content configuration file (Channel File 291) pushed to the Falcon sensor caused Windows systems running the sensor to BSOD on boot. Approximately 8.5 million Windows machines were affected globally. The fix required booting into Safe Mode or the Windows Recovery Environment and manually deleting the specific file. It was not a cyberattack — it was a defective software update. It highlighted the systemic risk of deep-kernel security agents with auto-update.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SENTINELONE ── -->
+    <div class="tool-card edr" id="sentinelone">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🛡️</div>
+          <div>
+            <div class="tool-name">SentinelOne</div>
+            <div class="tool-subtitle">EDR · Autonomous Response · Ransomware Rollback</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#fce7ef;color:#be123c">SOC Analyst</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">Key Differentiator</div>
+        <div class="callout callout-green">
+          <div class="callout-icon">↩️</div>
+          <div class="callout-text"><strong>Rollback.</strong> SentinelOne can autonomously detect ransomware AND reverse the damage — restoring encrypted files to their pre-attack state using Windows Volume Shadow Copies. No other major EDR does this automatically.</div>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>Storyline:</strong> Every process on the endpoint is linked into a causal chain. When a threat fires, you see the complete attack story — what spawned what, what was changed — instantly. No manual event correlation.</li>
+          <li><strong>Autonomous Protection:</strong> Can detect AND respond without waiting for a human analyst — unique in the market.</li>
+          <li><strong>STAR (Storyline Active Response):</strong> Custom automated response rules you define — "if X happens, kill the process and alert."</li>
+          <li><strong>Deep Visibility:</strong> Raw telemetry query engine for threat hunters — similar to CrowdStrike's Investigate.</li>
+        </ul>
+
+        <div class="vs-row">
+          <div class="vs-box">
+            <div class="vs-box-title">CrowdStrike</div>
+            <p>Leads in threat intelligence, managed hunting (OverWatch), and enterprise adoption. Requires analyst for response.</p>
+          </div>
+          <div class="vs-divider">vs</div>
+          <div class="vs-box">
+            <div class="vs-box-title">SentinelOne</div>
+            <p>Leads in autonomous response and rollback. Storyline makes forensics faster. Better for teams with fewer analysts.</p>
+          </div>
+        </div>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">3 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> How does SentinelOne handle a ransomware attack?</div>
+            <div class="qa-a">SentinelOne's behavioural AI detects ransomware based on actions — rapid file encryption, shadow copy deletion, unusual write patterns. When detected, it autonomously kills the entire process chain, quarantines the threat, and uses the Storyline rollback feature to restore all encrypted files to their pre-attack state using Windows VSS snapshots. The whole thing can happen in under 2 minutes, often before the user even notices.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is the Storyline technology?</div>
+            <div class="qa-a">Storyline is SentinelOne's process causality engine. It links every process, file write, registry change, and network connection on the endpoint into a chronological causal chain. When a threat is detected, you see the entire attack story — which process spawned which child, what files were written at what time, what network connections were made — without needing to manually correlate individual events. Forensics that would take an analyst 2 hours takes 2 minutes.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> When would you recommend SentinelOne over CrowdStrike?</div>
+            <div class="qa-a">SentinelOne is the better fit for organisations that need autonomous response with minimal analyst intervention, or that have been hit by ransomware and want rollback capability. It is also strong in environments where fast forensics speed matters — Storyline reduces investigation time significantly. CrowdStrike is the better choice when you want the best managed threat hunting service (OverWatch) or the richest threat intelligence integration.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 4 ═══════════════ -->
+    <div class="section-header" id="s4">
+      <div class="section-number">4</div>
+      <h2 class="section-title">IAM &amp; PAM Tools</h2>
+    </div>
+    <div class="section-intro">
+      IAM tools manage who can access what. The digital bouncer. Verifying identity, granting appropriate access, revoking it when no longer needed. This directly mirrors your User Access Review work at IBM and Kyndryl — you already understand the concepts. These tools just automate what you did manually.
+    </div>
+
+    <!-- ── OKTA ── -->
+    <div class="tool-card iam" id="okta">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🔑</div>
+          <div>
+            <div class="tool-name">Okta</div>
+            <div class="tool-subtitle">IAM / SSO / MFA · Cloud Identity Leader · 7,000+ integrations</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#e0f5ec;color:#065f46">IAM Analyst</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">Okta is the leading cloud-based Identity and Access Management platform. It sits between your users and all your applications — providing Single Sign-On, MFA, and automated user lifecycle management. One master keycard (Okta identity) opens the right doors (applications) for each person.</p>
+
+        <div class="subsection-title">Core Functions</div>
+        <div class="feature-grid">
+          <div class="feature-chip"><strong>SSO</strong>One login → all apps. No re-entering passwords. SAML / OIDC tokens.</div>
+          <div class="feature-chip"><strong>MFA</strong>Push notification, SMS, biometric. Risk-adaptive: more friction for risky logins.</div>
+          <div class="feature-chip"><strong>Lifecycle Mgmt</strong>Auto-provision on hire (from Workday/HR), auto-deprovision on termination.</div>
+          <div class="feature-chip"><strong>RBAC</strong>Groups define access. Join "Engineering" group → get all Engineering apps.</div>
+          <div class="feature-chip"><strong>System Log</strong>Full audit trail: every login, policy change, provisioning event. Timestamped.</div>
+          <div class="feature-chip"><strong>Universal Directory</strong>Syncs with AD, LDAP, HR systems. Single source of truth for user data.</div>
+        </div>
+
+        <div class="callout callout-blue">
+          <div class="callout-icon">🔗</div>
+          <div class="callout-text"><strong>IBM Equivalent:</strong> IBM Security Verify / IBM Security Identity Manager (ISIM). Use this framing: "We used IBM Security Verify for IAM at IBM — SSO and lifecycle management concepts are identical. I'm currently mapping that experience to Okta's specific interface and finding it very familiar."</div>
+        </div>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> How does Okta handle offboarding a terminated employee?</div>
+            <div class="qa-a">Okta's Lifecycle Management integrates with HR systems like Workday. When a user is marked terminated in Workday, Okta detects the change and automatically deactivates their Okta account — which cascades to revoke SSO access to all 50+ connected applications simultaneously, within minutes, without any manual IT intervention. This eliminates ghost accounts and the risk of terminated employees retaining access.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is the difference between Authentication and Authorization?</div>
+            <div class="qa-a">Authentication = "Who are you?" — Okta verifies your identity via password + MFA. Authorization = "What are you allowed to do?" — Okta checks your group memberships and app assignments to determine which resources you can access. A user can be fully authenticated but still unauthorised to access a specific application if they are not in the correct group.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> A user cannot access Salesforce via SSO. How do you troubleshoot in Okta?</div>
+            <div class="qa-a">Check the Okta System Log for recent authentication events for that user — look for SAML assertion errors. Verify the user is assigned to the Salesforce application in Okta. Check that the user's account is active, not locked. Verify SAML attribute mapping — Okta must send the correct username format (usually email) that Salesforce expects. Test the app assignment from Okta admin. Compare the SAML assertion attributes in the debug response.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> What is RBAC and how does Okta implement it?</div>
+            <div class="qa-a">RBAC assigns access based on job roles rather than individual users. In Okta, you create Groups (Engineering, Finance, HR) and assign applications to groups. When a user joins the Engineering group, they automatically receive access to all Engineering applications — GitHub, AWS, Jira, etc. When they leave the group or change roles, access is automatically adjusted. This scales cleanly to thousands of users.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> What is Adaptive MFA and when does Okta use it?</div>
+            <div class="qa-a">Adaptive MFA adjusts authentication requirements based on risk signals — device compliance, location, network, time of day, and behaviour. A trusted employee logging in from their managed laptop on the corporate network at 9 AM may get no MFA prompt. The same person logging in from an unknown device in a foreign country at 2 AM will get a full MFA challenge — or may be blocked entirely. Less friction for normal behaviour, maximum friction for anomalies.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SAILPOINT ── -->
+    <div class="tool-card iam" id="sailpoint">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">📋</div>
+          <div>
+            <div class="tool-name">SailPoint</div>
+            <div class="tool-subtitle">Identity Governance &amp; Administration · Compliance Focus · Fortune 500</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#e0f5ec;color:#065f46">IAM / GRC Analyst</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">Okta vs SailPoint — The Key Distinction</div>
+        <div class="vs-row">
+          <div class="vs-box">
+            <div class="vs-box-title">Okta</div>
+            <p>Delivers access. SSO, MFA, provisioning. The door and the keycard. Focused on user experience.</p>
+          </div>
+          <div class="vs-divider">+</div>
+          <div class="vs-box">
+            <div class="vs-box-title">SailPoint</div>
+            <p>Governs access. Who has keys to which doors? Audits it. Revokes inappropriate access. Focused on compliance.</p>
+          </div>
+        </div>
+
+        <div class="subsection-title">Core Concepts</div>
+        <ul class="bullet-list">
+          <li><strong>Access Certifications:</strong> Periodic reviews where managers certify their team's access is still appropriate. SailPoint auto-revokes anything not certified within the window. Critical for SOX and HIPAA.</li>
+          <li><strong>Segregation of Duties (SoD):</strong> Detects toxic combinations — a user who can BOTH create AND approve purchase orders is a fraud risk. SailPoint flags and blocks these.</li>
+          <li><strong>Entitlement Creep:</strong> Users accumulating more access than needed over time through role changes and project assignments. SailPoint combats this with periodic certifications and role-based controls.</li>
+          <li><strong>IdentityIQ:</strong> On-premise SailPoint product. <strong>IdentityNow:</strong> Cloud SaaS version.</li>
+        </ul>
+
+        <div class="callout callout-green">
+          <div class="callout-icon">📎</div>
+          <div class="callout-text"><strong>Your IBM connection:</strong> Your User Access Review work at Kyndryl IS access certification. You already did what SailPoint automates. Frame it: "I manually performed access reviews and compliance audits — SailPoint automates exactly what I was doing. The GRC logic is identical."</div>
+        </div>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What is an Access Certification in SailPoint?</div>
+            <div class="qa-a">An access certification is a periodic review where managers and data owners confirm their employees' access is still necessary and appropriate. SailPoint distributes review tasks, tracks completions, and automatically revokes any access that is not certified within the review window. This is the primary mechanism for satisfying SOX, HIPAA, and PCI-DSS access control requirements.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is Segregation of Duties and why does it matter?</div>
+            <div class="qa-a">SoD means no single person should control two conflicting tasks that together could enable fraud. Example: a user who can both create vendor records AND approve vendor payments could create a fake vendor and pay themselves. SailPoint detects these toxic combinations during access requests and certifications — either blocking the access or requiring business justification and compensating controls to be documented.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> Auditor asks for proof all terminated employees had access revoked within 24 hours. How?</div>
+            <div class="qa-a">SailPoint maintains a complete audit trail of every provisioning and deprovisioning event with exact timestamps. Pull the Lifecycle Management report filtered by termination events. It shows: HR termination date, time Okta/SailPoint deprovisioned each application, and confirmation of revocation. If SailPoint is integrated with HR and runs automatic deprovisioning, most revocations happen within minutes of termination — the report proves it.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> What is "entitlement creep" and how does SailPoint prevent it?</div>
+            <div class="qa-a">Entitlement creep is when users accumulate more access than they currently need over time — through role changes, project assignments, or simply lack of cleanup. It is the enemy of Least Privilege. SailPoint prevents it through: regular access certifications (forcing active approval of continued access), role-based controls (replacing individual entitlements with standardised roles), and automated deprovisioning triggered by lifecycle events like role changes.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> What is the difference between IdentityIQ and IdentityNow?</div>
+            <div class="qa-a">IdentityIQ is SailPoint's on-premises product — highly customisable, installed in your data centre, preferred by large enterprises with complex compliance requirements and existing on-prem infrastructure. IdentityNow is SailPoint's cloud SaaS product — faster to deploy, subscription-based, more limited customisation but lower operational overhead. Many organisations are migrating from IIQ to IdentityNow as they move to cloud.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CYBERARK ── -->
+    <div class="tool-card iam" id="cyberark">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🏦</div>
+          <div>
+            <div class="tool-name">CyberArk</div>
+            <div class="tool-subtitle">Privileged Access Management (PAM) · Vault Admin Credentials</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:#e0f5ec;color:#065f46">IAM / GRC Analyst</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">CyberArk secures privileged accounts — root, admin, service accounts — the keys to the kingdom. If Okta is the keycard system for regular employees, CyberArk is the nuclear-launch-code safe for administrators. Gartner: 80% of breaches involve compromised privileged credentials.</p>
+
+        <div class="subsection-title">Core Concepts</div>
+        <ul class="bullet-list">
+          <li><strong>Digital Vault:</strong> Encrypted, hardened repository for all privileged credentials. Admins never see actual passwords — CyberArk injects them transparently into sessions.</li>
+          <li><strong>Password Vaulting &amp; Rotation:</strong> All privileged passwords stored in the vault and automatically rotated after every use or on a schedule. Eliminates static, shared passwords.</li>
+          <li><strong>Session Isolation &amp; Recording:</strong> Every privileged session is proxied through CyberArk and fully recorded — every keystroke, every screen interaction. Auditors can replay it like a video.</li>
+          <li><strong>Just-In-Time (JIT) Access:</strong> Elevated access granted only for a specific time window (e.g., 1 hour), then automatically revoked. No permanently privileged accounts.</li>
+          <li><strong>Conjur:</strong> CyberArk's DevOps secrets manager — manages API keys, certificates, and tokens used by applications and CI/CD pipelines, not just humans.</li>
+        </ul>
+
+        <div class="callout callout-amber">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-text"><strong>Why PAM exists:</strong> Before CyberArk, admins shared "admin123" across 200 servers. One breach = full access everywhere, no audit trail, no accountability. CyberArk means every privileged action is authenticated, recorded, time-limited, and auditable.</div>
+        </div>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What is Privileged Access Management and why is it critical?</div>
+            <div class="qa-a">PAM secures accounts with elevated permissions — admin, root, service accounts — that have the power to control entire systems. These are the primary target for attackers because one compromised admin account can give god-mode access to the whole environment. CyberArk implements PAM by vaulting credentials (admins never see passwords), enforcing JIT access (no permanent elevation), and recording all sessions (full audit trail).</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is password vaulting and how does it work in CyberArk?</div>
+            <div class="qa-a">Password vaulting means storing privileged credentials in CyberArk's encrypted vault and automating their rotation. When an admin needs to log into a server, they request access through CyberArk — it checks their authorisation, establishes a proxied session, and injects the password directly without showing it to the human. After the session, the password is automatically rotated. No one ever knows the current password for any system.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> What is Just-In-Time access and why is it better than permanent privilege?</div>
+            <div class="qa-a">JIT access grants elevated permissions only when needed and for a defined time window. Instead of an admin having permanent Domain Admin rights (a massive attack surface), they request JIT access for a specific task, CyberArk grants it for 1 hour with full session recording, and access automatically revokes when the window expires. There are no permanently privileged accounts sitting idle, waiting to be compromised.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> Auditor wants to review every action a contractor took on a production database last Tuesday. How does CyberArk help?</div>
+            <div class="qa-a">CyberArk records every privileged session with full video-like recordings — every keystroke, every screen state. Pull up the session recordings filtered by that contractor, the target system (production DB), and the date. The auditor can watch exactly what commands were run, what queries were executed, what data was accessed — with timestamps. The audit trail also shows session start/end times and whether any policy violations occurred.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> What is the difference between CyberArk and SailPoint?</div>
+            <div class="qa-a">CyberArk focuses specifically on privileged accounts — the admin, root, and service accounts with elevated permissions. It secures, vaults, and records their use. SailPoint focuses on identity governance for ALL users — managing the full lifecycle of access for everyone in the organisation. They complement each other: SailPoint governs who should have privileged access and certifies it, CyberArk secures the actual exercise of that privileged access. Most large enterprises use both together.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 5 ═══════════════ -->
+    <div class="section-header" id="s5">
+      <div class="section-number">5</div>
+      <h2 class="section-title">Automation &amp; ITSM</h2>
+    </div>
+
+    <!-- ── ANSIBLE ── -->
+    <div class="tool-card automation" id="ansible">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">⚙️</div>
+          <div>
+            <div class="tool-name">Ansible</div>
+            <div class="tool-subtitle">IT Automation · Configuration Management · Red Hat / IBM</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:var(--accent-light);color:var(--accent)">Linux Admin</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">Ansible is the most-used open-source IT automation tool. Acquired by Red Hat (which is owned by IBM) in 2015. Instead of manually SSH-ing into 200 servers to apply a patch, you write a 10-line YAML file and run it once — Ansible connects to all servers simultaneously and handles the rest.</p>
+
+        <div class="subsection-title">Core Concepts</div>
+        <ul class="bullet-list">
+          <li><strong>Agentless:</strong> No software to install on managed machines. Connects via standard SSH (Linux) or WinRM (Windows). Nothing to maintain.</li>
+          <li><strong>Playbook:</strong> A YAML file defining what to do. Human-readable. Version-controlled. The "recipe" for automation.</li>
+          <li><strong>Inventory:</strong> A file listing all hosts and groups (web_servers, db_servers, etc.).</li>
+          <li><strong>Idempotent:</strong> Running the same playbook multiple times is safe — it only makes changes if the system is not already in the desired state.</li>
+          <li><strong>Modules:</strong> Pre-built task units — yum (install packages), user (manage users), firewalld (manage firewall), copy (copy files). 3,000+ built-in.</li>
+        </ul>
+
+        <div class="code-label">Example Playbook: Ensure nginx is installed and running on all web servers</div>
+        <div class="code-block">- hosts: web_servers
+  become: yes
+  tasks:
+    - name: Install nginx
+      yum: name=nginx state=present
+
+    - name: Start and enable nginx
+      service: name=nginx state=started enabled=yes</div>
+
+        <div class="callout callout-blue">
+          <div class="callout-icon">🏢</div>
+          <div class="callout-text"><strong>IBM Equivalent:</strong> IBM BigFix (now HCL BigFix) for patch management and configuration enforcement. "We used IBM BigFix at IBM for large-scale patch deployment and configuration management — Ansible serves the same purpose but in an agentless, code-based way. The logic is identical."</div>
+        </div>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What does "agentless" mean in Ansible and why is it an advantage?</div>
+            <div class="qa-a">Agentless means Ansible doesn't require any software pre-installed on the machines it manages — it connects over standard SSH (Linux) or WinRM (Windows) from a central controller. The advantage: zero deployment overhead on managed machines, nothing to patch or maintain on 500 servers, and immediate adoption on existing infrastructure. Compare to Puppet or Chef which require agents on every managed node.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is idempotency in Ansible and why does it matter?</div>
+            <div class="qa-a">Idempotency means running a playbook multiple times produces the same result as running it once — Ansible only makes changes if the system is out of the desired state. If a task says "install nginx" and nginx is already installed, Ansible skips it without breaking anything. This makes it safe to run playbooks repeatedly for drift correction, compliance checks, and scheduled maintenance without fear of unintended side effects.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> How would you use Ansible to enforce a security baseline across 500 servers?</div>
+            <div class="qa-a">Write or download a CIS hardening playbook from Ansible Galaxy. It defines the desired security state: disable root SSH, enforce password complexity, ensure unused services are stopped, apply firewall rules, enable auditd. Run it against all 500 servers via the inventory. Ansible checks each setting and only makes changes where the server is out of compliance. The run report shows exactly which servers had issues and what was fixed.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> What is an Ansible Role?</div>
+            <div class="qa-a">A Role is a reusable, shareable collection of playbooks, variables, files, and templates organised in a standard structure. Instead of rewriting the same webserver setup in every playbook, you create a "webserver" role once and call it anywhere. Ansible Galaxy (the community hub) has thousands of pre-built roles for common tasks — CIS hardening, nginx setup, database installation — saving significant work.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> What automation tool did IBM use and how does it compare to Ansible?</div>
+            <div class="qa-a">"IBM used IBM BigFix (HCL BigFix) for infrastructure automation and patch management at scale — it enforces desired system states and deploys configurations across thousands of endpoints. The underlying concepts are identical to Ansible: define desired state, push to targets, report on compliance. The difference is BigFix uses a client-server model with agents, while Ansible is agentless and YAML-based. The thinking translates directly."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SERVICENOW ── -->
+    <div class="tool-card automation" id="servicenow">
+      <div class="tool-header">
+        <div class="tool-header-left">
+          <div class="tool-icon">🎫</div>
+          <div>
+            <div class="tool-name">ServiceNow</div>
+            <div class="tool-subtitle">ITSM · Enterprise Ticketing · Incident / Problem / Change</div>
+          </div>
+        </div>
+        <span class="tool-badge" style="background:var(--accent-light);color:var(--accent)">All Roles</span>
+      </div>
+      <div class="tool-body">
+        <div class="subsection-title">What It Is</div>
+        <p class="prose">ServiceNow is the #1 enterprise IT Service Management platform. Every large organisation uses it to manage service requests, incidents, problems, changes, and compliance workflows. If you have ever submitted a help desk ticket, it probably went into ServiceNow. IBM uses ServiceNow globally — you have used it.</p>
+
+        <div class="subsection-title">The Three Core Workflows</div>
+        <div class="feature-grid">
+          <div class="feature-chip" style="border-left: 3px solid #dc2626;"><strong>Incident</strong>"The website is down." Fix it fast. Restore service ASAP.</div>
+          <div class="feature-chip" style="border-left: 3px solid #d97706;"><strong>Problem</strong>"Why does it keep going down?" Root cause analysis. Prevent recurrence.</div>
+          <div class="feature-chip" style="border-left: 3px solid #16a34a;"><strong>Change</strong>"We want to upgrade the DB." Planned, approved, tracked. Prevent new incidents.</div>
+        </div>
+
+        <ul class="bullet-list">
+          <li><strong>CMDB:</strong> Configuration Management Database — maps all IT assets and their relationships. "Which servers does the payment app depend on?" Without this, impact assessment is guesswork.</li>
+          <li><strong>Service Catalog:</strong> Self-service portal where users request access, software, hardware. Reduces IT helpdesk volume.</li>
+          <li><strong>SLAs:</strong> P1 incidents get a 30-minute response SLA. ServiceNow tracks and escalates automatically when SLAs breach.</li>
+          <li><strong>Integration Hub:</strong> SIEM/monitoring alerts (Splunk, CrowdStrike, Nagios) can auto-create ServiceNow incidents.</li>
+        </ul>
+
+        <div class="callout callout-blue">
+          <div class="callout-icon">🏢</div>
+          <div class="callout-text"><strong>IBM Equivalent:</strong> IBM Control Desk (formerly Tivoli Service Desk). "We used IBM Control Desk at IBM for ITSM — incident, problem, and change management. Same structure as ServiceNow. I'm very comfortable with the workflows."</div>
+        </div>
+
+        <div class="qa-section">
+          <div class="qa-title"><span class="qa-badge">Interview Q&A</span><span class="qa-count">5 questions</span></div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q1</span> What is the difference between an Incident, Problem, and Change?</div>
+            <div class="qa-a">An Incident is an unplanned disruption requiring fast restoration — "the website is down, fix it now." A Problem is the root cause investigation — "why does the website keep going down every Tuesday?" — focused on permanent fix. A Change is a planned, approved modification to IT systems — "we are upgrading the database server Saturday at midnight" — designed to prevent new incidents from being introduced.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q2</span> What is the CMDB and why is it critical?</div>
+            <div class="qa-a">The CMDB (Configuration Management Database) is the inventory of all IT assets and their relationships — which applications run on which servers, which databases they depend on, who owns each service. It is critical because when an incident fires, ServiceNow can automatically identify business impact: "Server A is down — this affects the payment application and these 3 business services." Without CMDB, impact assessment is guesswork and triage is slower.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q3</span> P1 incident — production database is down at 2 AM. Walk me through the ServiceNow workflow.</div>
+            <div class="qa-a">Auto-alert from Nagios/Datadog creates a P1 incident in ServiceNow. ServiceNow pages the on-call DBA and infrastructure team via PagerDuty. A 30-minute SLA clock starts. All working notes, diagnostic steps, and team communications go into the ticket in real time. When resolved, incident is closed with detailed resolution notes. ServiceNow auto-creates a linked Problem record for root cause analysis. The full timeline is preserved for the post-incident review.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q4</span> How does ServiceNow support security compliance audits?</div>
+            <div class="qa-a">ServiceNow's GRC module tracks controls, risks, and audit evidence. Every action — who submitted a change, who approved it, when it was implemented — is logged with full timestamps. Auditors can pull reports showing change approval workflows, access request history, incident response timelines, and SLA compliance. For security audits, you can demonstrate that every privileged access request had a business justification and went through the correct approval chain.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q"><span class="qa-q-label">Q5</span> What ITSM tool did you use at IBM?</div>
+            <div class="qa-a">"We used IBM Control Desk (Tivoli Service Desk) — IBM's ITSM platform. It covers the same core workflows as ServiceNow: incident management, problem management, change management, and a service catalog. The structure of P1/P2/P3 incident prioritisation, the SLA tracking, the change approval boards — all directly map to ServiceNow. I worked with it daily managing Linux infrastructure tickets and coordinating with the compliance team on change requests."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SECTION 6 ═══════════════ -->
+    <div class="section-header" id="ibm">
+      <div class="section-number">6</div>
+      <h2 class="section-title">IBM Equivalents — Your Experience Bridge</h2>
+    </div>
+
+    <div class="section-intro">
+      Use this table when an interviewer asks "have you used X?" — name the IBM equivalent you actually worked with, then bridge to the industry tool using the framing below.
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-body" style="padding: 24px;">
+        <table class="ibm-table">
+          <thead>
+            <tr>
+              <th>Industry Tool</th>
+              <th>IBM Equivalent</th>
+              <th>What to Say</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Splunk / Sentinel</td>
+              <td>IBM QRadar</td>
+              <td>"We used IBM QRadar at IBM — it's Splunk's biggest competitor. I did offense triage, network flow analysis, and correlation rule tuning. The SIEM logic maps directly."</td>
+            </tr>
+            <tr>
+              <td>Ansible</td>
+              <td>IBM BigFix / HCL BigFix</td>
+              <td>"IBM BigFix handled our patch management and configuration enforcement at scale — identical concept to Ansible playbooks. Agentless vs agent-based, same desired-state philosophy."</td>
+            </tr>
+            <tr>
+              <td>Okta / Azure AD</td>
+              <td>IBM Security Verify / ISIM</td>
+              <td>"IBM Security Identity Manager handled SSO and lifecycle management. Same core IAM concepts: provision on hire, deprovision on termination, RBAC group-based access."</td>
+            </tr>
+            <tr>
+              <td>ServiceNow</td>
+              <td>IBM Control Desk</td>
+              <td>"IBM Control Desk was our ITSM platform — incident, problem, change management. I used it daily for ticket management and change request coordination."</td>
+            </tr>
+            <tr>
+              <td>Nagios / Datadog</td>
+              <td>IBM Tivoli / Netcool</td>
+              <td>"Tivoli / Netcool monitored our infrastructure — threshold alerting, dashboard visibility, same as Nagios but in IBM's ecosystem."</td>
+            </tr>
+            <tr>
+              <td>CrowdStrike / SentinelOne</td>
+              <td>IBM ReaQta</td>
+              <td>"IBM had ReaQta as its EDR solution. I understand endpoint behavioural detection and alert triage — the tactic-based detection approach is the same across all modern EDRs."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FORMULA -->
+    <div class="formula-box">
+      <div class="formula-label">Universal Answer Formula — "Have you used X?"</div>
+      <p class="formula-text">
+        "In my previous role, we used <strong>[IBM Equivalent]</strong> which serves the same core function. The underlying logic — <strong>[core concept in 5 words]</strong> — is identical. I've been hands-on with <strong>[Tool X]</strong> recently to map that experience to its specific interface and terminology, and the transition has been very natural."
+      </p>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ═══════════════ SECTION 7 ═══════════════ -->
+    <div class="section-header" id="cheatsheet">
+      <div class="section-number">7</div>
+      <h2 class="section-title">Quick-Reference Cheat Sheet</h2>
+    </div>
+
+    <div class="cheat-grid">
+      <div class="cheat-card"><span class="cheat-term">SIEM</span><div class="cheat-def">Collects &amp; correlates logs enterprise-wide. Detects threats. Splunk, QRadar, Sentinel.</div></div>
+      <div class="cheat-card"><span class="cheat-term">EDR</span><div class="cheat-def">Monitors endpoint behaviour in real time. Detects &amp; responds on individual machines. CrowdStrike, SentinelOne.</div></div>
+      <div class="cheat-card"><span class="cheat-term">IAM</span><div class="cheat-def">Who can log in. SSO, MFA, lifecycle. Okta.</div></div>
+      <div class="cheat-card"><span class="cheat-term">IGA</span><div class="cheat-def">Governs who has access, audits it, certifies it. SailPoint.</div></div>
+      <div class="cheat-card"><span class="cheat-term">PAM</span><div class="cheat-def">Secures privileged/admin accounts. Vault, session recording, JIT. CyberArk.</div></div>
+      <div class="cheat-card"><span class="cheat-term">ITSM</span><div class="cheat-def">Manages IT as a service. Incident/Problem/Change workflows. ServiceNow.</div></div>
+      <div class="cheat-card"><span class="cheat-term">IOC</span><div class="cheat-def">Indicator of Compromise — evidence a system was breached. Malicious IP, file hash, registry key.</div></div>
+      <div class="cheat-card"><span class="cheat-term">IOA</span><div class="cheat-def">Indicator of Attack — behavioural pattern of an active attack. Behaviour-based, not signature.</div></div>
+      <div class="cheat-card"><span class="cheat-term">Kill Chain</span><div class="cheat-def">Recon → Weaponise → Deliver → Exploit → Install → C2 → Exfiltrate.</div></div>
+      <div class="cheat-card"><span class="cheat-term">Least Privilege</span><div class="cheat-def">Give users only the minimum access needed. Nothing more.</div></div>
+      <div class="cheat-card"><span class="cheat-term">Zero Trust</span><div class="cheat-def">Never trust, always verify. Every request authenticated regardless of network location.</div></div>
+      <div class="cheat-card"><span class="cheat-term">SoD</span><div class="cheat-def">Segregation of Duties. No one person controls two tasks that together enable fraud.</div></div>
+      <div class="cheat-card"><span class="cheat-term">MFA</span><div class="cheat-def">Multi-Factor Auth. Something you know + something you have/are.</div></div>
+      <div class="cheat-card"><span class="cheat-term">SSO</span><div class="cheat-def">Single Sign-On. One login grants access to all connected apps.</div></div>
+      <div class="cheat-card"><span class="cheat-term">RBAC</span><div class="cheat-def">Role-Based Access Control. Access by job role, not by individual.</div></div>
+      <div class="cheat-card"><span class="cheat-term">JIT</span><div class="cheat-def">Just-In-Time. Elevated access for a limited window only. Auto-revoked.</div></div>
+      <div class="cheat-card"><span class="cheat-term">UEBA</span><div class="cheat-def">User Entity Behaviour Analytics. ML detects anomalous user behaviour.</div></div>
+      <div class="cheat-card"><span class="cheat-term">SOAR</span><div class="cheat-def">Security Orchestration, Automation, Response. Automates incident response playbooks.</div></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <strong>Cybersecurity Tools Field Guide</strong> · Prepared for Sanketh Subhas · March 2026<br>
+    <span style="font-size:12px;color:#64748b;margin-top:4px;display:block">SOC Analyst · Linux Admin · IAM/GRC · 50+ Interview Q&amp;As</span>
+  </div>
+
+</main>
+
+</body>
+</html>
